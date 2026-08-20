@@ -302,7 +302,7 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: var(--primitive-radius-xs);
     background: #08080a;
-    box-shadow: 0 28px 55px -14px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.85);
     overflow: hidden;
     transform: rotate(-0.4deg);
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -709,6 +709,10 @@
     max-width: 330px;
     margin-left: auto;
     margin-top: 1.25rem;
+}
+
+.pinned-portrait .pinned-shot-frame {
+    box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.8);
 }
 
 .pinned-portrait .pinned-shot-frame img {
