@@ -43,10 +43,10 @@
    ========================================================================== */
 
 :root {
-    /* Ink Accent (Kugelschreiber-Blau) */
-    --ink-accent: #7c81f8;
-    --ink-accent-soft: rgba(124, 129, 248, 0.55);
-    --ink-accent-faint: rgba(124, 129, 248, 0.18);
+    /* Ink Accent (Bleistift / Graphit — monochrom, passt zur Startseite) */
+    --ink-accent: #c5c7cf;
+    --ink-accent-soft: rgba(197, 199, 207, 0.5);
+    --ink-accent-faint: rgba(197, 199, 207, 0.18);
 
     /* Papier & Blueprint */
     --blueprint-grid: rgba(255, 255, 255, 0.028);

@@ -21,13 +21,13 @@ Die Website basiert auf einem tiefen, warmen Nacht-Graphit mit feinen Milchglas-
 
 ### Workbench-Layer (Arbeitsbuch / Blueprint)
 
-Zusatz-Palette für die Arbeitsbuch-Seiten (aktuell `/software/`). Simuliert Kugelschreiber-Tinte auf dunklem Millimeterpapier:
+Zusatz-Palette für die Arbeitsbuch-Seiten (aktuell `/software/`). Simuliert Bleistift auf dunklem Millimeterpapier. Bewusst monochrom gehalten, damit die Arbeitsbuch-Seiten farblich exakt zur Startseite passen. Alle Handstriche, Pfeile und die Reißzwecke leiten sich aus `--ink-accent` ab (SVG-Masken bzw. `color-mix`), ein Token-Tausch färbt also die komplette Seite um:
 
 | Token | Wert | Rolle / Verwendung |
 |---|---|---|
-| `--ink-accent` | `#7c81f8` | Tinten-Akzent: Handschrift-Headlines, Unterstreichungen, Pfeile, Timeline |
-| `--ink-accent-soft` | `rgba(124, 129, 248, 0.55)` | Eck-Klammern, Hover-Ränder |
-| `--ink-accent-faint` | `rgba(124, 129, 248, 0.18)` | Gestrichelte Timeline-Achse |
+| `--ink-accent` | `#c5c7cf` | Tinten-Akzent (Graphit): Handschrift-Headlines, Unterstreichungen, Pfeile, Timeline, Reißzwecke |
+| `--ink-accent-soft` | `rgba(197, 199, 207, 0.5)` | Eck-Klammern, Hover-Ränder |
+| `--ink-accent-faint` | `rgba(197, 199, 207, 0.18)` | Gestrichelte Timeline-Achse |
 | `--blueprint-grid` | `rgba(255, 255, 255, 0.028)` | Millimeterpapier-Raster (34×34px) |
 | `--blueprint-guide` | `rgba(255, 255, 255, 0.09)` | Gestrichelte Blatt- & Spaltenkanten |
 | `--paper-dash` | `rgba(255, 255, 255, 0.16)` | Gestrichelte Ränder der Notizzettel |
