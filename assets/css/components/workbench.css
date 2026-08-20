@@ -719,3 +719,16 @@
         margin-left: 0;
     }
 }
+
+/* --------------------------------------------------------------------------
+   11. SPOTLIGHT AUF ARBEITSBUCH-FLÄCHEN
+   Der Halo aus cards.css wird per `.spotlight-card` zugeschaltet. Er braucht
+   eine Bezugsfläche, die ihn an der Blattkante abschneidet.
+   -------------------------------------------------------------------------- */
+.sheet.spotlight-card,
+.note-card.spotlight-card,
+.ag5-item.spotlight-card,
+.progress-band.spotlight-card {
+    position: relative;
+    overflow: hidden;
+}
