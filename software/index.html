@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAVEBOX · Ein Arbeitsbuch · Andreas Krieger</title>
+
+    <!-- Meta & OpenGraph -->
+    <meta name="description" content="BRAVEBOX: Das latenzfreie Workflow-Tool für DJs & Musikschaffende von Andi Krieger (.NET MAUI, Blazor, C#) — als offenes Arbeitsbuch dokumentiert.">
+    <meta name="author" content="Andreas Krieger">
+
+    <!-- 100% Self-Hosted & Local CSS Design System -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="workbench-page">
+
+    <!-- Ambient Subtle Glow -->
+    <div class="ambient-glow"></div>
+
+    <!-- Navigation Header (Magnetic Back-Link) -->
+    <header class="nav-bar">
+        <nav class="nav-inner" aria-label="Hauptnavigation">
+            <a href="../" class="back-link-magnetic">
+                <span class="arrow-magnetic">←</span>
+                <span>Zurück zu Andi</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container-wide">
+        <div class="page-wrapper">
+
+            <!-- ==========================================================
+                 ARBEITSBUCH-KOPF
+                 ========================================================== -->
+            <header class="workbook-head">
+                <div>
+                    <div class="workbook-title-row">
+                        <h1 class="text-display" style="font-size: clamp(2.4rem, 5.5vw, 3.6rem); margin: 0;">BRAVEBOX</h1>
+                        <span class="workbook-version">v0.1</span>
+                    </div>
+                    <div class="workbook-subtitle">Ein Arbeitsbuch vom Mischpult zum Code</div>
+                </div>
+
+                <div class="workbook-stamp">
+                    // Maker&rsquo;s Workbench<br>
+                    Notizen &amp; Dokumente
+                </div>
+            </header>
+
+            <!-- ==========================================================
+                 WERKBANK: NOTIZSPALTE + ANGEPINNTE ARBEIT
+                 ========================================================== -->
+            <section class="workbench-grid" id="arbeitsbuch">
+
+                <!-- ---------- Linke Spalte: Handschriftliche Notizen ---------- -->
+                <div class="workbench-col-notes">
+
+                    <h2 class="hand-title"><span class="hand-underline">Was ist BRAVEBOX?</span></h2>
+
+                    <div class="hand-note">
+                        <p>
+                            Eine persönliche Schnittstelle zwischen Klang, Intuition und Struktur.
+                        </p>
+                        <p>
+                            BRAVEBOX ist mein Werkzeug, um Musik zu analysieren, zu verstehen und neu zu formen &ndash; bevor sie rausgeht.
+                        </p>
+                        <p>
+                            Erst am Mischpult. <span class="hand-underline hand-underline-thin">Jetzt im Code.</span>
+                        </p>
+                    </div>
+
+                    <h2 class="hand-title" style="margin-top: 2.75rem;">
+                        <span class="hand-underline">Warum ich das baue</span>
+                    </h2>
+
+                    <ul class="ink-timeline">
+                        <li class="ink-timeline-item">
+                            <span class="ink-timeline-marker">Mischpult</span>
+                            <span class="ink-timeline-text">
+                                Erster Gig. Plattenkiste. Nervosität. Der Moment, in dem Musik klick macht.
+                            </span>
+                        </li>
+                        <li class="ink-timeline-item">
+                            <span class="ink-timeline-marker">Produktion</span>
+                            <span class="ink-timeline-text">
+                                EDM-Bootlegs, Remixe, lange Nächte. Ich wollte wissen, warum manche Tracks einfach funktionieren.
+                            </span>
+                        </li>
+                        <li class="ink-timeline-item">
+                            <span class="ink-timeline-marker">Struktur</span>
+                            <span class="ink-timeline-text">
+                                Daten statt Bauchgefühl. Energy, Tonart, Phrasen &ndash; analysieren, verstehen, Entscheidungen treffen.
+                            </span>
+                        </li>
+                        <li class="ink-timeline-item">
+                            <span class="ink-timeline-marker">Code</span>
+                            <span class="ink-timeline-text">
+                                BRAVEBOX wird Software. Mein Workflow, meine Regeln, mein Werkzeug.
+                            </span>
+                        </li>
+                    </ul>
+
+                    <div style="display: flex; align-items: flex-end; gap: 1rem; margin-top: 2.5rem;">
+                        <div class="paper-scrap" aria-hidden="true"></div>
+                        <div class="hand-bracket">
+                            <span class="hand-note" style="display: block; color: var(--ink-accent);">
+                                Ziel: Mehr Zeit für die Musik, weniger für nicht-kreative Arbeit.
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ---------- Rechte Spalte: Angepinnte Arbeit ---------- -->
+                <div>
+
+                    <div class="pinned-shot">
+                        <div class="shot-meta-row">
+                            <span><span class="shot-live-dot"></span>BRAVEBOX &middot; Preview-First Workflow</span>
+                            <span>.NET 10 &amp; Blazor Hybrid</span>
+                        </div>
+
+                        <div class="pinned-shot-media">
+                            <div class="push-pin" aria-hidden="true"></div>
+                            <div class="tape-strip" aria-hidden="true"></div>
+                            <div class="pinned-shot-frame">
+                                <img src="../assets/images/bravebox-app-real.png" alt="BRAVEBOX Desktop-App: Preview-First Workflow mit Import, Analyse und Proposal Review">
+                            </div>
+                        </div>
+
+                        <p class="shot-caption">
+                            Original-Ansicht der Desktop-App: Track Ingestion, Energy- &amp; Stem-Analyse im Proposal Review,
+                            Boundary Editor für Phrasen und der native Pioneer ANLZ Binary Export.
+                        </p>
+                    </div>
+
+                    <!-- Set-Dramaturgie: Energy-Kurve -->
+                    <div style="margin-top: 2.75rem;">
+                        <span class="hand-label">Set-Dramaturgie &middot; Hotcues</span>
+                        <div class="waveform-container" style="margin-top: 0.85rem;">
+                            <div class="waveform-bars">
+                                <span class="waveform-bar" style="height: 30%;"></span>
+                                <span class="waveform-bar" style="height: 45%;"></span>
+                                <span class="waveform-bar hotcue" data-cue="INTRO" style="height: 80%;"></span>
+                                <span class="waveform-bar" style="height: 60%;"></span>
+                                <span class="waveform-bar" style="height: 70%;"></span>
+                                <span class="waveform-bar" style="height: 50%;"></span>
+                                <span class="waveform-bar hotcue" data-cue="DROP" style="height: 100%;"></span>
+                                <span class="waveform-bar active" style="height: 90%;"></span>
+                                <span class="waveform-bar active" style="height: 75%;"></span>
+                                <span class="waveform-bar" style="height: 60%;"></span>
+                                <span class="waveform-bar hotcue" data-cue="BRIDGE" style="height: 85%;"></span>
+                                <span class="waveform-bar" style="height: 45%;"></span>
+                                <span class="waveform-bar hotcue" data-cue="OUTRO" style="height: 70%;"></span>
+                                <span class="waveform-bar" style="height: 25%;"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="flow-sheet" style="margin-top: var(--primitive-space-4);">
+                    <!-- Workflow in drei Schritten -->
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-step-head">
+                            <span class="flow-step-num">1</span>
+                            <span class="flow-step-title">Import &amp; Analyse</span>
+                        </div>
+                        <p class="flow-step-text">
+                            Track reinladen, analysieren lassen, Preview erzeugen. Noch nichts wird verändert &ndash; wir schauen nur hin.
+                        </p>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="flow-step-head">
+                            <span class="flow-step-num">2</span>
+                            <span class="flow-step-title">Vorschau &amp; Grenzen</span>
+                        </div>
+                        <p class="flow-step-text">
+                            Vorschlag prüfen, Grenzen anpassen, Transitions setzen. Hier entscheide ich, was bleibt und was geht.
+                        </p>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="flow-step-head">
+                            <span class="flow-step-num">3</span>
+                            <span class="flow-step-title">Freigabe &amp; Export</span>
+                        </div>
+                        <p class="flow-step-text">
+                            Wenn&rsquo;s passt: freigeben. Dann wird exportiert, dokumentiert und für den nächsten Schritt vorbereitet.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="sheet-divider">
+
+            <!-- ==========================================================
+                 WAS DRIN STECKT: MODULE ALS NOTIZZETTEL
+                 ========================================================== -->
+            <section id="module">
+                <div class="workbook-head" style="margin-bottom: var(--primitive-space-6); align-items: baseline;">
+                    <h2 class="hand-title" style="margin: 0;"><span class="hand-underline">Was drin steckt</span></h2>
+                    <div class="workbook-stamp">Module &amp; Kernfunktionen</div>
+                </div>
+
+                <p class="hand-note" style="max-width: 68ch; margin-bottom: var(--primitive-space-8);">
+                    BRAVEBOX schließt die Lücke zwischen Serato, Rekordbox und Pioneer-CDJs. Beatgrids, Hotcues und
+                    binäre ANLZ-Dateien entstehen direkt aus <strong>C# (.NET MAUI &amp; Blazor Hybrid)</strong> &ndash;
+                    100% offline, lokal auf dem Gerät, ohne Trägheit und ohne Abstürze.
+                </p>
+
+                <div class="note-card-grid">
+                    <div class="note-card">
+                        <span class="note-card-label">Modul 01 // Ingestion</span>
+                        <h3 class="note-card-title">Track &amp; Crate Import</h3>
+                        <p class="note-card-text">
+                            Blitzschneller Audio-Import ohne Ladezeiten. Extraktion von Metadaten, BPM, Tonart und
+                            Wellenform-Peaks in Echtzeit.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <span class="note-card-label">Modul 02 // Intelligence</span>
+                        <h3 class="note-card-title">Proposal &amp; Key Review</h3>
+                        <p class="note-card-text">
+                            Automatische Analyse nach Energy-Level und Camelot-Harmonien. Vorschläge für nahtlose
+                            Übergänge und Set-Dramaturgie.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <span class="note-card-label">Modul 03 // Editor</span>
+                        <h3 class="note-card-title">Boundary &amp; Cue Alignment</h3>
+                        <p class="note-card-text">
+                            Präzises Setzen von Phrasen-Grenzen, Beatgrids und Hotcue-Punkten (Intro, Drop, Bridge,
+                            Outro) mit direktem Tastatur-Workflow.
+                        </p>
+                    </div>
+
+                    <div class="note-card">
+                        <span class="note-card-label">Modul 04 // Deployment</span>
+                        <h3 class="note-card-title">Pioneer ANLZ &amp; Serato Export</h3>
+                        <p class="note-card-text">
+                            Native Binär-Generierung direkt auf den Club-USB-Stick. Voll kompatibel mit Rekordbox 6/7
+                            und Pioneer CDJ Hardware.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="sheet-divider">
+
+            <!-- ==========================================================
+                 IN PROGRESS + BETA-CTA
+                 ========================================================== -->
+            <section class="progress-band" id="beta">
+                <div>
+                    <div class="progress-band-label">In Progress</div>
+                    <p class="hand-note" style="margin: 0;">
+                        BRAVEBOX ist nicht fertig. Und das ist gut so.<br>
+                        Ich baue in der Öffentlichkeit, lerne laut und teile, was ich entdecke.
+                    </p>
+                </div>
+
+                <div class="progress-cta">
+                    <div class="progress-cta-text">
+                        <span class="progress-cta-title">Begleite die Entwicklung</span>
+                        <span class="progress-cta-sub">Private Beta, Updates &amp; Einblicke</span>
+                    </div>
+                    <span class="hand-curve-arrow" aria-hidden="true"></span>
+                    <a href="mailto:kontakt@andreaskrieger.de?subject=BRAVEBOX%20Beta%20Anfrage"
+                       class="boxed-arrow-link"
+                       aria-label="Private Beta und Download anfragen">↗</a>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="site-footer">
+                <div>© <span id="current-year">2026</span> Andi Krieger · Bayern</div>
+                <div>
+                    <a href="../#impressum" id="open-legal-modal" style="color: var(--text-muted); text-decoration: none; font-size: 0.78rem; font-family: var(--font-family-mono); transition: color 0.2s ease;">
+                        Impressum &amp; Rechtliches
+                    </a>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Modal Dialog -->
+    <div id="legal-modal" class="modal-backdrop" aria-hidden="true" role="dialog">
+        <div class="modal-dialog-box" style="max-width: 480px; padding: 2rem;">
+            <button id="close-legal-modal" class="modal-close-btn" title="Schließen" aria-label="Schließen">✕</button>
+            <h3 style="margin: 0 0 1.25rem 0; font-size: 1.25rem; color: #ffffff;">Impressum &amp; Datenschutz</h3>
+            <div style="font-size: 0.9rem; line-height: 1.65; color: #cbd5e1; display: flex; flex-direction: column; gap: 1.25rem;">
+                <div>
+                    <strong style="color: #ffffff; display: block; margin-bottom: 0.25rem;">Angaben gemäß § 5 TMG:</strong>
+                    Andreas Krieger<br>
+                    Bayern, Deutschland
+                </div>
+                <div>
+                    <strong style="color: #ffffff; display: block; margin-bottom: 0.25rem;">Kontakt:</strong>
+                    E-Mail: kontakt@andreaskrieger.de
+                </div>
+                <div>
+                    <strong style="color: #ffffff; display: block; margin-bottom: 0.25rem;">Datenschutz:</strong>
+                    Diese Website wird über GitHub Pages gehostet. Es werden keine Tracker, Cookies oder externe Google-Fonts geladen.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

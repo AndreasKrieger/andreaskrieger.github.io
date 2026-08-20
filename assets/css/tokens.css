@@ -37,3 +37,20 @@
     --primitive-radius-lg: 20px;
     --primitive-radius-full: 9999px;
 }
+
+/* ==========================================================================
+   MAKER'S WORKBENCH LAYER (Arbeitsbuch / Blueprint)
+   ========================================================================== */
+
+:root {
+    /* Ink Accent (Kugelschreiber-Blau) */
+    --ink-accent: #7c81f8;
+    --ink-accent-soft: rgba(124, 129, 248, 0.55);
+    --ink-accent-faint: rgba(124, 129, 248, 0.18);
+
+    /* Papier & Blueprint */
+    --blueprint-grid: rgba(255, 255, 255, 0.028);
+    --blueprint-guide: rgba(255, 255, 255, 0.09);
+    --paper-dash: rgba(255, 255, 255, 0.16);
+    --tape-fill: rgba(255, 255, 255, 0.14);
+}

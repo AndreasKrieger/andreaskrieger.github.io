@@ -1,0 +1,630 @@
+/* ==========================================================================
+   COMPONENT: MAKER'S WORKBENCH — Arbeitsbuch-Seite (Blueprint + Handschrift)
+   Verwendet auf: /software/ (BRAVEBOX Arbeitsbuch)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. BLUEPRINT-CANVAS
+   -------------------------------------------------------------------------- */
+.workbench-page {
+    background-color: var(--color-bg-base);
+    background-image:
+        linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
+    background-size: 34px 34px, 34px 34px;
+    background-position: center top;
+}
+
+.workbench-page .nav-bar {
+    max-width: 1240px;
+}
+
+.container-wide {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 var(--primitive-space-5);
+}
+
+/* Gestrichelte Blatt-Ränder wie im Arbeitsbuch */
+.sheet {
+    position: relative;
+    border: 1px dashed var(--blueprint-guide);
+    border-radius: var(--primitive-radius-sm);
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.sheet-divider {
+    border: 0;
+    border-top: 1px dashed var(--blueprint-guide);
+    margin: var(--primitive-space-6) 0 var(--primitive-space-8) 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. HANDSCHRIFT-TYPOGRAFIE
+   -------------------------------------------------------------------------- */
+.hand-title {
+    font-family: var(--font-family-script);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    color: var(--ink-accent);
+    margin: 0 0 var(--primitive-space-5) 0;
+}
+
+.hand-label {
+    font-family: var(--font-family-hand);
+    font-size: 0.98rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-accent);
+}
+
+.hand-note {
+    font-family: var(--font-family-hand);
+    font-size: 1.02rem;
+    line-height: 1.95;
+    letter-spacing: 0.005em;
+    color: #e6e6ea;
+}
+
+.hand-note p {
+    margin: 0 0 var(--primitive-space-5) 0;
+}
+
+.hand-note p:last-child {
+    margin-bottom: 0;
+}
+
+.hand-note strong {
+    color: #ffffff;
+    font-weight: 400;
+}
+
+/* Handgezogene Unterstreichung (Inline-SVG, keine externen Requests) */
+.hand-underline {
+    display: inline-block;
+    padding-bottom: 0.42rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.2 C 34 2.1, 62 7.2, 98 4.1 S 162 2.2, 198 5' fill='none' stroke='%237c81f8' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 100% 7px;
+}
+
+.hand-underline-thin {
+    background-size: 100% 5px;
+    padding-bottom: 0.28rem;
+}
+
+/* Handgezeichnete Eck-Klammern (Merksatz-Kasten) */
+.hand-bracket {
+    position: relative;
+    padding: var(--primitive-space-4) var(--primitive-space-5);
+    width: fit-content;
+    max-width: 42ch;
+}
+
+.hand-bracket::before,
+.hand-bracket::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 1.6px solid var(--ink-accent-soft);
+    border-radius: 3px;
+}
+
+.hand-bracket::before {
+    top: 0;
+    left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    transform: rotate(-1.5deg);
+}
+
+.hand-bracket::after {
+    bottom: 0;
+    right: 0;
+    border-left: 0;
+    border-top: 0;
+    transform: rotate(-1.5deg);
+}
+
+/* Millimeterpapier-Schnipsel als Deko */
+.paper-scrap {
+    width: 58px;
+    height: 42px;
+    background-color: rgba(255, 255, 255, 0.05);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+    background-size: 7px 7px, 7px 7px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transform: rotate(-7deg);
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. ARBEITSBUCH-KOPF
+   -------------------------------------------------------------------------- */
+.workbook-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--primitive-space-6);
+    flex-wrap: wrap;
+    margin-bottom: var(--primitive-space-10);
+}
+
+.workbook-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.workbook-version {
+    font-family: var(--font-family-hand);
+    font-size: 1.1rem;
+    color: var(--ink-accent);
+    letter-spacing: 0.06em;
+}
+
+.workbook-subtitle {
+    font-family: var(--font-family-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+}
+
+.workbook-stamp {
+    text-align: right;
+    font-family: var(--font-family-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.9;
+}
+
+/* --------------------------------------------------------------------------
+   4. ZWEISPALTIGE WERKBANK
+   -------------------------------------------------------------------------- */
+.workbench-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+}
+
+.workbench-col-notes {
+    position: relative;
+    padding-right: clamp(1rem, 3vw, 2.5rem);
+    border-right: 1px dashed var(--blueprint-guide);
+}
+
+@media (max-width: 900px) {
+    .workbench-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workbench-col-notes {
+        border-right: 0;
+        padding-right: 0;
+        padding-bottom: var(--primitive-space-8);
+        border-bottom: 1px dashed var(--blueprint-guide);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   5. INK-TIMELINE (Werdegang)
+   -------------------------------------------------------------------------- */
+.ink-timeline {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 1.6rem;
+    list-style: none;
+    border-left: 1px dashed var(--ink-accent-faint);
+}
+
+.ink-timeline-item {
+    position: relative;
+    margin-bottom: var(--primitive-space-6);
+}
+
+.ink-timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.ink-timeline-item::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.6rem - 6px);
+    top: 0.55rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.8px solid var(--ink-accent);
+    background: var(--color-bg-base);
+}
+
+.ink-timeline-marker {
+    display: block;
+    font-family: var(--font-family-hand);
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-accent);
+    margin-bottom: 0.15rem;
+}
+
+.ink-timeline-text {
+    font-family: var(--font-family-hand);
+    font-size: 1rem;
+    line-height: 1.85;
+    color: #dcdce2;
+}
+
+/* --------------------------------------------------------------------------
+   6. ANGEPINNTER SCREENSHOT (Pin + Klebeband)
+   -------------------------------------------------------------------------- */
+.pinned-shot {
+    position: relative;
+}
+
+.pinned-shot-media {
+    position: relative;
+    padding-top: 0.35rem;
+}
+
+.pinned-shot-frame {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--primitive-radius-xs);
+    background: #08080a;
+    box-shadow: 0 28px 55px -14px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+    transform: rotate(-0.4deg);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pinned-shot-frame:hover {
+    transform: rotate(0deg) translateY(-3px);
+}
+
+.pinned-shot-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Reißzwecke */
+.push-pin {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #a7abff 0%, #5b60e8 55%, #2f3395 100%);
+    box-shadow:
+        0 6px 12px rgba(0, 0, 0, 0.75),
+        inset 0 1px 2px rgba(255, 255, 255, 0.55);
+    z-index: 3;
+}
+
+.push-pin::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 2px;
+    height: 8px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent);
+}
+
+/* Klebeband-Streifen */
+.tape-strip {
+    position: absolute;
+    top: 0.15rem;
+    right: -1.6rem;
+    width: 96px;
+    height: 26px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.05) 0 3px,
+            transparent 3px 6px
+        ),
+        var(--tape-fill);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    transform: rotate(-32deg);
+    z-index: 4;
+    pointer-events: none;
+}
+
+.shot-caption {
+    font-family: var(--font-family-hand);
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: #c9c9d0;
+    margin: var(--primitive-space-4) 0 0 0;
+}
+
+.shot-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--primitive-space-4);
+    flex-wrap: wrap;
+    font-family: var(--font-family-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.7rem;
+}
+
+.shot-live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    margin-right: 0.45rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. WORKFLOW-SCHRITTE (nummerierte Ink-Kreise + Handpfeile)
+   -------------------------------------------------------------------------- */
+.flow-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    margin-top: var(--primitive-space-8);
+}
+
+@media (max-width: 700px) {
+    .flow-steps {
+        grid-template-columns: 1fr;
+        gap: var(--primitive-space-6);
+    }
+}
+
+.flow-step {
+    position: relative;
+    padding-right: 0.5rem;
+}
+
+.flow-step-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.7rem;
+}
+
+.flow-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 1.6px solid var(--ink-accent);
+    border-radius: 50%;
+    font-family: var(--font-family-hand);
+    font-size: 1rem;
+    color: var(--ink-accent);
+}
+
+.flow-step-title {
+    font-family: var(--font-family-hand);
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.flow-step-text {
+    font-family: var(--font-family-hand);
+    font-size: 0.98rem;
+    line-height: 1.85;
+    color: #cfcfd6;
+    margin: 0;
+}
+
+/* Handpfeil zwischen den Schritten */
+.flow-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: calc(-1 * clamp(1.5rem, 3.5vw, 3rem) + 0.3rem);
+    width: 46px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 16'%3E%3Cpath d='M2 9 C 16 6, 32 11, 52 8' fill='none' stroke='%237c81f8' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M45 3.5 L 54 8 L 45 12.5' fill='none' stroke='%237c81f8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    .flow-step:not(:last-child)::after {
+        display: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   8. MODUL-KARTEN ALS NOTIZZETTEL
+   -------------------------------------------------------------------------- */
+.note-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--primitive-space-5);
+}
+
+.note-card {
+    position: relative;
+    border: 1px dashed var(--paper-dash);
+    border-radius: var(--primitive-radius-xs);
+    background: rgba(255, 255, 255, 0.018);
+    padding: var(--primitive-space-6);
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.note-card:hover {
+    background: rgba(255, 255, 255, 0.035);
+    border-color: var(--ink-accent-soft);
+    transform: translateY(-2px);
+}
+
+.note-card-label {
+    display: block;
+    font-family: var(--font-family-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.note-card-title {
+    font-family: var(--font-family-script);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-primary);
+    margin: 0 0 0.6rem 0;
+}
+
+.note-card-text {
+    font-family: var(--font-family-hand);
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: #c6c6cd;
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   9. IN-PROGRESS BAND (Fußnotiz + Boxen-CTA)
+   -------------------------------------------------------------------------- */
+.progress-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    border: 1px dashed var(--blueprint-guide);
+    border-radius: var(--primitive-radius-sm);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+@media (max-width: 760px) {
+    .progress-band {
+        grid-template-columns: 1fr;
+    }
+}
+
+.progress-band-label {
+    font-family: var(--font-family-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-accent);
+    margin-bottom: 0.85rem;
+}
+
+.progress-cta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.progress-cta-text {
+    text-align: right;
+}
+
+.progress-cta-title {
+    font-family: var(--font-family-script);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--ink-accent);
+    display: block;
+    line-height: 1.2;
+}
+
+.progress-cta-sub {
+    font-family: var(--font-family-hand);
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+.boxed-arrow-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 2px;
+    color: #ffffff;
+    font-size: 1.35rem;
+    line-height: 1;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.boxed-arrow-link:hover {
+    background: #ffffff;
+    color: #08080a;
+    transform: translate(2px, -2px);
+    box-shadow: -4px 4px 0 var(--ink-accent-soft);
+}
+
+/* Handgezeichneter Pfeil vor dem Boxen-CTA */
+.hand-curve-arrow {
+    display: inline-block;
+    width: 62px;
+    height: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 38'%3E%3Cpath d='M3 6 C 26 4, 44 14, 60 30' fill='none' stroke='%237c81f8' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M52 27 L 62 32 L 57 22' fill='none' stroke='%237c81f8' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 760px) {
+    .hand-curve-arrow {
+        display: none;
+    }
+
+    .progress-cta {
+        justify-content: flex-start;
+    }
+
+    .progress-cta-text {
+        text-align: left;
+    }
+}
+
+/* Arbeitsbuch-Kopf auf kleinen Screens stapeln */
+@media (max-width: 620px) {
+    .workbook-head {
+        flex-direction: column;
+        gap: var(--primitive-space-3);
+        margin-bottom: var(--primitive-space-8);
+    }
+
+    .workbook-stamp {
+        text-align: left;
+    }
+}

@@ -82,3 +82,12 @@ code, kbd, samp, pre, .font-mono, .badge, .meta-tag, .chip, .status-pill, .nav-l
     text-transform: uppercase;
     color: var(--text-muted);
 }
+
+/* ==========================================================================
+   HANDWRITING LAYER (Workbench / Arbeitsbuch)
+   ========================================================================== */
+
+:root {
+    --font-family-hand: 'Architects Daughter', 'Segoe Print', cursive;
+    --font-family-script: 'Caveat', 'Segoe Script', cursive;
+}

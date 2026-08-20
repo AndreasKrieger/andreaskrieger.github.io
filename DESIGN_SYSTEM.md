@@ -19,6 +19,20 @@ Die Website basiert auf einem tiefen, warmen Nacht-Graphit mit feinen Milchglas-
 | `--glass-border` | `rgba(255, 255, 255, 0.08)` | Subtile Glasränder |
 | `--glass-border-top` | `rgba(255, 255, 255, 0.18)` | Oberkanten-Lichtreflexion |
 
+### Workbench-Layer (Arbeitsbuch / Blueprint)
+
+Zusatz-Palette für die Arbeitsbuch-Seiten (aktuell `/software/`). Simuliert Kugelschreiber-Tinte auf dunklem Millimeterpapier:
+
+| Token | Wert | Rolle / Verwendung |
+|---|---|---|
+| `--ink-accent` | `#7c81f8` | Tinten-Akzent: Handschrift-Headlines, Unterstreichungen, Pfeile, Timeline |
+| `--ink-accent-soft` | `rgba(124, 129, 248, 0.55)` | Eck-Klammern, Hover-Ränder |
+| `--ink-accent-faint` | `rgba(124, 129, 248, 0.18)` | Gestrichelte Timeline-Achse |
+| `--blueprint-grid` | `rgba(255, 255, 255, 0.028)` | Millimeterpapier-Raster (34×34px) |
+| `--blueprint-guide` | `rgba(255, 255, 255, 0.09)` | Gestrichelte Blatt- & Spaltenkanten |
+| `--paper-dash` | `rgba(255, 255, 255, 0.16)` | Gestrichelte Ränder der Notizzettel |
+| `--tape-fill` | `rgba(255, 255, 255, 0.14)` | Klebeband-Streifen |
+
 ---
 
 ## 2. Typografie-Architektur (100% Self-Hosted / DSGVO-konform)
@@ -30,6 +44,8 @@ Alle Schriftarten liegen als performante `.woff2`-Dateien lokal in `assets/fonts
 | **Display / Headline** | `Pixelify Sans` | Semibold (`600`), Tracking `0.04em` | Hero Title, Sektionsüberschriften (`h1`, `h2`, `h3`) |
 | **Body / Copy** | `Inter` | Regular/Medium (`400`/`500`), Zeilenhöhe `1.78` | Fließtext, Geschichten, Textblöcke |
 | **Meta / Data Layer** | `IBM Plex Mono` | Medium (`500`/`600`), Tracking `0.02em` | Badges, Chips, Navigation, Altersanzeige, Code |
+| **Hand / Notiz** | `Architects Daughter` | Regular (`400`), Zeilenhöhe `1.85`–`1.95` | Notizen, Timeline-Einträge, Workflow-Schritte, Labels (`--font-family-hand`) |
+| **Script / Marker** | `Caveat` | Semibold (`600`) | Handschrift-Headlines, Notizzettel-Titel, CTA-Zeilen (`--font-family-script`) |
 
 ---
 
@@ -58,8 +74,10 @@ andreaskrieger.github.io/
     ├── images/
     │   ├── andi-profile.png    # Hero Bar-Porträtfoto
     │   └── andi-club.png       # Club-Porträtfoto
-    └── js/
-        └── main.js             # Live-Altersberechnung, Accordion & Spotlight
+    ├── js/
+    │   └── main.js             # Live-Altersberechnung, Accordion & Spotlight
+    └── software/
+        └── index.html          # BRAVEBOX-Arbeitsbuch (Maker's Workbench)
 ```
 
 ---
@@ -104,4 +122,39 @@ Abgedunkeltes Milchglas-Overlay für rechtliche Pflichtangaben:
         <!-- Angaben gem. § 5 DDG & DSGVO-Hinweise -->
     </div>
 </div>
+```
+
+### 4. Maker's Workbench (Arbeitsbuch-Seite)
+
+Die Unterseite `/software/` ist als handgeschriebenes Arbeitsbuch auf dunklem Millimeterpapier aufgebaut. Baukasten in `assets/css/components/workbench.css`:
+
+| Klasse | Funktion |
+|---|---|
+| `.workbench-page` (auf `<body>`) | Blueprint-Raster als Seitenhintergrund |
+| `.container-wide` | Breiterer Satzspiegel (1240px) für zweispaltige Blätter |
+| `.workbench-grid` / `.workbench-col-notes` | Zweispaltiges Blatt, links Notizspalte mit gestrichelter Kante |
+| `.hand-title`, `.hand-note`, `.hand-label` | Handschrift-Ebenen (Script-Headline, Notiztext, Tinten-Label) |
+| `.hand-underline` | Handgezogene Unterstreichung (Inline-SVG als Data-URI, keine externen Requests) |
+| `.hand-bracket`, `.paper-scrap` | Merksatz mit Eck-Klammern, Millimeterpapier-Schnipsel als Deko |
+| `.ink-timeline` + `.ink-timeline-item` | Gestrichelte Tinten-Timeline mit Ring-Punkten |
+| `.pinned-shot` / `.push-pin` / `.tape-strip` | Angepinnter Screenshot mit Reißzwecke und Klebeband |
+| `.flow-steps` + `.flow-step` | Drei nummerierte Tinten-Kreise, verbunden durch handgezeichnete SVG-Pfeile |
+| `.note-card-grid` + `.note-card` | Module als gestrichelte Notizzettel |
+| `.progress-band`, `.hand-curve-arrow`, `.boxed-arrow-link` | Status-Band „In Progress" mit Handpfeil auf den Kasten-CTA |
+
+```html
+<body class="workbench-page">
+    <main class="container-wide">
+        <section class="workbench-grid">
+            <div class="workbench-col-notes">
+                <h2 class="hand-title"><span class="hand-underline">Was ist BRAVEBOX?</span></h2>
+                <div class="hand-note">...</div>
+                <ul class="ink-timeline">...</ul>
+            </div>
+            <div>
+                <div class="pinned-shot">...</div>
+            </div>
+        </section>
+    </main>
+</body>
 ```
