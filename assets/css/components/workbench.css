@@ -657,3 +657,67 @@
         text-align: left;
     }
 }
+
+/* --------------------------------------------------------------------------
+   10. DECKBLATT (Startseite im Arbeitsbuch-Layout)
+   -------------------------------------------------------------------------- */
+
+/* Typo-Fold Reiter als gestrichelte Blattzeilen statt Glaszeilen */
+.workbench-page .ag5-item {
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px dashed var(--paper-dash);
+    padding: 1.5rem 0.25rem;
+}
+
+.workbench-page .ag5-item:first-child {
+    border-top: 1px dashed var(--paper-dash);
+}
+
+.workbench-page .ag5-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.workbench-page .ag5-title {
+    font-family: var(--font-family-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.workbench-page .ag5-body {
+    border-left: 1px dashed var(--paper-dash);
+    padding-left: 1.5rem;
+}
+
+.workbench-page .ag5-body p {
+    max-width: 72ch;
+}
+
+/* Zeilenlisten auf einem Blatt (Socials) */
+.sheet-rows {
+    border-top: 1px dashed var(--paper-dash);
+}
+
+.sheet-rows > a {
+    border-top: 0 !important;
+    border-bottom: 1px dashed var(--paper-dash) !important;
+}
+
+/* Angepinntes Porträt */
+.pinned-portrait {
+    position: relative;
+    max-width: 330px;
+    margin-left: auto;
+    margin-top: 1.25rem;
+}
+
+.pinned-portrait .pinned-shot-frame img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .pinned-portrait {
+        margin-left: 0;
+    }
+}

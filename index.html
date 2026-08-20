@@ -12,7 +12,7 @@
     <!-- 100% Self-Hosted & Local CSS Design System (Zero External Google Calls) -->
     <link rel="stylesheet" href="./assets/css/main.css">
 </head>
-<body>
+<body class="workbench-page">
 
     <!-- Ambient Subtle Glow -->
     <div class="ambient-glow"></div>
@@ -29,7 +29,7 @@
     </header>
 
     <!-- Main Content Container -->
-    <main class="container">
+    <main class="container-wide">
         <div class="page-wrapper">
 
             <!-- Hero Section: Text + Atmospheric Fade Foto -->
@@ -41,7 +41,7 @@
                 <div class="hero-content-grid">
                     
                     <!-- Left: Dein persönlicher Text -->
-                    <div class="lead-story" style="margin: 0;">
+                    <div class="lead-story" style="margin: 0; max-width: 62ch;">
                         <p style="color: var(--text-muted); font-size: 1rem; font-family: var(--font-family-mono); letter-spacing: 0.02em;">
                             <span class="live-age">23</span> Jahre alt · Bayern
                         </p>
@@ -64,8 +64,10 @@
                     </div>
 
                     <!-- Right: Dein Foto mit Atmospheric Edge Fade -->
-                    <div>
-                        <div class="hero-photo-v1">
+                    <div class="pinned-portrait">
+                        <div class="push-pin" aria-hidden="true"></div>
+                        <div class="tape-strip" aria-hidden="true"></div>
+                        <div class="pinned-shot-frame">
                             <img src="./assets/images/andi-profile.png" alt="Andreas Krieger (Andi)" loading="eager">
                         </div>
                     </div>
@@ -75,9 +77,9 @@
 
             <!-- Andis Welt (Software, Musik, Mindset & Weltansichten) -->
             <section class="section-block" id="welt">
-                <div class="section-header">
-                    <h2>Andis Welt</h2>
-                    <span class="section-subtitle">Drei Säulen, eine Vision</span>
+                <div class="workbook-head" style="align-items: baseline; margin-bottom: var(--primitive-space-6);">
+                    <h2 class="hand-title" style="margin: 0;"><span class="hand-underline">Andis Welt</span></h2>
+                    <div class="workbook-stamp">Drei Säulen, eine Vision</div>
                 </div>
 
                 <div class="ag-list-5">
@@ -152,17 +154,19 @@
 
             </section>
 
+            <hr class="sheet-divider">
+
             <!-- Socials & Kontakt -->
             <section id="socials" class="section-block">
-                <div class="section-header">
-                    <h2>Socials</h2>
-                    <span class="section-subtitle">Kontakt & Netzwerk</span>
+                <div class="workbook-head" style="align-items: baseline; margin-bottom: var(--primitive-space-6);">
+                    <h2 class="hand-title" style="margin: 0;"><span class="hand-underline">Socials</span></h2>
+                    <div class="workbook-stamp">Kontakt &amp; Netzwerk</div>
                 </div>
 
-                <div class="glass-panel spotlight-card" style="padding: 1.25rem 2rem;">
+                <div class="sheet" style="padding: 0.5rem 1.75rem;">
                     
                     <!-- Classic Lines List Rows (Ultra Clean & Reduziert) -->
-                    <div class="social-list-v1" style="border-top: none;">
+                    <div class="social-list-v1 sheet-rows" style="border-top: none;">
                         <a href="https://www.linkedin.com/in/andreas-krieger-683a30364/" target="_blank" rel="noopener noreferrer" class="social-row-v1">
                             <div style="display: flex; align-items: center; gap: 0.75rem;">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 0 0-1.6 1.6 1.6 1.6 0 0 0 1.6-1.6 1.6 1.6 0 0 0 1.6-1.6 1.6 1.6 0 0 0-1.6-1.6Z"/></svg>

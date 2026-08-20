@@ -126,7 +126,7 @@ Abgedunkeltes Milchglas-Overlay für rechtliche Pflichtangaben:
 
 ### 4. Maker's Workbench (Arbeitsbuch-Seite)
 
-Die Unterseite `/software/` ist als handgeschriebenes Arbeitsbuch auf dunklem Millimeterpapier aufgebaut. Baukasten in `assets/css/components/workbench.css`:
+Die gesamte Seite ist als Arbeitsbuch auf dunklem Millimeterpapier aufgebaut: die Startseite als **Deckblatt**, `/software/` als erstes **Kapitel**. Baukasten in `assets/css/components/workbench.css`:
 
 | Klasse | Funktion |
 |---|---|
@@ -141,6 +141,12 @@ Die Unterseite `/software/` ist als handgeschriebenes Arbeitsbuch auf dunklem Mi
 | `.flow-steps` + `.flow-step` | Drei nummerierte Tinten-Kreise, verbunden durch handgezeichnete SVG-Pfeile |
 | `.note-card-grid` + `.note-card` | Module als gestrichelte Notizzettel |
 | `.progress-band`, `.hand-curve-arrow`, `.boxed-arrow-link` | Status-Band „In Progress" mit Handpfeil auf den Kasten-CTA |
+| `.pinned-portrait` | Angepinntes Porträt auf dem Deckblatt (Pin + Klebeband statt Glasrahmen) |
+| `.sheet-rows` | Zeilenliste auf einem Blatt, gestrichelte Trenner (Socials) |
+
+**Arbeitsteilung der Schriften:** Pixelify Sans setzt den Namen, `Caveat` die Sektions-Headlines mit Handstrich, `IBM Plex Mono` alle Stempel, Labels und Reiter-Titel. `Architects Daughter` bleibt der *Notiz-Stimme* der Kapitel vorbehalten (kurze Gedanken, Timeline, Beschriftungen) — durchlaufender Fließtext bleibt bewusst `Inter`, damit die Handschrift ihre Bedeutung behält.
+
+**Konsequenz für neue Seiten:** `<body class="workbench-page">` plus `.container-wide`, Sektionsköpfe als `.workbook-head` mit `.hand-title` links und `.workbook-stamp` rechts, Flächen als `.sheet` mit gestrichelten Kanten — keine `glass-panel` mehr auf Arbeitsbuch-Seiten.
 
 ```html
 <body class="workbench-page">
