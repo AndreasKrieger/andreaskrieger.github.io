@@ -50,24 +50,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 4. Hero Photo Style Switcher
-    const photoStyleBtns = document.querySelectorAll('.photo-style-btn');
-    const photoStyleViews = document.querySelectorAll('.photo-style-view');
-
-    photoStyleBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const targetStyle = btn.getAttribute('data-photo-style');
-
-            photoStyleBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            photoStyleViews.forEach(view => {
-                if (view.id === `photo-view-${targetStyle}`) {
-                    view.style.display = 'block';
-                } else {
-                    view.style.display = 'none';
-                }
-            });
+    // 4. "Andis Welt" Typo-Fold Accordion Handlers
+    const andisWeltItems = document.querySelectorAll('.ag5-item');
+    andisWeltItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            if (e.target.closest('a') || e.target.closest('button')) return;
+            const wasOpen = item.classList.contains('is-open');
+            if (wasOpen) {
+                item.classList.remove('is-open');
+            } else {
+                item.classList.add('is-open');
+            }
         });
     });
 

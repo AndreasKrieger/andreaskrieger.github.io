@@ -219,3 +219,297 @@
     gap: 0.75rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
+
+/* --------------------------------------------------------------------------
+   BRAVEBOX AUDIO DECK & CASE STUDY STYLES
+   -------------------------------------------------------------------------- */
+.dark-deck-canvas {
+    background: #08080b;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    position: relative;
+    overflow: hidden;
+}
+
+.dark-deck-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 1.25rem;
+}
+
+.deck-meta-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-family: var(--font-family-mono);
+    font-size: 0.78rem;
+}
+
+.deck-badge {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.25rem 0.6rem;
+    border-radius: 5px;
+    color: #ffffff;
+}
+
+.deck-badge.highlight {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Waveform Visualizer */
+.waveform-container {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 1.25rem 1rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.waveform-bars {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    gap: 3px;
+}
+
+.waveform-bar {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 2px;
+    transition: all 0.2s ease;
+}
+
+.waveform-bar.hotcue {
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    position: relative;
+}
+
+.waveform-bar.hotcue::after {
+    content: attr(data-cue);
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-family-mono);
+    font-size: 0.65rem;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.waveform-bar.active {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.bb-switch-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-body);
+    font-family: var(--font-family-mono);
+    font-size: 0.76rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bb-switch-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.bb-switch-btn.active {
+    background: #ffffff;
+    color: #000000;
+    font-weight: 600;
+    border-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   5 AMBIENT-GLOW VARIATIONEN FÜR "ANDIS WELT"
+   ========================================================================== */
+
+/* Switcher Buttons */
+.welt-switch-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-body);
+    font-family: var(--font-family-mono);
+    font-size: 0.76rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.welt-switch-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.welt-switch-btn.active {
+    background: #ffffff;
+    color: #000000;
+    font-weight: 600;
+    border-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Subtle Organic Text Link */
+.text-link-subtle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-family: var(--font-family-mono);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 2px;
+    transition: all 0.2s ease;
+}
+
+.text-link-subtle:hover {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+    gap: 0.65rem;
+}
+
+/* --------------------------------------------------------------------------
+   VARIATION 5: Deep-Focus (Große Typo & feiner linker Lichtstrich)
+   -------------------------------------------------------------------------- */
+.ag-list-5 {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.ag5-item {
+    padding: 1.35rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.ag5-item:hover {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0%, transparent 100%);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.ag5-item.is-open {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.ag5-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    user-select: none;
+}
+
+.ag5-title {
+    font-size: 1.35rem;
+    color: #ffffff;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+    transition: transform 0.2s ease;
+}
+
+.ag5-item:hover .ag5-title {
+    transform: translateX(4px);
+}
+
+.ag5-icon {
+    font-family: var(--font-family-mono);
+    font-size: 1.4rem;
+    color: var(--text-muted);
+    transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.ag5-item.is-open .ag5-icon {
+    transform: rotate(45deg);
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+.ag5-body {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, margin 0.3s ease;
+    padding-left: 1.25rem;
+    border-left: 2px solid rgba(255, 255, 255, 0.25);
+    margin-left: 0.25rem;
+}
+
+.ag5-item.is-open .ag5-body {
+    max-height: 800px;
+    opacity: 1;
+    margin-top: 1.1rem;
+}
+
+/* ==========================================================================
+   MAGNETIC SLIDE-BAR ROUTE LINK
+   ========================================================================== */
+.route-link-magnetic {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.98rem;
+    font-weight: 500;
+    padding: 0.45rem 0;
+    position: relative;
+    transition: all 0.25s ease;
+    margin-top: 0.4rem;
+}
+
+.route-link-magnetic::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.2) 100%);
+    transition: all 0.25s ease;
+}
+
+.route-link-magnetic .slide-arrow {
+    font-family: var(--font-family-mono);
+    font-size: 1.15rem;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.route-link-magnetic:hover::after {
+    height: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+}
+
+.route-link-magnetic:hover .slide-arrow {
+    transform: translateX(7px);
+}
+

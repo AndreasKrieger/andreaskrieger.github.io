@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COMPONENT: NAVIGATION BAR (ANDI'S CLEAN TOP-RIGHT)
+   COMPONENT: NAVIGATION BAR (ANDI'S CLEAN TOP-RIGHT & SUBPAGE HEADER)
    ========================================================================== */
 
 .nav-bar {
@@ -12,14 +12,60 @@
 
 .nav-inner {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: center;
+    width: 100%;
+}
+
+/* ==========================================================================
+   MAGNETIC BACK-BUTTON (SUBPAGES)
+   ========================================================================== */
+.back-link-magnetic {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #ffffff;
+    font-family: var(--font-family-mono);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 3px;
+    transition: all 0.25s ease;
+}
+
+.back-link-magnetic::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(270deg, #ffffff 0%, rgba(255, 255, 255, 0.2) 100%);
+    transition: all 0.25s ease;
+}
+
+.back-link-magnetic .arrow-magnetic {
+    font-size: 1.15rem;
+    line-height: 1;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.back-link-magnetic:hover::after {
+    height: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+}
+
+.back-link-magnetic:hover .arrow-magnetic {
+    transform: translateX(-6px);
 }
 
 .nav-links {
     display: flex;
     gap: 1.75rem;
     align-items: center;
+    margin-left: auto;
 }
 
 .nav-link {
@@ -36,9 +82,15 @@
     transform: translateY(-1px);
 }
 
+.nav-link.active {
+    color: #ffffff;
+    font-weight: 600;
+}
+
 @media (max-width: 540px) {
     .nav-links {
         gap: 1.1rem;
         font-size: 0.82rem;
     }
 }
+
