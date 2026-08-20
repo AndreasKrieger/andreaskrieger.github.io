@@ -353,9 +353,9 @@
 /* Klebeband-Streifen */
 .tape-strip {
     position: absolute;
-    top: 0.15rem;
-    right: -1.6rem;
-    width: 96px;
+    top: 0;
+    right: 0;
+    width: 92px;
     height: 26px;
     background:
         repeating-linear-gradient(
@@ -366,7 +366,7 @@
         var(--tape-fill);
     border-left: 1px solid rgba(255, 255, 255, 0.1);
     border-right: 1px solid rgba(255, 255, 255, 0.1);
-    transform: rotate(-32deg);
+    transform: translate(6%, -8%) rotate(44deg);
     z-index: 4;
     pointer-events: none;
 }
@@ -706,8 +706,6 @@
 /* Angepinntes Porträt */
 .pinned-portrait {
     position: relative;
-    max-width: 330px;
-    margin-left: auto;
     margin-top: 1.25rem;
 }
 
