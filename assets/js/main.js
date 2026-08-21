@@ -35,22 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
         yearElement.textContent = new Date().getFullYear();
     }
 
-    // 3. Accordion / Expandable Cards Handler
-    const accordionCards = document.querySelectorAll('.expandable-card');
-    accordionCards.forEach(card => {
-        card.addEventListener('click', (e) => {
-            if (e.target.closest('a') || e.target.closest('button')) return;
-            
-            const wasOpen = card.classList.contains('is-open');
-            if (wasOpen) {
-                card.classList.remove('is-open');
-            } else {
-                card.classList.add('is-open');
-            }
-        });
-    });
-
-    // 4. "Andis Welt" Typo-Fold Accordion Handlers
+    // 3. "Andis Welt" Typo-Fold Accordion Handlers
     const andisWeltItems = document.querySelectorAll('.ag5-item');
     andisWeltItems.forEach(item => {
         item.addEventListener('click', (e) => {
@@ -64,40 +49,52 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 5. Legal Modal Handler
+    // 4. Legal Modal Handler
     const legalModal = document.getElementById('legal-modal');
     const openLegalBtn = document.getElementById('open-legal-modal');
     const closeLegalBtn = document.getElementById('close-legal-modal');
 
+    // Merkt sich, wohin der Fokus nach dem Schließen zurückgeht
+    let lastFocused = null;
+
+    const openModal = () => {
+        lastFocused = document.activeElement;
+        legalModal.classList.add('active');
+        legalModal.setAttribute('aria-hidden', 'false');
+        if (closeLegalBtn) closeLegalBtn.focus();
+    };
+
+    const closeModal = () => {
+        legalModal.classList.remove('active');
+        legalModal.setAttribute('aria-hidden', 'true');
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    };
+
     if (openLegalBtn && legalModal) {
         openLegalBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            legalModal.classList.add('active');
+            openModal();
         });
     }
 
     if (closeLegalBtn && legalModal) {
-        closeLegalBtn.addEventListener('click', () => {
-            legalModal.classList.remove('active');
-        });
+        closeLegalBtn.addEventListener('click', closeModal);
     }
 
     if (legalModal) {
         legalModal.addEventListener('click', (e) => {
-            if (e.target === legalModal) {
-                legalModal.classList.remove('active');
-            }
+            if (e.target === legalModal) closeModal();
         });
     }
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && legalModal && legalModal.classList.contains('active')) {
-            legalModal.classList.remove('active');
+            closeModal();
         }
     });
 
-    // 6. Interactive Spotlight Lighting Engine
-    const cards = document.querySelectorAll('.spotlight-card, .glass-panel');
+    // 5. Interactive Spotlight Lighting Engine
+    const cards = document.querySelectorAll('.spotlight-card');
     cards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
