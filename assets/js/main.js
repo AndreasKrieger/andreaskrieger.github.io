@@ -4,9 +4,12 @@
  * 1. Live Age Calculator from Birthday (2003-01-12)
  * 2. Dynamic Copyright Year
  * 3. Accordion / Expandable Cards Handler
- * 4. Hero Photo Style Switcher (5 Styles)
- * 5. Legal Impressum & Privacy Modal Handler
- * 6. Mouse Spotlight Lighting
+ * 4. Legal Impressum & Privacy Modal Handler
+ * 5. Screenshot Lightbox Zoom
+ * 6. Mouse Spotlight Lighting Engine
+ * 7. Interactive Design Lab: Layout Switcher (1 - 5)
+ * 8. Interactive Design Lab: Typo Switcher (blueprint, tech, cursive)
+ * 9. Multi-Shot Tab Switcher for Layout 2
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -54,7 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const openLegalBtn = document.getElementById('open-legal-modal');
     const closeLegalBtn = document.getElementById('close-legal-modal');
 
-    // Merkt sich, wohin der Fokus nach dem Schließen zurückgeht
     let lastFocused = null;
 
     const openModal = () => {
@@ -93,7 +95,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 5. Interactive Spotlight Lighting Engine
+    // 5. BRAVEBOX-Screenshot vergrößern (Dynamisch für alle Layouts)
+    const screenshotLightbox = document.getElementById('screenshot-lightbox');
+    const screenshotLightboxClose = document.querySelector('.screenshot-lightbox-close');
+    const lightboxImg = screenshotLightbox?.querySelector('img');
+
+    document.addEventListener('click', (e) => {
+        const zoomBtn = e.target.closest('.js-screenshot-zoom');
+        if (zoomBtn && screenshotLightbox) {
+            const innerImg = zoomBtn.querySelector('img');
+            if (innerImg && lightboxImg) {
+                lightboxImg.src = innerImg.src;
+                lightboxImg.alt = innerImg.alt || 'BRAVEBOX Ansicht vergrößert';
+            }
+            screenshotLightbox.showModal();
+        }
+    });
+
+    if (screenshotLightboxClose && screenshotLightbox) {
+        screenshotLightboxClose.addEventListener('click', () => screenshotLightbox.close());
+        screenshotLightbox.addEventListener('click', (e) => {
+            if (e.target === screenshotLightbox) screenshotLightbox.close();
+        });
+    }
+
+    // 6. Interactive Spotlight Lighting Engine
     const cards = document.querySelectorAll('.spotlight-card');
     cards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
@@ -105,4 +131,22 @@ document.addEventListener('DOMContentLoaded', () => {
             card.style.setProperty('--mouse-y', `${y}px`);
         });
     });
+    // 7. Dev Auto-Reload on Localhost (Kein F5 mehr nötig!)
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        let lastModTime = null;
+        setInterval(async () => {
+            try {
+                const res = await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
+                const lastMod = res.headers.get('last-modified');
+                if (lastMod) {
+                    const time = new Date(lastMod).getTime();
+                    if (lastModTime && time > lastModTime) {
+                        window.location.reload();
+                    }
+                    lastModTime = time;
+                }
+            } catch (e) {}
+        }, 1200);
+    }
 });
+

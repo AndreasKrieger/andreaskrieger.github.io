@@ -39,13 +39,14 @@ Zusatz-Palette für die Arbeitsbuch-Seiten (aktuell `/software/`). Simuliert Ble
 
 Alle Schriftarten liegen als performante `.woff2`-Dateien lokal in `assets/fonts/` und werden ohne externe Serveranfragen ausgeliefert. Lizenz: **SIL Open Font License (OFL 1.1)**.
 
+Das System folgt einer strikten 4-Schichten-Hierarchie für 100% konsistente Gestaltung über alle Unterseiten:
+
 | Schicht | Schriftfamilie | Schnitt & Tracking | Verwendungszweck |
 |---|---|---|---|
-| **Display / Headline** | `Pixelify Sans` | Semibold (`600`), Tracking `0.04em` | Hero Title, Sektionsüberschriften (`h1`, `h2`, `h3`) |
-| **Body / Copy** | `Inter` | Regular/Medium (`400`/`500`), Zeilenhöhe `1.78` | Fließtext, Geschichten, Textblöcke |
-| **Meta / Data Layer** | `IBM Plex Mono` | Medium (`500`/`600`), Tracking `0.02em` | Badges, Chips, Navigation, Altersanzeige, Code |
-| **Hand / Notiz** | `Architects Daughter` | Regular (`400`), Zeilenhöhe `1.85`–`1.95` | Notizen, Timeline-Einträge, Workflow-Schritte, Labels (`--font-family-hand`) |
-| **Script / Marker** | `Caveat` | Semibold (`600`) | Handschrift-Headlines, Notizzettel-Titel, CTA-Zeilen (`--font-family-script`) |
+| **Display / Brand Headline** | `Pixelify Sans` | Semibold (`600`), Tracking `0.04em` | Große Hero Titles (`h1`), Markenname (`Hi, ich bin Andi.`, `BRAVEBOX`) |
+| **Blueprint / Maker-Hand** | `Architects Daughter` | Bold/Regular (`700`/`400`), Tracking `0.05em`, Uppercase | Handschriftliche Titel (`.hand-title`), Notizblöcke, Versionen, Workflow-Marker |
+| **Body / Lesefluss** | `Inter` | Regular/Medium (`400`/`500`), Zeilenhöhe `1.78` | Sämtlicher Fließtext, Geschichten, Card-Beschreibungen |
+| **Meta & Code** | `IBM Plex Mono` | Medium (`500`/`600`), Tracking `0.02em` | Badges, Status-Pills, Navigation, Metadaten, DJ-Crate-Codes |
 
 ---
 
