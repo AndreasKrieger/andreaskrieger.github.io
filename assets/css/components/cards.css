@@ -24,24 +24,30 @@
 }
 
 /* Präziser, perfekt skalierter Spotlight Halo */
+.spotlight-card {
+    position: relative;
+    overflow: hidden;
+}
+
 .spotlight-card::before {
     content: '';
     position: absolute;
     top: var(--mouse-y, -500px);
     left: var(--mouse-x, -500px);
     transform: translate(-50%, -50%);
-    width: var(--spotlight-size, 220px);
-    height: var(--spotlight-size, 220px);
+    width: var(--spotlight-size, 260px);
+    height: var(--spotlight-size, 260px);
     background: radial-gradient(
         circle, 
-        rgba(255, 255, 255, 0.09) 0%, 
+        rgba(255, 255, 255, 0.08) 0%, 
         rgba(255, 255, 255, 0.02) 40%,
-        transparent 65%
+        transparent 70%
     );
     border-radius: var(--primitive-radius-full);
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.25s ease;
+    z-index: 1;
 }
 
 .spotlight-card:hover::before {

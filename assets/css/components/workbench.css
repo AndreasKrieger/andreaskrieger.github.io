@@ -467,50 +467,88 @@
 }
 
 .screenshot-lightbox {
-    width: min(94vw, 1440px);
-    max-width: none;
-    max-height: 92vh;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    max-width: min(92vw, 1400px);
+    height: fit-content;
+    max-height: 90vh;
     padding: 0;
     overflow: visible;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: var(--primitive-radius-xs);
-    background: #08080a;
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--primitive-radius-sm);
+    background: #08080c;
+    box-shadow: 0 32px 100px rgba(0, 0, 0, 0.92);
+    outline: none;
+}
+
+.screenshot-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: lightboxZoomIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lightboxZoomIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .screenshot-lightbox::backdrop {
-    background: rgba(0, 0, 0, 0.82);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: backdropFadeIn 0.22s ease-out forwards;
+}
+
+@keyframes backdropFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .screenshot-lightbox img {
     display: block;
-    max-width: 100%;
-    max-height: calc(92vh - 2px);
+    width: 100%;
+    height: auto;
+    max-height: calc(90vh - 2px);
+    object-fit: contain;
+    border-radius: calc(var(--primitive-radius-sm) - 1px);
 }
 
 .screenshot-lightbox-close {
     position: absolute;
-    top: -0.8rem;
-    right: -0.8rem;
+    top: 0.75rem;
+    right: 0.75rem;
     display: grid;
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
     padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 50%;
-    background: #17171b;
-    color: var(--text-primary);
+    background: rgba(15, 15, 20, 0.85);
+    backdrop-filter: blur(4px);
+    color: #ffffff;
     font-family: var(--font-family-body);
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     line-height: 1;
     cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s ease;
 }
 
 .screenshot-lightbox-close:hover,
 .screenshot-lightbox-close:focus-visible {
-    background: #2a2a30;
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: scale(1.08);
 }
 
 
@@ -771,12 +809,15 @@
     }
 }
 
+
 /* --------------------------------------------------------------------------
    10. DECKBLATT (Startseite im Arbeitsbuch-Layout)
    -------------------------------------------------------------------------- */
 
 /* Typo-Fold Reiter als gestrichelte Blattzeilen statt Glaszeilen */
 .workbench-page .ag5-item {
+    position: relative;
+    overflow: hidden;
     border: 0;
     border-radius: 0;
     border-bottom: 1px dashed var(--paper-dash);
