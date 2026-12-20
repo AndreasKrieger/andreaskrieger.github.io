@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="description" content="StepShot imports your Snagit library and records step guides from your clicks. $29, once. No subscription.">
 <link rel="icon" href="data:,">
-<title>StepShot: Snagit 2024 support ends December 31, 2026</title>
+<title data-i18n="metaTitle">StepShot: Snagit 2024 support ends December 31, 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -50,6 +51,11 @@ button{cursor:pointer}
 .wordmark{font-size:1.18rem;font-weight:650;letter-spacing:-.02em;color:var(--primary)}
 .wordmark i{font-style:normal;color:var(--accent)}
 .nav-right{display:flex;align-items:center;gap:22px}
+.lang-switch{display:inline-flex;align-items:center;gap:8px;color:var(--faint);font-size:.9rem}
+.lang-switch button{background:none;border:0;padding:4px 2px;color:var(--muted);font-weight:600;letter-spacing:.04em;min-height:32px}
+.lang-switch button:hover{color:var(--primary)}
+.lang-switch button[aria-pressed="true"]{color:var(--accent)}
+.lang-switch .sep{color:var(--line)}
 .nav-price{color:var(--muted);font-size:.95rem}
 .nav-price b{color:var(--primary);font-weight:600}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;
@@ -285,68 +291,69 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   <nav class="nav rise">
     <span class="wordmark">Step<i>Shot</i></span>
     <div class="nav-right">
-      <span class="nav-price"><b>$29</b> once · Windows</span>
-      <a class="btn btn-primary btn-small" href="#join">Join the list</a>
+      <span class="nav-price" data-i18n="navPrice"><b>$29</b> once · Windows</span>
+      <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-setlang="de">DE</button><span class="sep" aria-hidden="true">|</span><button type="button" data-setlang="en">EN</button></span>
+      <a class="btn btn-primary btn-small" href="#join" data-i18n="navJoin">Join the list</a>
     </div>
   </nav>
 
   <header class="hero">
-    <p class="eyebrow rise">Still on Snagit 2024?</p>
-    <h1 class="rise rise-1">Snagit 2024 support ends<br><span class="dim">December 31, 2026.</span></h1>
-    <p class="sub rise rise-2">StepShot imports your Snagit library, .snagx files and all, and builds the same step guides your documentation runs on. It costs <b>$29, once</b>. One year of the subscription TechSmith is moving you to costs $39, and when you stop paying, the app stops opening.</p>
+    <p class="eyebrow rise" data-i18n="heroEyebrow">Still on Snagit 2024?</p>
+    <h1 class="rise rise-1" data-i18n="heroH1">Snagit 2024 support ends<br><span class="dim">December 31, 2026.</span></h1>
+    <p class="sub rise rise-2" data-i18n="heroSub">StepShot imports your Snagit library, .snagx files and all, and builds the same step guides your documentation runs on. It costs <b>$29, once</b>. One year of the subscription TechSmith is moving you to costs $39, and when you stop paying, the app stops opening.</p>
 
     <div class="cta-block rise rise-3" id="join">
       <form class="signup-form" novalidate>
-        <input type="email" placeholder="you@company.com" autocomplete="email" aria-label="Email address">
-        <button class="btn btn-primary" type="submit">Join the launch list</button>
+        <input type="email" placeholder="you@company.com" autocomplete="email" aria-label="Email address" data-i18n-ph="emailPh" data-i18n-aria="emailAria">
+        <button class="btn btn-primary" type="submit" data-i18n="joinBtn">Join the launch list</button>
       </form>
-      <p class="form-note" aria-live="polite">Launching before the deadline. One email at launch. No newsletter, no spam.</p>
+      <p class="form-note" aria-live="polite" data-i18n="noteHero">Launching before the deadline. One email at launch. No newsletter, no spam.</p>
       <div class="buy-row">
-        <button class="btn btn-ghost buy-btn" type="button">I’d pay $29. Reserve mine <span class="arr">→</span></button>
+        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I’d pay $29. Reserve mine <span class="arr">→</span></button>
       </div>
     </div>
 
-    <p class="assure rise rise-4"><span>Runs without internet</span><i>·</i><span>Your Snagit library comes with you</span><i>·</i><span>Passwords blacked out automatically</span></p>
+    <p class="assure rise rise-4"><span data-i18n="assure1">Runs without internet</span><i>·</i><span data-i18n="assure2">Your Snagit library comes with you</span><i>·</i><span data-i18n="assure3">Passwords blacked out automatically</span></p>
   </header>
 
   <!-- App-Fenster -->
   <div class="stage rise rise-5">
     <div class="app-window" id="app-window" aria-label="StepShot app preview">
       <div class="win-bar">
-        <span class="win-title"><b>StepShot</b>&nbsp;&nbsp;Workspace settings · guide</span>
+        <span class="win-title" data-i18n="winTitle"><b>StepShot</b>&nbsp;&nbsp;Workspace settings · guide</span>
         <span class="win-controls" aria-hidden="true"><span>—</span><span>▢</span><span>✕</span></span>
       </div>
       <div class="toolbar" aria-hidden="true">
-        <span class="tool"><svg viewBox="0 0 24 24"><path d="M4 4l7 17 2.5-7.5L21 11z"/></svg><span>Select</span></span>
-        <span class="tool active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg><span>Steps</span></span>
-        <span class="tool"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M13 5h6v6"/></svg><span>Arrow</span></span>
-        <span class="tool"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Text</span></span>
-        <span class="tool"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="1"/><path d="M4 12h16"/></svg><span>Redact</span></span>
-        <span class="tool"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg><span>Crop</span></span>
+        <span class="tool"><svg viewBox="0 0 24 24"><path d="M4 4l7 17 2.5-7.5L21 11z"/></svg><span data-i18n="toolSelect">Select</span></span>
+        <span class="tool active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg><span data-i18n="toolSteps">Steps</span></span>
+        <span class="tool"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M13 5h6v6"/></svg><span data-i18n="toolArrow">Arrow</span></span>
+        <span class="tool"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span data-i18n="toolText">Text</span></span>
+        <span class="tool"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="1"/><path d="M4 12h16"/></svg><span data-i18n="toolRedact">Redact</span></span>
+        <span class="tool"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg><span data-i18n="toolCrop">Crop</span></span>
         <span class="spacer"></span>
-        <span class="export-btn">Export guide</span>
+        <span class="export-btn" data-i18n="exportGuide">Export guide</span>
       </div>
       <div class="win-body">
         <aside class="sidebar" aria-hidden="true">
-          <div class="side-label">Library</div>
-          <div class="capture-item active"><span class="thumb"></span><span><span class="t">Workspace settings</span><br><span class="s">Guide · 3 steps</span></span></div>
-          <div class="capture-item"><span class="thumb"></span><span><span class="t">Ticket #4821</span><br><span class="s">Guide · 6 steps</span></span></div>
-          <div class="capture-item"><span class="thumb"></span><span><span class="t">VPN rollout</span><br><span class="s">Guide · 9 steps</span></span></div>
-          <div class="capture-item"><span class="thumb"></span><span><span class="t">Bug report #114</span><br><span class="s">Capture</span></span></div>
-          <div class="capture-item"><span class="thumb"></span><span><span class="t">Release notes</span><br><span class="s">Capture</span></span></div>
+          <div class="side-label" data-i18n="libLabel">Library</div>
+          <div class="capture-item active"><span class="thumb"></span><span><span class="t" data-i18n="libItem1">Workspace settings</span><br><span class="s" data-i18n="libItem1s">Guide · 3 steps</span></span></div>
+          <div class="capture-item"><span class="thumb"></span><span><span class="t">Ticket #4821</span><br><span class="s" data-i18n="libItem2s">Guide · 6 steps</span></span></div>
+          <div class="capture-item"><span class="thumb"></span><span><span class="t" data-i18n="libItem3">VPN rollout</span><br><span class="s" data-i18n="libItem3s">Guide · 9 steps</span></span></div>
+          <div class="capture-item"><span class="thumb"></span><span><span class="t" data-i18n="libItem4">Bug report #114</span><br><span class="s" data-i18n="captureWord">Capture</span></span></div>
+          <div class="capture-item"><span class="thumb"></span><span><span class="t" data-i18n="libItem5">Release notes</span><br><span class="s" data-i18n="captureWord">Capture</span></span></div>
         </aside>
 
         <div class="canvas">
           <div class="sheet">
-            <div class="app-name">Admin console</div>
-            <h4>Workspace settings</h4>
+            <div class="app-name" data-i18n="sheetApp">Admin console</div>
+            <h4 data-i18n="sheetTitle">Workspace settings</h4>
             <div class="field-grid">
-              <div class="field"><b>Workspace</b><span>Support · EMEA</span></div>
-              <div class="field"><b>Admin email</b><span class="redacted">m.ops@beispiel.de</span></div>
-              <div class="field"><b>API token</b><span class="redacted">tok-51c9-demo</span></div>
-              <div class="field"><b>Region</b><span>Frankfurt</span></div>
+              <div class="field"><b data-i18n="fWorkspace">Workspace</b><span>Support · EMEA</span></div>
+              <div class="field"><b data-i18n="fAdminEmail">Admin email</b><span class="redacted">m.ops@beispiel.de</span></div>
+              <div class="field"><b data-i18n="fApiToken">API token</b><span class="redacted">tok-51c9-demo</span></div>
+              <div class="field"><b data-i18n="fRegion">Region</b><span>Frankfurt</span></div>
             </div>
-            <div class="total"><span>Single sign-on</span><b>Enabled</b></div>
+            <div class="total"><span data-i18n="fSso">Single sign-on</span><b data-i18n="fEnabled">Enabled</b></div>
             <span class="pin" style="left:-12px;top:88px">1</span>
             <span class="pin" style="right:9%;top:92px">2</span>
             <span class="pin" style="right:-12px;bottom:26px">3</span>
@@ -355,21 +362,21 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         </div>
 
         <aside class="inspector">
-          <div class="insp-label">Step guide</div>
-          <div class="step-row"><span class="step-n">1</span><span><b>Open workspace settings</b><span>From the admin console.</span></span></div>
-          <div class="step-row"><span class="step-n">2</span><span><b>Check the admin contact</b><span>Secrets are covered automatically.</span></span></div>
-          <div class="step-row"><span class="step-n">3</span><span><b>Turn on SSO</b><span>Save. The guide is written.</span></span></div>
+          <div class="insp-label" data-i18n="inspLabel">Step guide</div>
+          <div class="step-row"><span class="step-n">1</span><span><b data-i18n="step1t">Open workspace settings</b><span data-i18n="step1s">From the admin console.</span></span></div>
+          <div class="step-row"><span class="step-n">2</span><span><b data-i18n="step2t">Check the admin contact</b><span data-i18n="step2s">Secrets are covered automatically.</span></span></div>
+          <div class="step-row"><span class="step-n">3</span><span><b data-i18n="step3t">Turn on SSO</b><span data-i18n="step3s">Save. The guide is written.</span></span></div>
           <div class="found-list">
-            <div class="insp-label">Covered on this device</div>
-            <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Email address</div>
-            <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>API token</div>
+            <div class="insp-label" data-i18n="coveredLabel">Covered on this device</div>
+            <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="foundEmail">Email address</span></div>
+            <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="foundToken">API token</span></div>
           </div>
         </aside>
       </div>
       <div class="win-status">
-        <span><span class="dot">●</span>&nbsp; Saved locally</span>
-        <span>3 steps</span>
-        <span>2 secrets covered</span>
+        <span><span class="dot">●</span>&nbsp; <span data-i18n="statusSaved">Saved locally</span></span>
+        <span data-i18n="statusSteps">3 steps</span>
+        <span data-i18n="statusSecrets">2 secrets covered</span>
       </div>
     </div>
   </div>
@@ -378,26 +385,26 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   <section class="feature">
     <div class="feature-grid">
       <div class="f-text" data-reveal>
-        <p class="f-label">Scrolling capture</p>
-        <h2>Scrolling capture that finishes the page.</h2>
-        <p class="f-body">Long pages, tall spreadsheets, endless settings screens. Captured whole, first try. No black strip at the bottom, no second attempt at half speed.</p>
-        <div class="kbd-row"><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd></span><span>Press it. The screenshot is already saved.</span></div>
+        <p class="f-label" data-i18n="scrollLabel">Scrolling capture</p>
+        <h2 data-i18n="scrollH2">Scrolling capture that finishes the page.</h2>
+        <p class="f-body" data-i18n="scrollBody">Long pages, tall spreadsheets, endless settings screens. Captured whole, first try. No black strip at the bottom, no second attempt at half speed.</p>
+        <div class="kbd-row"><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd></span><span data-i18n="kbdText">Press it. The screenshot is already saved.</span></div>
       </div>
       <div class="detail" data-reveal>
         <div class="tallpage">
-          <div class="app-name">Settings</div>
-          <h4>Workspace preferences</h4>
-          <div class="tp-row"><b>Language</b><i style="max-width:46%"></i></div>
-          <div class="tp-row"><b>Email notifications</b><span class="toggle on"></span><i></i></div>
-          <div class="tp-row"><b>Two-factor sign-in</b><span class="toggle on"></span><i></i></div>
-          <div class="tp-row"><b>Session timeout</b><i style="max-width:30%"></i></div>
-          <div class="tp-row"><b>API access</b><span class="toggle"></span><i></i></div>
-          <div class="tp-row"><b>Audit log</b><i style="max-width:58%"></i></div>
-          <div class="tp-row"><b>Data export</b><i style="max-width:38%"></i></div>
+          <div class="app-name" data-i18n="tpApp">Settings</div>
+          <h4 data-i18n="tpTitle">Workspace preferences</h4>
+          <div class="tp-row"><b data-i18n="tpLanguage">Language</b><i style="max-width:46%"></i></div>
+          <div class="tp-row"><b data-i18n="tpEmail">Email notifications</b><span class="toggle on"></span><i></i></div>
+          <div class="tp-row"><b data-i18n="tpTwoFactor">Two-factor sign-in</b><span class="toggle on"></span><i></i></div>
+          <div class="tp-row"><b data-i18n="tpTimeout">Session timeout</b><i style="max-width:30%"></i></div>
+          <div class="tp-row"><b data-i18n="tpApi">API access</b><span class="toggle"></span><i></i></div>
+          <div class="tp-row"><b data-i18n="tpAudit">Audit log</b><i style="max-width:58%"></i></div>
+          <div class="tp-row"><b data-i18n="tpExport">Data export</b><i style="max-width:38%"></i></div>
           <div class="tp-track" aria-hidden="true"><i></i></div>
-          <span class="tp-chip">Full page · 4,120 px</span>
+          <span class="tp-chip" data-i18n="tpChip">Full page · 4,120 px</span>
         </div>
-        <p class="tp-caption">One capture: the whole settings page, top to bottom.</p>
+        <p class="tp-caption" data-i18n="tpCaption">One capture: the whole settings page, top to bottom.</p>
       </div>
     </div>
   </section>
@@ -406,16 +413,16 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   <section class="feature">
     <div class="feature-grid flip">
       <div class="f-text" data-reveal>
-        <p class="f-label">Step guide</p>
-        <h2>Record the workflow once.</h2>
-        <p class="f-body">StepShot turns your clicks into a numbered guide: every step with its screenshot and your words. This is the step-capture workflow your help pages are built on, the one Snagit now rents to you by the year. What you send is finished, not a rough draft you’ll spend an hour cleaning up.</p>
+        <p class="f-label" data-i18n="guideLabel">Step guide</p>
+        <h2 data-i18n="guideH2">Record the workflow once.</h2>
+        <p class="f-body" data-i18n="guideBody">StepShot turns your clicks into a numbered guide: every step with its screenshot and your words. This is the step-capture workflow your help pages are built on, the one Snagit now rents to you by the year. What you send is finished, not a rough draft you’ll spend an hour cleaning up.</p>
         <div class="export-row"><span class="export-chip">Markdown</span><span class="export-chip">PDF</span><span class="export-chip">HTML</span></div>
       </div>
       <div class="detail" data-reveal>
         <div class="guide-rows">
-          <div class="guide-row"><span class="step-n">1</span><span class="thumb"></span><span><b>Open the ticket</b><span>Click the customer name in the inbox.</span></span></div>
-          <div class="guide-row"><span class="step-n">2</span><span class="thumb"></span><span><b>Check the invoice</b><span>Compare the total with the order.</span></span></div>
-          <div class="guide-row"><span class="step-n">3</span><span class="thumb"></span><span><b>Send the reply</b><span>Use the template, attach the capture.</span></span></div>
+          <div class="guide-row"><span class="step-n">1</span><span class="thumb"></span><span><b data-i18n="g1t">Open the ticket</b><span data-i18n="g1s">Click the customer name in the inbox.</span></span></div>
+          <div class="guide-row"><span class="step-n">2</span><span class="thumb"></span><span><b data-i18n="g2t">Check the invoice</b><span data-i18n="g2s">Compare the total with the order.</span></span></div>
+          <div class="guide-row"><span class="step-n">3</span><span class="thumb"></span><span><b data-i18n="g3t">Send the reply</b><span data-i18n="g3s">Use the template, attach the capture.</span></span></div>
         </div>
       </div>
     </div>
@@ -425,24 +432,24 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   <section class="feature">
     <div class="feature-grid">
       <div class="f-text" data-reveal>
-        <p class="f-label">Auto-redact</p>
-        <h2>The key you forget to blur is the one that leaks.</h2>
-        <p class="f-body">StepShot finds emails, API keys, card numbers and names before you hit send, and covers them with solid blocks, not blur that can be undone. You review the list. Then you share, without the cold feeling.</p>
-        <p class="proof">The check runs on your PC. The image is never uploaded.</p>
+        <p class="f-label" data-i18n="redactLabel">Auto-redact</p>
+        <h2 data-i18n="redactH2">The key you forget to blur is the one that leaks.</h2>
+        <p class="f-body" data-i18n="redactBody">StepShot finds emails, API keys, card numbers and names before you hit send, and covers them with solid blocks, not blur that can be undone. You review the list. Then you share, without the cold feeling.</p>
+        <p class="proof" data-i18n="redactProof">The check runs on your PC. The image is never uploaded.</p>
       </div>
       <div class="detail" data-reveal>
         <div class="sheet">
-          <div class="app-name">Customer record</div>
+          <div class="app-name" data-i18n="recApp">Customer record</div>
           <h4>Anna Beispiel</h4>
           <div class="field-grid">
-            <div class="field"><b>Email</b><span class="redacted">anna@beispiel.de</span></div>
-            <div class="field"><b>Card</b><span class="redacted">4242 4242 4242 4242</span></div>
-            <div class="field"><b>API key</b><span class="redacted">key-8f31-demo</span></div>
-            <div class="field"><b>Plan</b><span>Business</span></div>
+            <div class="field"><b data-i18n="fEmail">Email</b><span class="redacted">anna@beispiel.de</span></div>
+            <div class="field"><b data-i18n="fCard">Card</b><span class="redacted">4242 4242 4242 4242</span></div>
+            <div class="field"><b data-i18n="fApiKey">API key</b><span class="redacted">key-8f31-demo</span></div>
+            <div class="field"><b data-i18n="fPlan">Plan</b><span>Business</span></div>
           </div>
         </div>
         <div class="found-list" style="border-top:0;margin-top:20px;padding-top:0">
-          <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>4 secrets found: review before sharing</div>
+          <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="found4">4 secrets found: review before sharing</span></div>
         </div>
       </div>
     </div>
@@ -450,64 +457,64 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
 
   <!-- Migration -->
   <section class="band">
-    <h2 data-reveal>Your Snagit library comes with you.</h2>
-    <p data-reveal>Point StepShot at your library folder and the .snagx captures import with their names and dates. Years of documentation don’t get stranded because a support contract ended.</p>
+    <h2 data-reveal data-i18n="migH2">Your Snagit library comes with you.</h2>
+    <p data-reveal data-i18n="migBody">Point StepShot at your library folder and the .snagx captures import with their names and dates. Years of documentation don’t get stranded because a support contract ended.</p>
   </section>
 
   <!-- Preis -->
   <section class="price">
-    <h2 data-reveal>Less than one year<br><span class="dim">of Snagit.</span></h2>
-    <p class="sub" data-reveal>$29, once. Two PCs, updates for this major version, works offline. There is nothing to cancel, because there is no subscription.</p>
+    <h2 data-reveal data-i18n="priceH2">Less than one year<br><span class="dim">of Snagit.</span></h2>
+    <p class="sub" data-reveal data-i18n="priceSub">$29, once. Two PCs, updates for this major version, works offline. There is nothing to cancel, because there is no subscription.</p>
     <div class="compare" data-reveal>
       <div class="compare-row mine">
-        <div><h3>StepShot</h3><p>Step guides recorded from your clicks, a redaction pass before you share, and your Snagit library imported.</p></div>
-        <div class="amount">$29<small>one-time</small></div>
+        <div><h3>StepShot</h3><p data-i18n="cmpStepShot">Step guides recorded from your clicks, a redaction pass before you share, and your Snagit library imported.</p></div>
+        <div class="amount">$29<small data-i18n="oneTime">one-time</small></div>
       </div>
       <div class="compare-row">
-        <div><h3>Snagit</h3><p>The benchmark: video recording, enterprise rollout, an ecosystem nothing on this page matches. Subscription-only since the 2025 release: stop paying and the app stops working.</p></div>
-        <div class="amount">$39<small>per user / year</small></div>
+        <div><h3>Snagit</h3><p data-i18n="cmpSnagit">The benchmark: video recording, enterprise rollout, an ecosystem nothing on this page matches. Subscription-only since the 2025 release: stop paying and the app stops working.</p></div>
+        <div class="amount">$39<small data-i18n="perYear">per user / year</small></div>
       </div>
       <div class="compare-row">
-        <div><h3>ScreenSnap Pro</h3><p>Polished capture and annotation, screen recording on top, and you can buy it today; StepShot is still in development. It doesn’t record step guides or import a Snagit library.</p></div>
-        <div class="amount">$34<small>one-time</small></div>
+        <div><h3>ScreenSnap Pro</h3><p data-i18n="cmpSnap">Polished capture and annotation, screen recording on top, and you can buy it today; StepShot is still in development. It doesn’t record step guides or import a Snagit library.</p></div>
+        <div class="amount">$34<small data-i18n="oneTime">one-time</small></div>
       </div>
       <div class="compare-row">
-        <div><h3>Screenpresso</h3><p>Capture with a document generator, a documentation staple for years. You assemble the documents yourself. Nothing is recorded from your clicks.</p></div>
-        <div class="amount">$29.99<small>one-time</small></div>
+        <div><h3>Screenpresso</h3><p data-i18n="cmpPresso">Capture with a document generator, a documentation staple for years. You assemble the documents yourself. Nothing is recorded from your clicks.</p></div>
+        <div class="amount">$29.99<small data-i18n="oneTime">one-time</small></div>
       </div>
       <div class="compare-row">
-        <div><h3>The free tools</h3><p>Snipping Tool and ShareX are genuinely good. They just don’t build your step guides or redact your API keys.</p></div>
-        <div class="amount">$0<small>forever</small></div>
+        <div><h3 data-i18n="cmpFreeT">The free tools</h3><p data-i18n="cmpFree">Snipping Tool and ShareX are genuinely good. They just don’t build your step guides or redact your API keys.</p></div>
+        <div class="amount">$0<small data-i18n="forever">forever</small></div>
       </div>
     </div>
-    <p class="price-note" data-reveal>One year of Snagit costs $39, and the app leaves with the subscription. StepShot is $29, once, and stays.</p>
+    <p class="price-note" data-reveal data-i18n="priceNote">One year of Snagit costs $39, and the app leaves with the subscription. StepShot is $29, once, and stays.</p>
   </section>
 
   <!-- Final CTA -->
   <section class="final">
-    <h2 data-reveal>Snagit 2024 support<br><span class="dim">ends December 31.</span></h2>
-    <p class="sub" data-reveal>Be on the list before it does. StepShot launches ahead of the deadline: one email with the download link and the $29 price. Nothing else.</p>
+    <h2 data-reveal data-i18n="finalH2">Snagit 2024 support<br><span class="dim">ends December 31.</span></h2>
+    <p class="sub" data-reveal data-i18n="finalSub">Be on the list before it does. StepShot launches ahead of the deadline: one email with the download link and the $29 price. Nothing else.</p>
     <div class="cta-block" data-reveal>
       <form class="signup-form" novalidate>
-        <input type="email" placeholder="you@company.com" autocomplete="email" aria-label="Email address">
-        <button class="btn btn-primary" type="submit">Join the launch list</button>
+        <input type="email" placeholder="you@company.com" autocomplete="email" aria-label="Email address" data-i18n-ph="emailPh" data-i18n-aria="emailAria">
+        <button class="btn btn-primary" type="submit" data-i18n="joinBtn">Join the launch list</button>
       </form>
-      <p class="form-note" aria-live="polite">Launching before the deadline. No newsletter, no spam.</p>
+      <p class="form-note" aria-live="polite" data-i18n="noteFinal">Launching before the deadline. No newsletter, no spam.</p>
       <div class="buy-row">
-        <button class="btn btn-ghost buy-btn" type="button">I’d pay $29. Reserve mine <span class="arr">→</span></button>
+        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I’d pay $29. Reserve mine <span class="arr">→</span></button>
       </div>
     </div>
   </section>
 
   <footer>
     <span class="wordmark">Step<i>Shot</i></span>
-    <p class="foot-line">StepShot is in development: built for the people who write the help pages, answer the tickets, and document the settings nobody else wants to open twice.</p>
-    <p class="f-label">Sources</p>
+    <p class="foot-line" data-i18n="footLine">StepShot is in development: built for the people who write the help pages, answer the tickets, and document the settings nobody else wants to open twice.</p>
+    <p class="f-label" data-i18n="srcLabel">Sources</p>
     <ul class="src">
-      <li>Snagit moved to annual subscription pricing with the 2025 release; cancelling stops the app from working, and support for Snagit 2024 ends December 31, 2026: TechSmith, <a href="https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025">support.techsmith.com</a> (checked December 20, 2026).</li>
-      <li>Snagit Individual at $39 per user per year: <a href="https://grabcanvas.com/guides/snagit-pricing-2026/">grabcanvas.com</a> pricing guide (updated November 25, 2026).</li>
-      <li>ScreenSnap Pro at $34 one-time: <a href="https://www.screensnap.pro/pricing">screensnap.pro/pricing</a> (checked December 20, 2026). Its user numbers are the maker’s own figures, not verified sales.</li>
-      <li>CleanShot X stays Mac-only, with no Windows version planned: <a href="https://cleanshot.com/pricing">cleanshot.com/pricing</a> (checked December 20, 2026).</li>
+      <li data-i18n="src1">Snagit moved to annual subscription pricing with the 2025 release; cancelling stops the app from working, and support for Snagit 2024 ends December 31, 2026: TechSmith, <a href="https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025">support.techsmith.com</a> (checked December 20, 2026).</li>
+      <li data-i18n="src2">Snagit Individual at $39 per user per year: <a href="https://grabcanvas.com/guides/snagit-pricing-2026/">grabcanvas.com</a> pricing guide (updated November 25, 2026).</li>
+      <li data-i18n="src3">ScreenSnap Pro at $34 one-time: <a href="https://www.screensnap.pro/pricing">screensnap.pro/pricing</a> (checked December 20, 2026). Its user numbers are the maker’s own figures, not verified sales.</li>
+      <li data-i18n="src4">CleanShot X stays Mac-only, with no Windows version planned: <a href="https://cleanshot.com/pricing">cleanshot.com/pricing</a> (checked December 20, 2026).</li>
     </ul>
   </footer>
 </div>
@@ -516,6 +523,211 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
 (function(){
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Sprache: Auto-Erkennung + DE|EN-Umschalter ---------- */
+  var I18N = {
+    en: {
+      metaTitle: "StepShot: Snagit 2024 support ends December 31, 2026",
+      metaDesc: "StepShot imports your Snagit library and records step guides from your clicks. $29, once. No subscription.",
+      navPrice: "<b>$29</b> once · Windows",
+      navJoin: "Join the list",
+      heroEyebrow: "Still on Snagit 2024?",
+      heroH1: "Snagit 2024 support ends<br><span class=\"dim\">December 31, 2026.</span>",
+      heroSub: "StepShot imports your Snagit library, .snagx files and all, and builds the same step guides your documentation runs on. It costs <b>$29, once</b>. One year of the subscription TechSmith is moving you to costs $39, and when you stop paying, the app stops opening.",
+      emailPh: "you@company.com",
+      emailAria: "Email address",
+      joinBtn: "Join the launch list",
+      noteHero: "Launching before the deadline. One email at launch. No newsletter, no spam.",
+      noteFinal: "Launching before the deadline. No newsletter, no spam.",
+      buyBtn: "I’d pay $29. Reserve mine <span class=\"arr\">→</span>",
+      assure1: "Runs without internet",
+      assure2: "Your Snagit library comes with you",
+      assure3: "Passwords blacked out automatically",
+      winTitle: "<b>StepShot</b>&nbsp;&nbsp;Workspace settings · guide",
+      toolSelect: "Select", toolSteps: "Steps", toolArrow: "Arrow", toolText: "Text", toolRedact: "Redact", toolCrop: "Crop",
+      exportGuide: "Export guide",
+      libLabel: "Library",
+      libItem1: "Workspace settings", libItem1s: "Guide · 3 steps", libItem2s: "Guide · 6 steps",
+      libItem3: "VPN rollout", libItem3s: "Guide · 9 steps",
+      libItem4: "Bug report #114", libItem5: "Release notes", captureWord: "Capture",
+      sheetApp: "Admin console", sheetTitle: "Workspace settings",
+      fWorkspace: "Workspace", fAdminEmail: "Admin email", fApiToken: "API token", fRegion: "Region",
+      fSso: "Single sign-on", fEnabled: "Enabled",
+      inspLabel: "Step guide",
+      step1t: "Open workspace settings", step1s: "From the admin console.",
+      step2t: "Check the admin contact", step2s: "Secrets are covered automatically.",
+      step3t: "Turn on SSO", step3s: "Save. The guide is written.",
+      coveredLabel: "Covered on this device", foundEmail: "Email address", foundToken: "API token",
+      statusSaved: "Saved locally", statusSteps: "3 steps", statusSecrets: "2 secrets covered",
+      scrollLabel: "Scrolling capture",
+      scrollH2: "Scrolling capture that finishes the page.",
+      scrollBody: "Long pages, tall spreadsheets, endless settings screens. Captured whole, first try. No black strip at the bottom, no second attempt at half speed.",
+      kbdText: "Press it. The screenshot is already saved.",
+      tpApp: "Settings", tpTitle: "Workspace preferences",
+      tpLanguage: "Language", tpEmail: "Email notifications", tpTwoFactor: "Two-factor sign-in",
+      tpTimeout: "Session timeout", tpApi: "API access", tpAudit: "Audit log", tpExport: "Data export",
+      tpChip: "Full page · 4,120 px",
+      tpCaption: "One capture: the whole settings page, top to bottom.",
+      guideLabel: "Step guide",
+      guideH2: "Record the workflow once.",
+      guideBody: "StepShot turns your clicks into a numbered guide: every step with its screenshot and your words. This is the step-capture workflow your help pages are built on, the one Snagit now rents to you by the year. What you send is finished, not a rough draft you’ll spend an hour cleaning up.",
+      g1t: "Open the ticket", g1s: "Click the customer name in the inbox.",
+      g2t: "Check the invoice", g2s: "Compare the total with the order.",
+      g3t: "Send the reply", g3s: "Use the template, attach the capture.",
+      redactLabel: "Auto-redact",
+      redactH2: "The key you forget to blur is the one that leaks.",
+      redactBody: "StepShot finds emails, API keys, card numbers and names before you hit send, and covers them with solid blocks, not blur that can be undone. You review the list. Then you share, without the cold feeling.",
+      redactProof: "The check runs on your PC. The image is never uploaded.",
+      recApp: "Customer record", fEmail: "Email", fCard: "Card", fApiKey: "API key", fPlan: "Plan",
+      found4: "4 secrets found: review before sharing",
+      migH2: "Your Snagit library comes with you.",
+      migBody: "Point StepShot at your library folder and the .snagx captures import with their names and dates. Years of documentation don’t get stranded because a support contract ended.",
+      priceH2: "Less than one year<br><span class=\"dim\">of Snagit.</span>",
+      priceSub: "$29, once. Two PCs, updates for this major version, works offline. There is nothing to cancel, because there is no subscription.",
+      cmpStepShot: "Step guides recorded from your clicks, a redaction pass before you share, and your Snagit library imported.",
+      cmpSnagit: "The benchmark: video recording, enterprise rollout, an ecosystem nothing on this page matches. Subscription-only since the 2025 release: stop paying and the app stops working.",
+      perYear: "per user / year",
+      cmpSnap: "Polished capture and annotation, screen recording on top, and you can buy it today; StepShot is still in development. It doesn’t record step guides or import a Snagit library.",
+      cmpPresso: "Capture with a document generator, a documentation staple for years. You assemble the documents yourself. Nothing is recorded from your clicks.",
+      cmpFreeT: "The free tools",
+      cmpFree: "Snipping Tool and ShareX are genuinely good. They just don’t build your step guides or redact your API keys.",
+      oneTime: "one-time", forever: "forever",
+      priceNote: "One year of Snagit costs $39, and the app leaves with the subscription. StepShot is $29, once, and stays.",
+      finalH2: "Snagit 2024 support<br><span class=\"dim\">ends December 31.</span>",
+      finalSub: "Be on the list before it does. StepShot launches ahead of the deadline: one email with the download link and the $29 price. Nothing else.",
+      footLine: "StepShot is in development: built for the people who write the help pages, answer the tickets, and document the settings nobody else wants to open twice.",
+      srcLabel: "Sources",
+      src1: "Snagit moved to annual subscription pricing with the 2025 release; cancelling stops the app from working, and support for Snagit 2024 ends December 31, 2026: TechSmith, <a href=\"https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025\">support.techsmith.com</a> (checked December 20, 2026).",
+      src2: "Snagit Individual at $39 per user per year: <a href=\"https://grabcanvas.com/guides/snagit-pricing-2026/\">grabcanvas.com</a> pricing guide (updated November 25, 2026).",
+      src3: "ScreenSnap Pro at $34 one-time: <a href=\"https://www.screensnap.pro/pricing\">screensnap.pro/pricing</a> (checked December 20, 2026). Its user numbers are the maker’s own figures, not verified sales.",
+      src4: "CleanShot X stays Mac-only, with no Windows version planned: <a href=\"https://cleanshot.com/pricing\">cleanshot.com/pricing</a> (checked December 20, 2026).",
+      msgInvalid: "That email doesn’t look right. Mind checking it?",
+      msgSending: "Sending…",
+      msgError: "Something went wrong sending that. Please try again.",
+      msgOk: "You’re on the list. One email at launch: the download link and the price.",
+      msgBuy: "Not for sale yet, and no fake checkout. Join the launch list and you’ll get the launch email at $29, the day it opens."
+    },
+    de: {
+      metaTitle: "StepShot: Der Support für Snagit 2024 endet am 31. Dezember 2026",
+      metaDesc: "StepShot importiert deine Snagit-Bibliothek und erstellt Schritt-Anleitungen aus deinen Klicks. 29 $, einmalig. Kein Abo.",
+      navPrice: "<b>29 $</b> einmalig · Windows",
+      navJoin: "Auf die Liste",
+      heroEyebrow: "Noch auf Snagit 2024?",
+      heroH1: "Der Support für Snagit 2024 endet<br><span class=\"dim\">am 31. Dezember 2026.</span>",
+      heroSub: "StepShot importiert deine Snagit-Bibliothek, .snagx-Dateien inklusive, und erstellt dieselben Schritt-Anleitungen, auf denen deine Dokumentation läuft. Es kostet <b>29 $, einmalig</b>. Ein Jahr des Abos, auf das TechSmith dich umstellt, kostet 39 $. Und sobald du nicht mehr zahlst, öffnet sich die App nicht mehr.",
+      emailPh: "name@firma.de",
+      emailAria: "E-Mail-Adresse",
+      joinBtn: "Auf die Launch-Liste",
+      noteHero: "Start noch vor der Frist. Eine E-Mail zum Start. Kein Newsletter, kein Spam.",
+      noteFinal: "Start noch vor der Frist. Kein Newsletter, kein Spam.",
+      buyBtn: "Ich würde 29 $ zahlen. Meins reservieren <span class=\"arr\">→</span>",
+      assure1: "Läuft ohne Internet",
+      assure2: "Deine Snagit-Bibliothek zieht mit um",
+      assure3: "Passwörter werden automatisch geschwärzt",
+      winTitle: "<b>StepShot</b>&nbsp;&nbsp;Arbeitsbereich-Einstellungen · Anleitung",
+      toolSelect: "Auswahl", toolSteps: "Schritte", toolArrow: "Pfeil", toolText: "Text", toolRedact: "Schwärzen", toolCrop: "Zuschneiden",
+      exportGuide: "Anleitung exportieren",
+      libLabel: "Bibliothek",
+      libItem1: "Arbeitsbereich-Einstellungen", libItem1s: "Anleitung · 3 Schritte", libItem2s: "Anleitung · 6 Schritte",
+      libItem3: "VPN-Einführung", libItem3s: "Anleitung · 9 Schritte",
+      libItem4: "Fehlerbericht #114", libItem5: "Versionshinweise", captureWord: "Aufnahme",
+      sheetApp: "Admin-Konsole", sheetTitle: "Arbeitsbereich-Einstellungen",
+      fWorkspace: "Arbeitsbereich", fAdminEmail: "Admin-E-Mail", fApiToken: "API-Token", fRegion: "Region",
+      fSso: "Single Sign-on", fEnabled: "Aktiviert",
+      inspLabel: "Schritt-Anleitung",
+      step1t: "Arbeitsbereich-Einstellungen öffnen", step1s: "Aus der Admin-Konsole.",
+      step2t: "Admin-Kontakt prüfen", step2s: "Geheimnisse werden automatisch abgedeckt.",
+      step3t: "SSO aktivieren", step3s: "Speichern. Die Anleitung ist geschrieben.",
+      coveredLabel: "Auf diesem Gerät abgedeckt", foundEmail: "E-Mail-Adresse", foundToken: "API-Token",
+      statusSaved: "Lokal gespeichert", statusSteps: "3 Schritte", statusSecrets: "2 Geheimnisse abgedeckt",
+      scrollLabel: "Scroll-Aufnahme",
+      scrollH2: "Die Scroll-Aufnahme schafft die ganze Seite.",
+      scrollBody: "Lange Seiten, hohe Tabellen, endlose Einstellungsfenster. Komplett aufgenommen, beim ersten Versuch. Kein schwarzer Streifen am Ende, kein zweiter Anlauf in halber Geschwindigkeit.",
+      kbdText: "Drücken. Der Screenshot ist schon gespeichert.",
+      tpApp: "Einstellungen", tpTitle: "Arbeitsbereich-Voreinstellungen",
+      tpLanguage: "Sprache", tpEmail: "E-Mail-Benachrichtigungen", tpTwoFactor: "Zwei-Faktor-Anmeldung",
+      tpTimeout: "Sitzungs-Timeout", tpApi: "API-Zugriff", tpAudit: "Audit-Protokoll", tpExport: "Datenexport",
+      tpChip: "Ganze Seite · 4.120 px",
+      tpCaption: "Eine Aufnahme: die komplette Einstellungsseite, von oben bis unten.",
+      guideLabel: "Schritt-Anleitung",
+      guideH2: "Nimm den Ablauf einmal auf.",
+      guideBody: "StepShot macht aus deinen Klicks eine nummerierte Anleitung: jeder Schritt mit seinem Screenshot und deinen Worten. Genau so entstehen die Hilfe-Seiten, die dein Team pflegt. Snagit vermietet dir diesen Ablauf inzwischen im Jahresabo. Was du verschickst, ist fertig. Kein Rohentwurf, an dem du noch eine Stunde feilst.",
+      g1t: "Ticket öffnen", g1s: "Klicke auf den Kundennamen im Posteingang.",
+      g2t: "Rechnung prüfen", g2s: "Gleiche den Betrag mit der Bestellung ab.",
+      g3t: "Antwort senden", g3s: "Vorlage nutzen, Aufnahme anhängen.",
+      redactLabel: "Automatisch schwärzen",
+      redactH2: "Der Key, den du zu schwärzen vergisst, ist der, der durchsickert.",
+      redactBody: "StepShot findet E-Mails, API-Keys, Kartennummern und Namen, bevor du auf Senden klickst, und deckt sie mit massiven Blöcken ab. Kein Weichzeichner, den jemand rückgängig machen kann. Du prüfst die Liste. Dann teilst du, ohne das mulmige Gefühl.",
+      redactProof: "Die Prüfung läuft auf deinem PC. Das Bild wird nie hochgeladen.",
+      recApp: "Kundendatensatz", fEmail: "E-Mail", fCard: "Karte", fApiKey: "API-Key", fPlan: "Tarif",
+      found4: "4 Geheimnisse gefunden: vor dem Teilen prüfen",
+      migH2: "Deine Snagit-Bibliothek zieht mit um.",
+      migBody: "Zeige StepShot auf deinen Bibliotheks-Ordner, und die .snagx-Aufnahmen werden mit Namen und Datum importiert. Jahre an Dokumentation bleiben nicht liegen, nur weil ein Support-Vertrag endet.",
+      priceH2: "Weniger als ein Jahr<br><span class=\"dim\">Snagit.</span>",
+      priceSub: "29 $, einmalig. Zwei PCs, Updates für diese Hauptversion, läuft offline. Es gibt nichts zu kündigen, weil es kein Abo gibt.",
+      cmpStepShot: "Schritt-Anleitungen aus deinen Klicks, ein Schwärzungs-Durchlauf vor dem Teilen und deine importierte Snagit-Bibliothek.",
+      cmpSnagit: "Der Maßstab: Videoaufnahme, Rollout für Unternehmen, ein Ökosystem, an das auf dieser Seite nichts heranreicht. Seit der Version 2025 nur im Abo. Wer nicht mehr zahlt, dessen App funktioniert nicht mehr.",
+      perYear: "pro Nutzer / Jahr",
+      cmpSnap: "Saubere Aufnahme und Annotation, dazu Bildschirm-Video, und du kannst es heute kaufen. StepShot ist noch in Entwicklung. Es zeichnet keine Schritt-Anleitungen auf und importiert keine Snagit-Bibliothek.",
+      cmpPresso: "Aufnahme mit Dokumenten-Generator, seit Jahren ein Doku-Standard. Die Dokumente stellst du selbst zusammen. Aus deinen Klicks wird nichts aufgezeichnet.",
+      cmpFreeT: "Die Gratis-Tools",
+      cmpFree: "Snipping Tool und ShareX sind wirklich gut. Sie bauen nur keine Schritt-Anleitungen und schwärzen keine API-Keys.",
+      oneTime: "einmalig", forever: "für immer",
+      priceNote: "Ein Jahr Snagit kostet 39 $, und die App geht mit dem Abo. StepShot kostet 29 $, einmalig, und bleibt.",
+      finalH2: "Der Support für Snagit 2024<br><span class=\"dim\">endet am 31. Dezember.</span>",
+      finalSub: "Sei auf der Liste, bevor es so weit ist. StepShot startet vor der Frist: eine E-Mail mit Download-Link und dem Preis von 29 $. Mehr nicht.",
+      footLine: "StepShot ist in Entwicklung: gebaut für die Menschen, die Hilfe-Seiten schreiben, Tickets beantworten und Einstellungen dokumentieren, die sonst niemand zweimal öffnen will.",
+      srcLabel: "Quellen",
+      src1: "Snagit wechselte mit der Version 2025 zu jährlichen Abo-Preisen. Bei Kündigung funktioniert die App nicht mehr, und der Support für Snagit 2024 endet am 31. Dezember 2026: TechSmith, <a href=\"https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025\">support.techsmith.com</a> (geprüft am 20. Dezember 2026).",
+      src2: "Snagit Individual für 39 $ pro Nutzer und Jahr: <a href=\"https://grabcanvas.com/guides/snagit-pricing-2026/\">grabcanvas.com</a> Preisübersicht (aktualisiert am 25. November 2026).",
+      src3: "ScreenSnap Pro für 34 $ einmalig: <a href=\"https://www.screensnap.pro/pricing\">screensnap.pro/pricing</a> (geprüft am 20. Dezember 2026). Die Nutzerzahlen dort sind Angaben des Herstellers, keine geprüften Verkaufszahlen.",
+      src4: "CleanShot X bleibt Mac-exklusiv, eine Windows-Version ist nicht geplant: <a href=\"https://cleanshot.com/pricing\">cleanshot.com/pricing</a> (geprüft am 20. Dezember 2026).",
+      msgInvalid: "Die E-Mail sieht nicht richtig aus. Kurz prüfen?",
+      msgSending: "Wird gesendet.",
+      msgError: "Beim Senden ist etwas schiefgegangen. Bitte noch einmal versuchen.",
+      msgOk: "Du bist auf der Liste. Eine E-Mail zum Start: der Download-Link und der Preis.",
+      msgBuy: "Noch nicht zu kaufen, und kein Fake-Checkout. Trag dich in die Launch-Liste ein, und du bekommst die Start-E-Mail zu 29 $ an dem Tag, an dem es losgeht."
+    }
+  };
+  var LANG = "en";
+  try {
+    var stored = window.sessionStorage.getItem("stepshot-lang");
+    if (stored === "de" || stored === "en") LANG = stored;
+    else {
+      var nav = (navigator.language || "en").toLowerCase();
+      LANG = nav.indexOf("de") === 0 ? "de" : "en";
+    }
+  } catch (e) {
+    var nav2 = (navigator.language || "en").toLowerCase();
+    LANG = nav2.indexOf("de") === 0 ? "de" : "en";
+  }
+  function T(key){ return (I18N[LANG] && I18N[LANG][key]) || I18N.en[key] || ""; }
+  function applyLang(lang){
+    LANG = I18N[lang] ? lang : "en";
+    document.documentElement.lang = LANG;
+    document.title = T("metaTitle");
+    var md = document.querySelector("meta[name=description]");
+    if (md) md.setAttribute("content", T("metaDesc"));
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var v = T(el.getAttribute("data-i18n"));
+      if (v) el.innerHTML = v;
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      el.setAttribute("placeholder", T(el.getAttribute("data-i18n-ph")));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria")));
+    });
+    document.querySelectorAll("[data-setlang]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-setlang") === LANG ? "true" : "false");
+    });
+    try { window.sessionStorage.setItem("stepshot-lang", LANG); } catch (e) {}
+  }
+  document.querySelectorAll("[data-setlang]").forEach(function(btn){
+    btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-setlang")); });
+  });
+  applyLang(LANG);
+
 
   /* ---------- Scroll-Reveals ---------- */
   var revealEls = document.querySelectorAll("[data-reveal]");
@@ -577,28 +789,28 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       var email = input.value.trim();
       var note = noteFor(form);
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-        setNote(note, "That email doesn’t look right. Mind checking it?", "warn");
+        setNote(note, T("msgInvalid"), "warn");
         input.focus();
         return;
       }
       var btn = form.querySelector("button[type=submit]");
       btn.disabled = true;
-      setNote(note, "Sending…");
+      setNote(note, T("msgSending"));
       fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ email: email, intent: "launch-list", price: "$29" })
+        body: JSON.stringify({ email: email, intent: "launch-list", price: "$29", lang: LANG })
       }).then(function(r){
         btn.disabled = false;
         if(r.ok){
           input.value = "";
-          setNote(note, checkSvg + "<span>You’re on the list. One email at launch: the download link and the price.</span>", "ok");
+          setNote(note, checkSvg + "<span>" + T("msgOk") + "</span>", "ok");
         } else {
-          setNote(note, "Something went wrong sending that. Please try again.", "warn");
+          setNote(note, T("msgError"), "warn");
         }
       }).catch(function(){
         btn.disabled = false;
-        setNote(note, "Something went wrong sending that. Please try again.", "warn");
+        setNote(note, T("msgError"), "warn");
       });
     });
   });
@@ -608,10 +820,10 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ intent: "buy-29", price: "$29" })
+        body: JSON.stringify({ intent: "buy-29", price: "$29", lang: LANG })
       }).catch(function(){});
       var note = noteFor(btn);
-      setNote(note, checkSvg + "<span>Not for sale yet, and no fake checkout. Join the launch list and you’ll get the launch email at $29, the day it opens.</span>", "ok");
+      setNote(note, checkSvg + "<span>" + T("msgBuy") + "</span>", "ok");
       var block = btn.closest(".cta-block");
       var input = block ? block.querySelector("input[type=email]") : null;
       if(input) input.focus({ preventScroll: true });
