@@ -9,6 +9,7 @@
 <title>Andreas Krieger Software</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-motion")}}catch(e){}</script>
 <style>
 :root{
   --bg:#0D0D0D; --surface:#141414; --surface2:#1A1A1A; --text:#F5F5F5; --body:#C9C9C9; --muted:#8A8A8A;
@@ -22,17 +23,15 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
 ::selection{background:rgba(165,200,255,.28)}
 
 /* ---------- Shared ---------- */
-.variant{display:block}
-.variant.active{display:block;animation:vin .7s var(--ease)}
-@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .wrap-wide{max-width:1240px;margin:0 auto;padding:0 24px}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
 .muted{color:var(--muted)}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--body);border:1px solid var(--hair);border-radius:999px;padding:6px 14px;background:var(--surface2);white-space:nowrap}
 .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:1;transform:none}
+.js-motion .reveal{opacity:0;transform:translateY(64px) scale(.97);transition:opacity .75s cubic-bezier(.33,1,.68,1),transform .75s cubic-bezier(.33,1,.68,1)}
+.js-motion .reveal.in{opacity:1;transform:none}
 .caption{font-size:14px;color:var(--muted);margin:16px 2px 0;line-height:1.55}
 .vhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--hair);flex-wrap:wrap}
 .wordmark{font-size:19px;font-weight:700;letter-spacing:-.01em;text-decoration:none}
@@ -53,7 +52,8 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
 .brandline{font-weight:800;letter-spacing:-.03em;line-height:1.14;margin:0}
 
 /* ---------- App windows (shared, from the adopted prototype) ---------- */
-.win{border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.5),0 12px 32px rgba(0,0,0,.45),0 32px 80px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1)}
+.win{border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.5),0 12px 32px rgba(0,0,0,.45),0 32px 80px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.win:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.5),0 18px 42px rgba(0,0,0,.5),0 42px 96px rgba(0,0,0,.55)}
 .win svg{flex:none;display:block}
 .vlip{background:#111214;color:#EDEDEF;font-size:13px}
 .vlip-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#17181A;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
@@ -84,7 +84,9 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
 .clip-s{color:#9A9AA0;font-size:12px;margin-top:3px;line-height:1.4;word-break:break-word}
 .clip-m{display:flex;gap:7px;align-items:center;margin-top:8px;font-size:11px;color:#7C7C84;flex-wrap:wrap}
 .tag{font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#C9C9CE}
-.vlip-detail{padding:20px;min-width:0;background:#131416}
+.vlip-detail{padding:20px;min-width:0;background:#131416;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js-motion .vlip-scene:not(.played) .vlip-detail{opacity:.28;transform:translateX(24px)}
+.js-motion .vlip-scene.played .vlip-detail{opacity:1;transform:none}
 .dtags{display:flex;gap:8px;flex-wrap:wrap}
 .dtag{font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#C9C9CE}
 .dtag.acc{background:rgba(165,200,255,.16);border-color:rgba(165,200,255,.4);color:var(--accent)}
@@ -112,7 +114,8 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
 .ss-body{display:grid;grid-template-columns:1fr 118px;min-height:290px}
 .ss-canvas{background-color:#F2F4F7;background-image:linear-gradient(45deg,#E7ECF1 25%,transparent 25%),linear-gradient(-45deg,#E7ECF1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#E7ECF1 75%),linear-gradient(-45deg,transparent 75%,#E7ECF1 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;padding:26px;display:flex;align-items:flex-start;justify-content:center}
 .ticket{background:#fff;border:1px solid #E0E6ED;border-radius:14px;box-shadow:0 10px 30px rgba(23,34,46,.12);padding:20px;width:100%;max-width:430px;position:relative}
-.stepbadge{position:absolute;top:-13px;left:-13px;width:27px;height:27px;border-radius:50%;background:#F2762E;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px;box-shadow:0 4px 10px rgba(242,118,46,.4)}
+.stepbadge{position:absolute;top:-13px;left:-13px;width:27px;height:27px;border-radius:50%;background:#F2762E;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px;box-shadow:0 4px 10px rgba(242,118,46,.4);transition:transform .45s var(--ease)}
+.ss-step-pulse .stepbadge{transform:scale(1.12)}
 .ticket-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ticket h4{margin:0;font-size:16.5px}
 .openpill{background:#FDEBDD;color:#B44E0C;font-weight:700;font-size:11.5px;padding:3px 10px;border-radius:999px}
@@ -125,33 +128,75 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
 .tool{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:10px 4px;border:1px solid transparent;background:transparent;border-radius:11px;color:#41505F;font-size:11.5px;font-weight:600;margin-bottom:5px}
 .tool.on{background:#2563EB;color:#fff}
 .ss-strip{display:flex;gap:10px;padding:12px 16px;border-top:1px solid #E4E9EF;flex-wrap:wrap;background:#fff}
-.stepthumb{border:1.5px solid #D8DEE7;border-radius:10px;padding:9px 14px;font-weight:600;color:#41505F;font-size:12.5px;background:#F7F9FB}
+.stepthumb{border:1.5px solid #D8DEE7;border-radius:10px;padding:9px 14px;font-weight:600;color:#41505F;font-size:12.5px;background:#F7F9FB;transition:border-color .45s var(--ease),color .45s var(--ease),background .45s var(--ease)}
 .stepthumb.on{border-color:#2563EB;color:#17222E;background:#EAF0FE}
 @media(max-width:560px){.ss-body{grid-template-columns:1fr}.ss-rail{display:none}.ss-canvas{padding:22px 14px}}
 
-/* ---------- M1: Monument Pur ---------- */
-.m1-hero{padding:clamp(64px,10vw,110px) 0 clamp(56px,8vw,90px);position:relative}
-.m1-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 320px at 20% 20%,rgba(165,200,255,.06),transparent 70%);pointer-events:none}
-.m1-hero h1{font-size:clamp(46px,10.5vw,118px);line-height:1.0;letter-spacing:-.04em;margin:0;font-weight:800;position:relative}
-.m1-hero p{font-size:clamp(17px,2.4vw,20px);line-height:1.65;color:var(--body);max-width:600px;margin:34px 0 0}
-.m1-brand{border-top:1px solid var(--hair);padding:clamp(48px,7vw,70px) 0}
-.m1-brand p{font-size:clamp(32px,6vw,66px)}
-.m1-section{padding:clamp(64px,9vw,100px) 0 0}
-.m1-index{border-top:1px solid var(--hair)}
-.m1-item{padding:clamp(44px,6vw,64px) 0;border-bottom:1px solid var(--hair)}
-.m1-item-top{display:flex;align-items:flex-start;gap:clamp(16px,4vw,48px);flex-wrap:wrap}
-.m1-num{font-size:clamp(48px,8vw,96px);font-weight:800;color:rgba(255,255,255,.16);line-height:.95;letter-spacing:-.03em}
-.m1-item h3{font-size:clamp(38px,7vw,78px);margin:0;letter-spacing:-.035em;font-weight:800;line-height:1}
-.m1-item .status{margin-left:auto;margin-top:12px}
-.m1-item .ptext{font-size:18px;line-height:1.7;color:var(--body);max-width:660px;margin:26px 0 0}
-.m1-item .win{margin-top:40px}
-.brave-ghost{font-size:clamp(52px,11vw,120px);font-weight:900;letter-spacing:-.04em;color:rgba(255,255,255,.13);line-height:1.05;margin-top:40px;white-space:nowrap;overflow:hidden}
+/* ---------- Kinobühne (production) ---------- */
+.kino{position:relative}
+.k-hero{padding:clamp(56px,8vw,104px) 0 clamp(84px,9vw,118px);position:relative}
+.k-hero-copy{max-width:800px;margin-left:clamp(0px,5vw,72px)}
+.k-hero h1{font-size:clamp(44px,7.2vw,84px);line-height:1.02;letter-spacing:-.035em;margin:0;font-weight:800}
+.line-mask{display:block}
+.line-inner{display:block}
+.js-motion .line-mask{overflow:hidden}
+.js-motion .line-inner{transform:translateY(110%);animation:lineUp .85s var(--ease) forwards}
+.js-motion .line-inner.delay{animation-delay:.09s}
+@keyframes lineUp{to{transform:none}}
+.k-hero-copy p{font-size:clamp(17px,2.2vw,20px);line-height:1.7;color:var(--body);max-width:600px;margin:30px 0 0}
+.js-motion .k-hero-copy p{opacity:0;animation:fadeUp .8s var(--ease) .25s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.k-stage{position:relative;max-width:1080px;margin:clamp(54px,7vw,86px) auto 0;perspective:1400px}
+.k-stage::before{content:"";position:absolute;left:-6%;right:-6%;top:-16%;height:76%;background:radial-gradient(closest-side,rgba(165,200,255,.17),transparent 70%);pointer-events:none;z-index:0}
+.k-floor{position:absolute;left:7%;right:7%;bottom:-38px;height:76px;background:radial-gradient(closest-side,rgba(0,0,0,.58),transparent 72%);filter:blur(10px);z-index:0;pointer-events:none}
+.hero-window{position:relative;z-index:1}
+.js-motion .hero-window{opacity:0;animation:stageIn .9s var(--ease) .35s forwards}
+@keyframes stageIn{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+.hero-tilt{transform-style:preserve-3d;will-change:transform}
+.k-brand{border-top:1px solid var(--hair);padding:clamp(34px,5vw,54px) 0 clamp(64px,8vw,96px)}
+.k-brand .brandline{font-size:clamp(30px,5.4vw,58px);max-width:920px}
+.k-products{padding-top:6px}
+.k-scene{padding:clamp(72px,10vw,130px) 0;border-top:1px solid var(--hair)}
+.k-scene-head{display:flex;align-items:flex-start;gap:clamp(16px,3vw,34px);flex-wrap:wrap}
+.k-scene-num{font-size:15px;font-weight:700;letter-spacing:.22em;color:var(--muted);padding-top:clamp(10px,2vw,20px)}
+.k-scene h3{font-size:clamp(44px,8vw,96px);line-height:.96;letter-spacing:-.035em;margin:0;font-weight:800}
+.k-scene .status{margin-left:auto;margin-top:14px}
+.k-scene .ptext{font-size:clamp(17px,2.2vw,20px);line-height:1.7;color:var(--body);max-width:640px;margin:28px 0 0}
+.k-visual{margin-top:clamp(36px,5vw,52px)}
+.brave-visual{max-width:1040px}
+.brave-window{border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid rgba(255,255,255,.1);box-shadow:0 1px 2px rgba(0,0,0,.5),0 18px 44px rgba(0,0,0,.48),0 48px 110px rgba(0,0,0,.52);aspect-ratio:1590/909;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.brave-window:hover{transform:translateY(-4px)}
+.brave-window img{display:block;width:100%;height:100%;object-fit:cover}
+.scene-offset .k-visual{max-width:900px;margin-left:auto}
+.brave-visual{position:relative}
+.brave-visual::before{content:"";position:absolute;inset:-52px 0 auto;height:230px;background:radial-gradient(closest-side,rgba(165,200,255,.09),transparent 72%);pointer-events:none;z-index:0}
+.brave-visual .brave-window{position:relative;z-index:1}
+.k-feats{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(3,1fr)}
+.k-feats.two{grid-template-columns:repeat(2,1fr)}
+.k-feat{position:relative;display:flex;gap:14px;padding:20px 24px 6px 0;transition:opacity .55s var(--ease)}
+.k-feat::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:0;background:#A5C8FF;transition:width .65s cubic-bezier(.645,.045,.355,1)}
+.k-feat.on::before{width:46px}
+.js-motion .k-feat{opacity:.4}
+.js-motion .k-feat.on{opacity:1}
+.k-feat-num{font-size:12px;font-weight:800;letter-spacing:.14em;color:#8A8A8A;transition:color .5s;padding-top:2px}
+.k-feat.on .k-feat-num{color:#A5C8FF}
+.k-feat-title{font-size:15.5px;font-weight:700;color:#F5F5F5;line-height:1.35}
+.k-feat p{font-size:13.5px;line-height:1.6;color:#8A8A8A;margin:6px 0 0}
+@media(max-width:760px){.k-feats,.k-feats.two{grid-template-columns:1fr}.k-feat{padding:16px 0 10px}}
+.k-section{padding:clamp(72px,9vw,110px) 0 0;text-align:left}
+.k-section .kicker.teal{color:#80EBD0}
+.k-section .studio-big{margin-right:auto}
+.k-section .lead{margin-right:auto}
+@media(max-width:700px){
+  .k-hero-copy{margin-left:0}
+  .k-scene .status{margin-left:0}
+  .scene-offset .k-visual{margin-left:0}
+}
 
 @media(max-width:640px){
   .wrap,.wrap-wide{padding:0 18px}
   .vhead{padding:16px 0}
   .vnav a{padding:9px 8px;font-size:14px}
-  .m1-item .status{margin-left:0}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -160,55 +205,78 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
 </style>
 </head>
 <body>
-<main>
+<main class="kino">
   <div class="wrap-wide">
     <header class="vhead">
       <a class="wordmark" href="#">Andreas Krieger <span>Software</span></a>
       <nav class="vnav">
-        <a href="#m1-products" data-i="nav_products"></a>
-        <a href="#m1-studio" data-i="nav_studio"></a>
-        <a href="#m1-contact" data-i="nav_contact"></a>
+        <a href="#products" data-i="nav_products"></a>
+        <a href="#studio" data-i="nav_studio"></a>
+        <a href="#contact" data-i="nav_contact"></a>
         <span class="langtoggle"><button data-lang="de" class="active">DE</button><button data-lang="en">EN</button></span>
       </nav>
     </header>
-    <div class="m1-hero reveal">
-      <h1><span data-i="hero1"></span><br><span class="muted" data-i="hero2"></span></h1>
-      <p data-i="hero_sub"></p>
-    </div>
-    <div class="m1-brand reveal"><p class="brandline"><span data-i="brand1"></span><br><span class="muted" data-i="brand2"></span></p></div>
-    <div class="m1-section" id="m1-products" style="padding-top:20px">
+
+    <section class="k-hero">
+      <div class="k-hero-copy">
+        <h1><span class="line-mask"><span class="line-inner" data-i="hero1"></span></span><span class="line-mask"><span class="line-inner delay muted" data-i="hero2"></span></span></h1>
+        <p data-i="hero_sub"></p>
+      </div>
+      <div class="k-stage">
+        <div class="hero-window"><div class="hero-tilt"><div class="vlip-mount"></div></div></div>
+        <div class="k-floor" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="k-brand reveal">
+      <p class="brandline"><span data-i="brand1"></span><br><span class="muted" data-i="brand2"></span></p>
+    </section>
+
+    <section class="k-products" id="products">
       <p class="kicker" data-i="products_kicker"></p>
-      <p class="lead" style="margin-bottom:24px" data-i="products_intro"></p>
-      <div class="m1-index">
-        <div class="m1-item reveal">
-          <div class="m1-item-top"><span class="m1-num">01</span><h3>BRAVE Box</h3><span class="status" data-i="status_dev"></span></div>
-          <p class="ptext" data-i="brave_text"></p>
-          <div class="brave-ghost" aria-hidden="true">BRAVE Box</div>
+      <p class="lead" data-i="products_intro"></p>
+
+      <article class="k-scene reveal" data-autoplay="brave">
+        <div class="k-scene-head"><span class="k-scene-num">01</span><h3>BRAVE Box</h3><span class="status" data-i="status_dev"></span></div>
+        <p class="ptext" data-i="brave_text"></p>
+        <div class="k-visual brave-visual">
+          <div class="brave-window"><img data-brave-img src="assets/brave-hero-de.webp" width="1590" height="909" alt="BRAVE Box" loading="eager" decoding="sync" fetchpriority="high"></div>
+          <div class="k-feats"><div class="k-feat on"><span class="k-feat-num">01</span><div><div class="k-feat-title" data-i="brave_feat1_t"></div><p data-i="brave_feat1_d"></p></div></div><div class="k-feat"><span class="k-feat-num">02</span><div><div class="k-feat-title" data-i="brave_feat2_t"></div><p data-i="brave_feat2_d"></p></div></div><div class="k-feat"><span class="k-feat-num">03</span><div><div class="k-feat-title" data-i="brave_feat3_t"></div><p data-i="brave_feat3_d"></p></div></div></div>
         </div>
-        <div class="m1-item reveal">
-          <div class="m1-item-top"><span class="m1-num">02</span><h3>Vlip</h3><span class="status" data-i="status_dev"></span></div>
-          <p class="ptext" data-i="vlip_text"></p>
+      </article>
+
+      <article class="k-scene reveal vlip-scene" data-autoplay="vlip">
+        <div class="k-scene-head"><span class="k-scene-num">02</span><h3>Vlip</h3><span class="status" data-i="status_dev"></span></div>
+        <p class="ptext" data-i="vlip_text"></p>
+        <div class="k-visual">
           <div class="vlip-mount"></div>
-          <p class="caption" data-i="vlip_caption"></p>
+          <div class="k-feats two"><div class="k-feat on"><span class="k-feat-num">01</span><div><div class="k-feat-title" data-i="vlip_feat1_t"></div><p data-i="vlip_feat1_d"></p></div></div><div class="k-feat"><span class="k-feat-num">02</span><div><div class="k-feat-title" data-i="vlip_feat2_t"></div><p data-i="vlip_feat2_d"></p></div></div></div>
         </div>
-        <div class="m1-item reveal">
-          <div class="m1-item-top"><span class="m1-num">03</span><h3>StepShot</h3><span class="status" data-i="status_eval"></span></div>
-          <p class="ptext" data-i="ss_text"></p>
+      </article>
+
+      <article class="k-scene reveal stepshot-scene scene-offset" data-autoplay="stepshot">
+        <div class="k-scene-head"><span class="k-scene-num">03</span><h3>StepShot</h3><span class="status" data-i="status_eval"></span></div>
+        <p class="ptext" data-i="ss_text"></p>
+        <div class="k-visual">
           <div class="ss-mount"></div>
+          <div class="k-feats"><div class="k-feat on"><span class="k-feat-num">01</span><div><div class="k-feat-title" data-i="ss_feat1_t"></div><p data-i="ss_feat1_d"></p></div></div><div class="k-feat"><span class="k-feat-num">02</span><div><div class="k-feat-title" data-i="ss_feat2_t"></div><p data-i="ss_feat2_d"></p></div></div><div class="k-feat"><span class="k-feat-num">03</span><div><div class="k-feat-title" data-i="ss_feat3_t"></div><p data-i="ss_feat3_d"></p></div></div></div>
           <p class="caption" data-i="ss_caption"></p>
         </div>
-      </div>
-    </div>
-    <div class="m1-section reveal" id="m1-studio">
-      <p class="kicker" data-i="studio_kicker"></p>
+      </article>
+    </section>
+
+    <section class="k-section reveal" id="studio">
+      <p class="kicker teal" data-i="studio_kicker"></p>
       <p class="studio-big" data-i="studio_text"></p>
-    </div>
-    <div class="m1-section reveal" id="m1-contact">
+    </section>
+
+    <section class="k-section reveal" id="contact">
       <p class="kicker" data-i="contact_kicker"></p>
       <p class="lead" style="margin-bottom:26px" data-i="contact_line"></p>
       <a class="contact-mail" href="mailto:andreas.krieger@andreaskrieger-software.de">andreas.krieger@andreaskrieger-software.de</a>
       <a class="contact-phone" href="tel:+4915679848910">+49 15679 848910</a>
-    </div>
+    </section>
+
     <footer class="vfoot">
       <span>Andreas Krieger Software · © 2026 Andreas Krieger Software</span>
       <span><a href="impressum.html" data-i="imprint"></a><a href="datenschutz.html" data-i="privacy"></a></span>
@@ -226,6 +294,14 @@ de:{
   products_intro:"Drei Produkte sind aktuell in Arbeit. Jedes mit demselben Anspruch: ein echtes Problem im Alltag sauber lösen.",
   status_dev:"In Entwicklung", status_eval:"In Prüfung",
   brave_text:"Ein Set-Planer für DJs, der aus einer Serato-Bibliothek Abende baut, die funktionieren: Energieverlauf, Übergänge und Höhepunkte, geplant statt geraten.",
+  brave_feat1_t:"Serato Crates", brave_feat1_d:"Die Bibliothek im Griff: Crates, Tracks und Energie auf einen Blick — der Startpunkt für jeden Abend.",
+  brave_feat2_t:"Set-Timeline · Energie-Kurven-Designer", brave_feat2_d:"Den Abend als Kurve denken: Aufbau, Höhepunkte und Übergänge planen, statt sie dem Zufall zu überlassen.",
+  brave_feat3_t:"Smart Recommendations", brave_feat3_d:"Vorschläge, die zum Moment passen: Empfehlungen, die Energie und Tonart deines Sets treffen.",
+  vlip_feat1_t:"Alles auf einen Blick", vlip_feat1_d:"Vlip in der Spalten-Ansicht: Verlauf, Ordner und Clip auf einen Blick.",
+  vlip_feat2_t:"Bleibt erhalten — lokal", vlip_feat2_d:"Alles bleibt durchsuchbar erhalten — auch nach einem Neustart. Komplett lokal, ohne Cloud.",
+  ss_feat1_t:"Aufnehmen", ss_feat1_d:"Bereich, Fenster oder ganzen Scrollweg festhalten — Schritt für Schritt.",
+  ss_feat2_t:"Schwärzen", ss_feat2_d:"Sensible Stellen direkt auf dem Gerät unkenntlich machen, bevor irgendetwas das Gerät verlässt.",
+  ss_feat3_t:"Exportieren", ss_feat3_d:"Aus den Schritten wird eine saubere Anleitung — bereit zum Weitergeben.",
   vlip_text:"Schnell, verschlüsselt, und du findest Clips nach Bedeutung wieder, nicht nur nach Wortlaut. Alles, was du kopierst, bleibt durchsuchbar erhalten, auch nach einem Neustart. Komplett lokal, ohne Cloud.",
   vlip_caption:"Vlip in der Spalten-Ansicht: Verlauf, Ordner und Clip auf einen Blick.",
   ss_text:"Schritt für Schritt Anleitungen aus Bildschirmfotos: aufnehmen, sensible Stellen direkt auf dem Gerät schwärzen, sauber exportieren. Ob es ein Produkt wird, entscheidet aktuell ein Markttest.",
@@ -245,6 +321,14 @@ en:{
   products_intro:"Three products are currently in the making. Each with the same standard: solve a real everyday problem, cleanly.",
   status_dev:"In development", status_eval:"In evaluation",
   brave_text:"A set planner for DJs that turns a Serato library into evenings that work: energy flow, transitions and peak moments, planned instead of guessed.",
+  brave_feat1_t:"Serato Crates", brave_feat1_d:"Your library under control: crates, tracks and energy at a glance — the starting point for every night.",
+  brave_feat2_t:"Set timeline · Energy curve designer", brave_feat2_d:"Think of the night as a curve: plan the build, the peaks and the transitions instead of leaving them to chance.",
+  brave_feat3_t:"Smart recommendations", brave_feat3_d:"Suggestions that fit the moment: recommendations that match the energy and key of your set.",
+  vlip_feat1_t:"Everything at a glance", vlip_feat1_d:"Vlip in its columns view: history, folders and the current clip at a glance.",
+  vlip_feat2_t:"Stays put — fully local", vlip_feat2_d:"Everything stays searchable, even after a restart. Fully local, no cloud.",
+  ss_feat1_t:"Capture", ss_feat1_d:"Grab an area, a window or a full scroll — step by step.",
+  ss_feat2_t:"Redact", ss_feat2_d:"Black out sensitive spots right on your device, before anything leaves it.",
+  ss_feat3_t:"Export", ss_feat3_d:"The steps become a clean guide — ready to share.",
   vlip_text:"Fast, encrypted, and you find clips by what they mean, not just by their exact words. Everything you copy stays searchable, even after a restart. Fully local, no cloud.",
   vlip_caption:"Vlip in its columns view: history, folders and the current clip at a glance.",
   ss_text:"Step by step guides from screenshots: capture, redact sensitive spots right on your device, export cleanly. A market test is currently deciding whether it becomes a product.",
@@ -345,6 +429,14 @@ function render(){
   });
   document.querySelectorAll('.vlip-mount').forEach(function(m){ m.innerHTML = vlipHTML(lang); });
   document.querySelectorAll('.ss-mount').forEach(function(m){ m.innerHTML = ssHTML(lang); });
+  var braveImg = document.querySelector('[data-brave-img]');
+  if(braveImg){
+    var braveSrc = lang === 'en' ? 'assets/brave-hero-en.webp' : 'assets/brave-hero-de.webp';
+    if(braveImg.getAttribute('src') !== braveSrc) braveImg.src = braveSrc;
+  }
+  document.querySelectorAll('[data-autoplay="stepshot"]').forEach(function(scene){
+    setStepShotState(scene, parseInt(scene.getAttribute('data-step-state') || '0', 10));
+  });
   document.querySelectorAll('.langtoggle button').forEach(function(b){
     b.classList.toggle('active', b.getAttribute('data-lang') === lang);
   });
@@ -358,13 +450,113 @@ var io = null;
 function observeReveals(){
   if(io) io.disconnect();
   var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
   io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:.08});
   els.forEach(function(el){ io.observe(el); });
   setTimeout(function(){
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }, 1400);
+  }, 4000);
+}
+
+var reduceMotion = false;
+try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+function setFeatureState(scene, state, count){
+  if(!scene) return 0;
+  var normalized = ((state % count) + count) % count;
+  scene.querySelectorAll('.k-feat').forEach(function(f, idx){ f.classList.toggle('on', idx === normalized); });
+  return normalized;
+}
+function setStepShotState(scene, state){
+  if(!scene) return;
+  var normalized = setFeatureState(scene, state, 3);
+  scene.setAttribute('data-step-state', String(normalized));
+  var thumbs = scene.querySelectorAll('.stepthumb');
+  thumbs.forEach(function(thumb, idx){ thumb.classList.toggle('on', idx === normalized); });
+  var badge = scene.querySelector('.stepbadge');
+  if(badge) badge.textContent = String(normalized + 1);
+}
+
+var sceneTimers = {};
+function startScene(scene){
+  if(reduceMotion || scene.getAttribute('data-autoplay-running') === 'true') return;
+  var kind = scene.getAttribute('data-autoplay');
+  scene.setAttribute('data-autoplay-running', 'true');
+  if(kind === 'vlip'){
+    var vCurrent = parseInt(scene.getAttribute('data-feat-state') || '0', 10);
+    setTimeout(function(){ scene.classList.add('played'); }, 450);
+    sceneTimers['vlip'] = setInterval(function(){
+      vCurrent = setFeatureState(scene, vCurrent + 1, 2);
+      scene.setAttribute('data-feat-state', String(vCurrent));
+    }, 1900);
+  } else if(kind === 'brave'){
+    var bCurrent = parseInt(scene.getAttribute('data-feat-state') || '0', 10);
+    sceneTimers['brave'] = setInterval(function(){
+      bCurrent = setFeatureState(scene, bCurrent + 1, 3);
+      scene.setAttribute('data-feat-state', String(bCurrent));
+    }, 1900);
+  } else if(kind === 'stepshot'){
+    var current = parseInt(scene.getAttribute('data-step-state') || '0', 10);
+    sceneTimers[scene.id || 'stepshot'] = setInterval(function(){
+      current = (current + 1) % 3;
+      scene.classList.add('ss-step-pulse');
+      setStepShotState(scene, current);
+      setTimeout(function(){ scene.classList.remove('ss-step-pulse'); }, 480);
+    }, 1900);
+  }
+}
+function stopScene(scene){
+  var key = scene.id || scene.getAttribute('data-autoplay');
+  if(sceneTimers[key]){
+    clearTimeout(sceneTimers[key]);
+    clearInterval(sceneTimers[key]);
+    delete sceneTimers[key];
+  }
+  scene.removeAttribute('data-autoplay-running');
+}
+if('IntersectionObserver' in window && !reduceMotion){
+  var sceneIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting) startScene(entry.target);
+      else stopScene(entry.target);
+    });
+  }, {threshold:.3});
+  document.querySelectorAll('[data-autoplay]').forEach(function(scene){ sceneIO.observe(scene); });
+}
+
+/* Hero window straightening: scroll-coupled and smoothed, never scroll-jacking. */
+var heroTilt = document.querySelector('.hero-tilt');
+if(heroTilt && !reduceMotion){
+  var heroTarget = 0, heroCurrent = 0, heroTicking = false;
+  function heroProgress(){
+    var max = window.innerHeight || 800;
+    return Math.min(1, Math.max(0, (window.scrollY || window.pageYOffset || 0) / max));
+  }
+  function heroFrame(){
+    heroCurrent += (heroTarget - heroCurrent) * .16;
+    if(Math.abs(heroTarget - heroCurrent) < .001) heroCurrent = heroTarget;
+    var mobile = window.innerWidth < 700;
+    var rx = (mobile ? 4 : 7) * (1 - heroCurrent);
+    var ry = (mobile ? 0 : -5) * (1 - heroCurrent);
+    var rz = (mobile ? 0 : .4) * (1 - heroCurrent);
+    var sc = (mobile ? .99 : .97) + (mobile ? .02 : .06) * heroCurrent;
+    var ty = (mobile ? -18 : -40) * heroCurrent;
+    heroTilt.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) rotateZ(' + rz + 'deg) scale(' + sc + ') translateY(' + ty + 'px)';
+    if(heroCurrent !== heroTarget) requestAnimationFrame(heroFrame);
+    else heroTicking = false;
+  }
+  function requestHero(){
+    heroTarget = heroProgress();
+    if(!heroTicking){ heroTicking = true; requestAnimationFrame(heroFrame); }
+  }
+  window.addEventListener('scroll', requestHero, {passive:true});
+  window.addEventListener('resize', requestHero);
+  requestHero();
 }
 
 render();
