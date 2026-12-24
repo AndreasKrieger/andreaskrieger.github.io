@@ -19,8 +19,15 @@ def now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
 
 
+GIT_ENV = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+GIT_ENV.update(GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull,
+               GIT_CONFIG_SYSTEM=os.devnull, GIT_NO_REPLACE_OBJECTS='1')
+GIT_COMMAND = ['git', '--no-replace-objects', '-c', 'core.fsmonitor=false',
+               '-c', 'core.untrackedCache=false']
+
+
 def git(*args):
-    return subprocess.check_output(['git', *args])
+    return subprocess.check_output([*GIT_COMMAND, *args], env=GIT_ENV)
 
 
 def paths(*args):
@@ -36,7 +43,7 @@ out = Path(os.environ.get('FACTORY_GATES_ARTIFACTS') or 'factory-gates-artifacts
 results = out / 'test-results'
 manifest = out / 'manifest.json'
 outputs = [manifest, out / 'gate.log', results / 'node-results.trx', results / 'node-test.log']
-GATE_MODE = os.environ.get('FACTORY_GATE_MODE') or 'native'
+GATE_MODE = os.environ.get('FACTORY_GATE_MODE', 'native')
 CONTROLLER_REPO = 'AndreasKrieger/agent-factory'
 TARGET_REPO = 'AndreasKrieger/andreaskrieger.github.io'
 controller_identity = None
@@ -47,6 +54,17 @@ def check_destination():
         raise ValueError('unsafe artifact directory')
     if out.is_relative_to(root / '.git') or any((root / p).is_relative_to(out) for p in tracked | paths()):
         raise ValueError('artifact directory overlaps repository data')
+    if GATE_MODE == 'cross-repo':
+        checkout_raw = os.environ.get('FACTORY_CONTROLLER_CHECKOUT')
+        workspace_raw = os.environ.get('GITHUB_WORKSPACE')
+        if checkout_raw:
+            checkout = Path(checkout_raw)
+            if not checkout.is_absolute() and workspace_raw:
+                checkout = Path(workspace_raw) / checkout
+            if checkout.is_absolute():
+                controller = checkout.resolve()
+                if out.is_relative_to(controller) or controller.is_relative_to(out):
+                    raise ValueError('artifact directory overlaps controller data')
     for p in outputs:
         if p.is_symlink() or (p.exists() and (not p.is_file() or p.stat().st_nlink != 1)):
             raise ValueError(f'unsafe artifact file: {p}')
@@ -74,11 +92,11 @@ def _is_object_id(value):
 
 
 def _git_in(repo_path, *args):
-    return subprocess.check_output(['git', '-C', str(repo_path), *args])
+    return subprocess.check_output([*GIT_COMMAND, '-C', str(repo_path), *args], env=GIT_ENV)
 
 
 def _check_remote(repo_path, expected_repo):
-    urls = _git_in(repo_path, 'config', '--get-all', 'remote.origin.url').decode().splitlines()
+    urls = _git_in(repo_path, 'config', '--local', '--get-all', 'remote.origin.url').decode().splitlines()
     if len(urls) != 1:
         raise RuntimeError('checkout must have exactly one origin remote')
     expected = ('https://github.com/' + expected_repo).lower()
@@ -322,6 +340,8 @@ manifest_data = dict(commitSha=commit, treeSha=tree, sdkVersion=sdk,
                      target='node: static website', steps=steps, tests=counts,
                      passed=passed, startedAtUtc=started, finishedAtUtc=now())
 if GATE_MODE == 'cross-repo':
+    # Null controller hashes on early failure mean no verified controller identity;
+    # never manufacture an authenticated-looking hash for a failed checkout.
     manifest_data.update(controllerRepo=CONTROLLER_REPO,
                          controllerCommitSha=controller_identity[0] if controller_identity else None,
                          controllerTreeSha=controller_identity[1] if controller_identity else None,

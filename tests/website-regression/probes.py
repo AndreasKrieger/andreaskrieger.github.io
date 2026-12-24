@@ -116,6 +116,8 @@ class Gate(unittest.TestCase):
         result = subprocess.run(['bash', 'scripts/factory-gates.sh'], cwd=self.repo,
                                 env=env, capture_output=True, text=True)
         self.assertEqual(result.returncode, int(bool(step)), result.stdout[-1200:])
+        if step == 'artifact':
+            return None
         manifest = json.loads((self.out / 'manifest.json').read_text())
         self.assertEqual(manifest['passed'], not step)
         if step:
@@ -205,6 +207,25 @@ class Gate(unittest.TestCase):
         self._target_remote()
         (controller / 'untracked.txt').write_text('unexpected\n')
         self.cross_gate('build')
+
+    def test_cross_repo_artifacts_overlap_controller(self):
+        controller = self._controller()
+        self._target_remote()
+        self.out = controller / 'results'
+        self.cross_gate('artifact')
+        self.assertFalse(self.out.exists())
+
+    def test_explicit_empty_mode_fails_closed(self):
+        self.gate('build', {'FACTORY_GATE_MODE': ''})
+
+    def test_cross_repo_target_mutation_during_tests(self):
+        self._controller()
+        self._target_remote()
+        self.seed.write_text("require('node:test')('mutate target',()=>require('fs').appendFileSync('index.html','x'));\n")
+        self._git(self.repo, 'add', '-A')
+        self._git(self.repo, '-c', 'user.name=Probe', '-c', 'user.email=probe@example.invalid',
+                  'commit', '-qm', 'probe')
+        self.cross_gate('tests')
 
     def test_cross_repo_controller_mutation_during_tests(self):
         controller = self._controller()
