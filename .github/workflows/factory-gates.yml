@@ -18,7 +18,7 @@ on:
         description: "Gate venue (box = self-hosted gate box, hosted = GitHub)"
         type: choice
         options: [box, hosted]
-        default: box
+        default: hosted
 
 permissions: {}
 
@@ -26,9 +26,9 @@ jobs:
   gates:
     permissions:
       contents: read
-    # Gate venue: 'box' (self-hosted gate box) is the default; a manual
-    # dispatch can override to 'hosted' without any commit (fallback flip).
-    runs-on: ${{ inputs.venue == 'hosted' && 'ubuntu-24.04' || fromJSON('["self-hosted", "linux", "x64", "factory-gate"]') }}
+    # Public website: standard GitHub-hosted Linux is free and isolated.
+    # The existing gate box remains available via explicit manual dispatch.
+    runs-on: ${{ inputs.venue == 'box' && fromJSON('["self-hosted", "linux", "x64", "factory-gate"]') || 'ubuntu-24.04' }}
     timeout-minutes: 30
     concurrency:
       group: factory-gates-${{ github.ref }}
