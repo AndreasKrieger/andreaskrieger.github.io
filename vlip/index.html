@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Vlip is a Windows clipboard manager that keeps everything, finds it by meaning, and masks your secrets. $14.99, once. No subscription.">
+<link rel="icon" href="data:,">
+<title data-i18n="metaTitle">Vlip: You copied it this morning. It's still here.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root{
+  --bg:#0d0d0d; --surface:#141414; --surface-2:#1a1a1a;
+  --ink:#efefef; --primary:#f5f5f5; --muted:#9e9e9e; --faint:#6f6f6f;
+  --line:#2a2a2a; --accent:#a5c8ff; --accent-ink:#0d1524;
+  --bad:#ff9d94;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.6;letter-spacing:-.011em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;font-weight:650;color:var(--primary)}
+p{margin:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ---------- Reveal & Entrance ---------- */
+.js [data-reveal]{opacity:0;transform:translateY(24px)}
+.js [data-reveal].in{opacity:1;transform:none;
+  transition:opacity .9s var(--ease),transform .9s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rise{animation:rise 1.1s var(--ease) both}
+.rise-1{animation-delay:.08s}.rise-2{animation-delay:.18s}.rise-3{animation-delay:.3s}
+.rise-4{animation-delay:.44s}.rise-5{animation-delay:.62s}
+
+/* ---------- Nav ---------- */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0}
+.wordmark{font-size:1.18rem;font-weight:650;letter-spacing:-.02em;color:var(--primary)}
+.wordmark i{font-style:normal;color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:22px}
+.lang-switch{display:inline-flex;align-items:center;gap:8px;color:var(--faint);font-size:.9rem}
+.lang-switch button{background:none;border:0;padding:4px 2px;color:var(--muted);font-weight:600;letter-spacing:.04em;min-height:32px}
+.lang-switch button:hover{color:var(--primary)}
+.lang-switch button[aria-pressed="true"]{color:var(--accent)}
+.lang-switch .sep{color:var(--line)}
+.nav-price{color:var(--muted);font-size:.95rem}
+.nav-price b{color:var(--primary);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;
+  font-weight:600;letter-spacing:-.01em;min-height:48px;padding:0 26px;
+  transition:transform .35s var(--ease),background .25s ease,box-shadow .35s var(--ease)}
+.btn-primary{background:var(--primary);color:#0d0d0d}
+.btn-primary:hover{transform:translateY(-1px) scale(1.015);box-shadow:0 10px 32px rgba(245,245,245,.14)}
+.btn-primary:active{transform:scale(.975);box-shadow:none}
+.btn-small{min-height:40px;padding:0 20px;font-size:.95rem}
+.btn-ghost{background:transparent;color:var(--accent);min-height:44px;padding:0 6px;font-weight:550}
+.btn-ghost .arr{display:inline-block;transition:transform .35s var(--ease)}
+.btn-ghost:hover .arr{transform:translateX(4px)}
+.btn-ghost:active{transform:scale(.98)}
+
+/* ---------- Hero ---------- */
+.hero{padding:64px 0 0;max-width:46rem}
+.hero .eyebrow{color:var(--accent);font-weight:600;font-size:1.02rem;margin-bottom:22px}
+.hero h1{font-size:clamp(2.9rem,7vw,5.3rem);line-height:1.03;letter-spacing:-.045em}
+.hero h1 .dim{color:var(--muted)}
+.hero .sub{margin-top:28px;max-width:40rem;font-size:clamp(1.08rem,2.2vw,1.3rem);
+  line-height:1.58;color:var(--muted)}
+.hero .sub b{color:var(--ink);font-weight:600}
+.cta-block{margin-top:42px;max-width:560px}
+.tool-select{width:100%;appearance:none;-webkit-appearance:none;
+  background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239e9e9e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 22px center;
+  border:1px solid var(--line);border-radius:999px;color:var(--ink);
+  padding:0 48px 0 22px;min-height:56px;margin-bottom:10px;cursor:pointer;
+  transition:border-color .3s ease,box-shadow .45s var(--ease)}
+.tool-select:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(165,200,255,.16);outline:0}
+.tool-select:invalid{color:var(--faint)}
+.tool-select option{background:var(--surface-2);color:var(--ink)}
+.signup-form{margin:0}
+.form-pill{display:flex;align-items:center;gap:6px;background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:6px;
+  transition:border-color .3s ease,box-shadow .45s var(--ease),transform .45s var(--ease)}
+.form-pill:focus-within{border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(165,200,255,.16),0 18px 44px rgba(0,0,0,.45);transform:translateY(-1px)}
+.form-pill input[type=email]{flex:1;min-width:0;background:transparent;border:0;outline:0;
+  color:var(--ink);font-size:1.02rem;padding:0 10px 0 20px;min-height:48px}
+.form-pill input[type=email]::placeholder{color:var(--faint)}
+.form-pill .btn{flex:none}
+.form-note{margin-top:16px;font-size:.95rem;color:var(--muted);min-height:1.5em;
+  display:flex;align-items:center;gap:8px}
+.form-note.ok{color:var(--accent)}
+.form-note.warn{color:var(--bad)}
+.check{width:20px;height:20px;flex:none}
+.check circle{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:60;stroke-dashoffset:60}
+.check path{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:16;stroke-dashoffset:16}
+.form-note.ok .check circle{animation:draw .7s var(--ease) forwards}
+.form-note.ok .check path{animation:draw .45s var(--ease) .45s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.buy-row{margin-top:6px}
+.assure{margin-top:34px;color:var(--muted);font-size:.94rem}
+.assure span{white-space:nowrap}
+.assure i{font-style:normal;margin:0 10px;color:var(--line)}
+@media(max-width:640px){
+  .nav-price{display:none}
+  .hero{padding-top:40px}
+  .form-pill{flex-direction:column;border-radius:26px;padding:8px;gap:8px}
+  .form-pill input[type=email]{width:100%;text-align:center;padding:0 12px}
+  .form-pill .btn{width:100%}
+  .assure span{display:block;margin:4px 0}
+  .assure i{display:none}
+}
+
+/* ---------- App-Fenster (Spalten-Ansicht) ---------- */
+.stage{padding:84px 0 10px;perspective:1600px}
+.app-window{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  box-shadow:0 60px 140px rgba(0,0,0,.65),0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(245,245,245,.06);
+  will-change:transform;font-size:13px;line-height:1.45;letter-spacing:0;text-align:left}
+.win-bar{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.win-title{color:var(--muted);font-size:12.5px}
+.win-title b{color:var(--ink);font-weight:600}
+.win-controls{margin-left:auto;display:flex;gap:20px;color:var(--faint);font-size:12px}
+.win-search{display:flex;align-items:center;gap:9px;margin:12px 14px 4px;padding:9px 14px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:10px;color:var(--faint);font-size:12.5px}
+.win-search svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.win-search b{color:var(--ink);font-weight:550}
+.win-body{display:grid;grid-template-columns:180px 1.15fr 1fr;min-height:420px}
+.sidebar{border-right:1px solid var(--line);padding:14px 12px}
+.side-label{color:var(--faint);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 8px 10px}
+.folder-item{display:flex;gap:9px;align-items:center;justify-content:space-between;padding:8px;border-radius:10px;color:var(--muted)}
+.folder-item.active{background:var(--surface-2);color:var(--ink)}
+.folder-item .t{font-size:12.5px;font-weight:550;line-height:1.3}
+.folder-item .n{font-size:11px;color:var(--faint)}
+.clip-list{border-right:1px solid var(--line);padding:10px}
+.clip-item{padding:11px 12px;border-radius:10px;color:var(--muted)}
+.clip-item.active{background:var(--surface-2);color:var(--ink)}
+.clip-item .t{font-size:12.5px;font-weight:550;line-height:1.35;color:var(--ink)}
+.clip-item .s{font-size:11.5px;color:var(--faint);margin-top:2px;line-height:1.4}
+.clip-item .tag{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:600;letter-spacing:.04em;
+  color:var(--accent);border:1px solid #33445f;border-radius:999px;padding:2px 8px}
+.clip-item .tag.guard{color:#ffd9a5;border-color:#5f4a33}
+.masked{letter-spacing:.06em;color:var(--muted)}
+.inspector{padding:18px}
+.insp-label{color:var(--faint);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.query-chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:999px;padding:6px 13px;font-size:12px;color:var(--muted);margin-bottom:16px}
+.query-chip b{color:var(--accent);font-weight:600}
+.detail-title{font-size:15px;font-weight:600;color:var(--ink);line-height:1.35}
+.detail-rows{margin-top:14px}
+.detail-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid #202020;font-size:12.5px}
+.detail-row:last-of-type{border-bottom:0}
+.detail-row b{color:var(--faint);font-weight:550}
+.detail-row span{color:var(--ink);text-align:right}
+.found-list{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.found-item{display:flex;align-items:center;gap:9px;padding:5px 0;color:var(--muted);font-size:12.5px}
+.found-item svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.win-status{display:flex;gap:18px;flex-wrap:wrap;padding:11px 18px;border-top:1px solid var(--line);
+  color:var(--faint);font-size:12px}
+.win-status .dot{color:var(--accent)}
+@media(max-width:920px){
+  .win-body{grid-template-columns:1fr 1fr}
+  .sidebar{display:none}
+}
+@media(max-width:680px){
+  .stage{padding-top:52px}
+  .win-body{grid-template-columns:1fr;min-height:0}
+  .clip-list{border-right:0}
+  .inspector{border-top:1px solid var(--line)}
+}
+
+/* ---------- Feature-Abschnitte ---------- */
+.feature{padding:150px 0 0}
+.feature-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:72px;align-items:center}
+.feature-grid.flip .f-text{order:2}
+.f-label{color:var(--accent);font-weight:600;font-size:1rem;margin-bottom:18px}
+.feature h2{font-size:clamp(2.4rem,5.2vw,3.9rem);line-height:1.08;letter-spacing:-.04em}
+.feature h2 .dim{color:var(--muted)}
+.feature .f-body{margin-top:24px;color:var(--muted);font-size:1.14rem;line-height:1.62;max-width:30rem}
+.feature .proof{margin-top:18px;color:var(--faint);font-size:.98rem;max-width:30rem}
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;
+  box-shadow:0 34px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(245,245,245,.05);font-size:14px}
+.history-row{display:flex;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px solid #202020}
+.history-row:last-child{border-bottom:0}
+.history-row .when{flex:none;width:86px;color:var(--faint);font-size:.82rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.history-row b{display:block;font-size:.98rem;font-weight:600;color:var(--primary)}
+.history-row span{color:var(--muted);font-size:.92rem}
+.search-demo .win-search{margin:0 0 18px}
+.hit-row{padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.hit-row.active{border-color:#33445f;background:var(--surface-2)}
+.hit-row b{display:block;font-size:.95rem;font-weight:600;color:var(--primary)}
+.hit-row span{color:var(--muted);font-size:.9rem}
+.tp-caption{margin-top:20px;color:var(--faint);font-size:.92rem}
+.secret-rows{display:flex;flex-direction:column}
+.secret-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #202020}
+.secret-row:last-of-type{border-bottom:0}
+.secret-row b{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.secret-row .val{font-size:.95rem;color:var(--muted)}
+.secret-row .val .redacted{background:#2c2c2c;color:transparent;border-radius:4px;padding:1px 7px;user-select:none}
+@media(max-width:860px){
+  .feature{padding-top:104px}
+  .feature-grid{grid-template-columns:1fr;gap:40px}
+  .feature-grid.flip .f-text{order:0}
+  .detail{padding:20px}
+}
+
+/* ---------- Beweis-Band ---------- */
+.band{padding:160px 0 0;text-align:center}
+.band h2{font-size:clamp(2.2rem,4.8vw,3.5rem);line-height:1.1;letter-spacing:-.04em}
+.band p{margin:22px auto 0;color:var(--muted);font-size:1.12rem;line-height:1.62;max-width:40rem}
+
+/* ---------- Preis ---------- */
+.price{padding:170px 0 0;text-align:center}
+.price h2{font-size:clamp(2.7rem,6.6vw,5rem);letter-spacing:-.045em;line-height:1.04}
+.price h2 .dim{color:var(--muted)}
+.price .sub{margin:26px auto 0;max-width:38rem;color:var(--muted);font-size:1.14rem}
+.compare{max-width:760px;margin:72px auto 0;text-align:left}
+.compare-row{display:flex;justify-content:space-between;align-items:baseline;gap:28px;
+  padding:28px 0;border-top:1px solid var(--line)}
+.compare-row:last-child{border-bottom:1px solid var(--line)}
+.compare-row h3{font-size:1.22rem;letter-spacing:-.02em}
+.compare-row p{color:var(--muted);font-size:.98rem;margin-top:5px;max-width:30rem}
+.compare-row .amount{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:650;letter-spacing:-.03em;
+  color:var(--primary);white-space:nowrap;text-align:right}
+.compare-row .amount small{display:block;font-size:.88rem;font-weight:500;color:var(--muted);letter-spacing:0}
+.compare-row.mine .amount{color:var(--accent)}
+.price-note{max-width:760px;margin:30px auto 0;color:var(--faint);font-size:.94rem;text-align:left}
+
+/* ---------- Final CTA ---------- */
+.final{padding:170px 0 130px;text-align:center}
+.final h2{font-size:clamp(2.5rem,6vw,4.6rem);letter-spacing:-.045em;line-height:1.05}
+.final h2 .dim{color:var(--muted)}
+.final .sub{margin:24px auto 0;color:var(--muted);font-size:1.14rem;max-width:36rem}
+.final .cta-block{margin-left:auto;margin-right:auto;text-align:left}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:64px 0 70px}
+.foot-line{margin-top:16px;color:var(--muted);font-size:.98rem;max-width:36rem}
+.f-label{color:var(--faint);font-weight:600;font-size:.95rem;margin:44px 0 18px}
+.src{margin:0;padding:0;list-style:none;color:var(--faint);font-size:.9rem;line-height:1.65;max-width:52rem}
+.src li{padding:7px 0;border-top:1px solid #1e1e1e}
+.src li:first-child{border-top:0}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= LANDING ================= -->
+  <nav class="nav rise">
+    <span class="wordmark">Vl<i>ip</i></span>
+    <div class="nav-right">
+      <span class="nav-price" data-i18n="navPrice"><b>$14.99</b> once · Windows</span>
+      <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-setlang="de">DE</button><span class="sep" aria-hidden="true">|</span><button type="button" data-setlang="en">EN</button></span>
+      <a class="btn btn-primary btn-small" href="#join" data-i18n="navJoin">Join the list</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow rise" data-i18n="heroEyebrow">Still trusting Win+V?</p>
+    <h1 class="rise rise-1" data-i18n="heroH1">You copied it this morning.<br><span class="dim">It's still here.</span></h1>
+    <p class="sub rise rise-2" data-i18n="heroSub">Win+V, the history built into Windows, keeps 25 items, wipes itself at every reboot, and cannot search. Ditto, the free classic, keeps everything, including your passwords, in a database file anyone can open. Vlip keeps everything too, finds it by meaning, and masks the secrets before they can hurt you. <b>$14.99, once.</b></p>
+
+    <div class="cta-block rise rise-3" id="join">
+      <form class="signup-form" novalidate>
+        <select class="tool-select" required aria-label="What do you use today?" data-i18n-aria="toolAria">
+          <option value="" selected data-i18n="toolPh">What do you use today?</option>
+          <option value="Win+V">Win+V</option>
+          <option value="Ditto">Ditto</option>
+          <option value="CopyQ">CopyQ</option>
+          <option value="Tuckaway">Tuckaway</option>
+          <option value="Raycast">Raycast</option>
+          <option value="Something else" data-i18n="optOther">Something else</option>
+          <option value="Nothing yet" data-i18n="optNone">Nothing yet</option>
+        </select>
+        <div class="form-pill">
+          <input type="email" placeholder="you@company.com" autocomplete="email" aria-label="Email address" data-i18n-ph="emailPh" data-i18n-aria="emailAria">
+          <button class="btn btn-primary" type="submit" data-i18n="joinBtn">Join the launch list</button>
+        </div>
+      </form>
+      <p class="form-note" aria-live="polite" data-i18n="noteHero">In private testing on Windows. One email at launch. No newsletter, no spam.</p>
+      <div class="buy-row">
+        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I'd pay $14.99. Reserve mine <span class="arr">→</span></button>
+      </div>
+    </div>
+
+    <p class="assure rise rise-4"><span data-i18n="assure1">Survives every reboot</span><i>·</i><span data-i18n="assure2">History encrypted</span><i>·</i><span data-i18n="assure3">No account, no cloud</span></p>
+  </header>
+
+  <!-- App-Fenster: Spalten-Ansicht mit Demo-Daten -->
+  <div class="stage rise rise-5">
+    <div class="app-window" id="app-window" aria-label="Vlip app preview">
+      <div class="win-bar">
+        <span class="win-title" data-i18n="winTitle"><b>Vlip</b>&nbsp;&nbsp;Columns · All clips</span>
+        <span class="win-controls" aria-hidden="true"><span>—</span><span>▢</span><span>✕</span></span>
+      </div>
+      <div class="win-search" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <span data-i18n="searchHint">Search, e.g. <b>hotel address</b></span>
+      </div>
+      <div class="win-body">
+        <aside class="sidebar" aria-hidden="true">
+          <div class="side-label" data-i18n="sideLabel">Folders</div>
+          <div class="folder-item active"><span class="t" data-i18n="foldAll">All clips</span><span class="n">24</span></div>
+          <div class="folder-item"><span class="t" data-i18n="foldPin">Pinned</span><span class="n">6</span></div>
+          <div class="folder-item"><span class="t">Reise</span><span class="n">5</span></div>
+          <div class="folder-item"><span class="t">Code</span><span class="n">6</span></div>
+          <div class="folder-item"><span class="t">Rezepte</span><span class="n">5</span></div>
+          <div class="folder-item"><span class="t">Finanzen</span><span class="n">4</span></div>
+          <div class="folder-item"><span class="t" data-i18n="foldEnc">Encrypted</span><span class="n">24</span></div>
+        </aside>
+
+        <div class="clip-list" aria-hidden="true">
+          <div class="clip-item active">
+            <div class="t">Hotel Isarhof, Buchung bestätigt</div>
+            <div class="s">Rumfordstraße 12, 80469 München · Check-in 14:00</div>
+            <span class="tag">Reise</span>
+          </div>
+          <div class="clip-item">
+            <div class="t masked">IBAN DE•• •••• •••• •••• ••42</div>
+            <div class="s" data-i18n="clipIbanSub">Detected as a secret, masked automatically</div>
+            <span class="tag guard">Secret Guard</span>
+          </div>
+          <div class="clip-item">
+            <div class="t">C# Ausschnitt: Zwischenablage lesen</div>
+            <div class="s">Visual Studio · Clipboard.GetText()</div>
+            <span class="tag">Code</span>
+          </div>
+          <div class="clip-item">
+            <div class="t">ICE 592 nach Berlin Hbf</div>
+            <div class="s">Abfahrt 09:12 · Gleis 8</div>
+            <span class="tag">Reise</span>
+          </div>
+          <div class="clip-item">
+            <div class="t">Vanille-Quarkcreme mit Haferflocken</div>
+            <div class="s">Rezept · mit Apfel und Zimt</div>
+            <span class="tag">Rezepte</span>
+          </div>
+        </div>
+
+        <aside class="inspector">
+          <div class="insp-label" data-i18n="inspLabel">Found by meaning</div>
+          <div class="query-chip"><span data-i18n="queryWord">Query</span> <b>hotel address</b></div>
+          <div class="detail-title">Hotel Isarhof, Buchung bestätigt</div>
+          <div class="detail-rows">
+            <div class="detail-row"><b data-i18n="dAddress">Address</b><span>Rumfordstraße 12, 80469 München</span></div>
+            <div class="detail-row"><b data-i18n="dCode">Booking code</b><span>QW-77341</span></div>
+            <div class="detail-row"><b>Check-in</b><span>14:00</span></div>
+            <div class="detail-row"><b>Check-out</b><span>11:00</span></div>
+          </div>
+          <div class="found-list">
+            <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="foundCopied">Copied today, 09:41</span></div>
+            <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="foundPinned">Pinned to Reise</span></div>
+          </div>
+        </aside>
+      </div>
+      <div class="win-status">
+        <span><span class="dot">●</span>&nbsp; <span data-i18n="statusSaved">Saved locally</span></span>
+        <span data-i18n="statusClips">24 clips</span>
+        <span data-i18n="statusEnc">Encrypted · Secret Guard on</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verlauf -->
+  <section class="feature">
+    <div class="feature-grid">
+      <div class="f-text" data-reveal>
+        <p class="f-label" data-i18n="f1Label">Clipboard history</p>
+        <h2 data-i18n="f1H2">Win+V forgets. <span class="dim">Vlip does not.</span></h2>
+        <p class="f-body" data-i18n="f1Body">Twenty-five items, then the oldest copy is gone. One reboot, and the whole history is gone with it. Vlip keeps your full history on your PC, with pins for the keepers and folders for the rest, and all of it is still there after the next restart, and the one after that.</p>
+        <div class="kbd-row"><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd></span><span data-i18n="f1Kbd">One shortcut. Everything you ever copied, back in front of you.</span></div>
+      </div>
+      <div class="detail" data-reveal>
+        <div class="history-row"><span class="when" data-i18n="whenToday">Today</span><span><b>Hotel Isarhof, Buchung bestätigt</b><span data-i18n="hist1s">Copied 09:41, found again at 16:20</span></span></div>
+        <div class="history-row"><span class="when" data-i18n="whenWeek">Last week</span><span><b>ICE 592 nach Berlin Hbf</b><span data-i18n="hist2s">The ticket you nearly rebooked</span></span></div>
+        <div class="history-row"><span class="when" data-i18n="whenMarch">March</span><span><b data-i18n="hist3t">The IBAN from the invoice PDF</b><span data-i18n="hist3s">Masked, pinned, still there</span></span></div>
+        <p class="tp-caption" data-i18n="f1Caption">Win+V would have kept none of these. The reboot alone took the first two.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bedeutungssuche -->
+  <section class="feature">
+    <div class="feature-grid flip">
+      <div class="f-text" data-reveal>
+        <p class="f-label" data-i18n="f2Label">Search by meaning</p>
+        <h2 data-i18n="f2H2">Find it the way <span class="dim">you remember it.</span></h2>
+        <p class="f-body" data-i18n="f2Body">You rarely remember the exact words you copied. You remember what it was: the hotel address, the booking code, the error message from Tuesday. Vlip searches by meaning, with a small model that ships inside the app, about 23 MB, and runs on your PC. No download the size of a game, no cloud, no waiting.</p>
+        <p class="proof" data-i18n="f2Proof">The comparable tool in this category downloads a model of about 330 MB instead (maker's figure). Vlip's model is bundled and works offline from the first second.</p>
+      </div>
+      <div class="detail search-demo" data-reveal>
+        <div class="win-search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <span><b>hotel address</b></span>
+        </div>
+        <div class="hit-row active"><b>Hotel Isarhof, Buchung bestätigt</b><span>Rumfordstraße 12, 80469 München · QW-77341</span></div>
+        <div class="hit-row"><b>ICE 592 nach Berlin Hbf</b><span data-i18n="hit2s">Travel, but not the hotel: ranked second</span></div>
+        <p class="tp-caption" data-i18n="f2Caption">Typed: hotel address. Found: the booking from this morning, although the word hotel appears nowhere in the clip's first line.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secret Guard -->
+  <section class="feature">
+    <div class="feature-grid">
+      <div class="f-text" data-reveal>
+        <p class="f-label" data-i18n="f3Label">Secret Guard</p>
+        <h2 data-i18n="f3H2">The password you copied <span class="dim">should not stay readable.</span></h2>
+        <p class="f-body" data-i18n="f3Body">Ditto stores its history in a plain database file. Every password you ever copied sits in that file, readable by anyone who can open it. Vlip detects IBANs, card numbers and API keys as you copy them and masks them on the spot. Clips that password managers mark as secret are never stored at all.</p>
+        <p class="proof" data-i18n="f3Proof">The detection is deterministic, not a cloud guess: IBANs pass a mod-97 check, card numbers a Luhn check, on your PC.</p>
+      </div>
+      <div class="detail" data-reveal>
+        <div class="secret-rows">
+          <div class="secret-row"><b>IBAN</b><span class="val">DE•• <span class="redacted">0000 0000 0000 00</span> ••42</span></div>
+          <div class="secret-row"><b data-i18n="secCard">Card</b><span class="val">•••• <span class="redacted">0000 0000</span> 4242</span></div>
+          <div class="secret-row"><b>API-Key</b><span class="val"><span class="redacted">sk-live-0000000000</span></span></div>
+          <div class="secret-row"><b data-i18n="secPw">Password manager</b><span class="val" data-i18n="secPwVal">Never stored</span></div>
+        </div>
+        <div class="found-list">
+          <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="found3">3 secrets covered on this device</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beweis-Band -->
+  <section class="band">
+    <h2 data-reveal data-i18n="bandH2">Built to have nothing to send.</h2>
+    <p data-reveal data-i18n="bandBody">Vlip contains no telemetry, no sync and no account system, so there is no code in the app that could send your clips anywhere. The history itself is encrypted, its key protected by Windows (DPAPI). Pull the network cable and everything still works. That is the whole privacy feature: there is nothing to switch off.</p>
+  </section>
+
+  <!-- Preis -->
+  <section class="price">
+    <h2 data-reveal data-i18n="priceH2">One payment.<br><span class="dim">No subscription.</span></h2>
+    <p class="sub" data-reveal data-i18n="priceSub">$14.99, once. Two PCs, updates for this major version, fully usable offline. There is nothing to cancel, because there is no subscription.</p>
+    <div class="compare" data-reveal>
+      <div class="compare-row mine">
+        <div><h3>Vlip</h3><p data-i18n="cmpVlip">Full history that survives reboots, search by meaning with a bundled 23 MB model, secrets masked automatically, history encrypted, in German and English.</p></div>
+        <div class="amount" data-i18n="cmpVlipAmt">$14.99<small>one-time</small></div>
+      </div>
+      <div class="compare-row">
+        <div><h3>Tuckaway</h3><p data-i18n="cmpTuck">The closest rival, and cheaper: encryption and a secret guard are even in its free tier. Its meaning search downloads a model of about 330 MB (maker's figure), and it does not speak German.</p></div>
+        <div class="amount">$7.99<small data-i18n="oneTime">one-time</small></div>
+      </div>
+      <div class="compare-row">
+        <div><h3>Ditto</h3><p data-i18n="cmpDitto">Free, fast, and the default for a decade. Its history database is an unencrypted file, copied passwords included, and the interface shows its age.</p></div>
+        <div class="amount">$0<small data-i18n="forever">forever</small></div>
+      </div>
+      <div class="compare-row">
+        <div><h3>CopyQ</h3><p data-i18n="cmpCopyq">Free and open source, scriptable, cross-platform. Built for people who enjoy configuring their tools.</p></div>
+        <div class="amount">$0<small data-i18n="forever2">forever</small></div>
+      </div>
+      <div class="compare-row">
+        <div><h3>ClipboardFusion</h3><p data-i18n="cmpFusion">Macros, triggers and cloud sync from the DisplayFusion maker. Sync is the headline feature, which is exactly what this page is not selling.</p></div>
+        <div class="amount">$19<small data-i18n="proOneTime">Pro · one-time</small></div>
+      </div>
+      <div class="compare-row">
+        <div><h3>Win+V</h3><p data-i18n="cmpWinv">Already on your PC. 25 items, wiped at every reboot, no search. Fine, until the copy you need was number 26.</p></div>
+        <div class="amount">$0<small data-i18n="builtIn">built in</small></div>
+      </div>
+    </div>
+    <p class="price-note" data-reveal data-i18n="priceNote">Tuckaway is cheaper and covers part of this list. The difference here is the bundled model, the encrypted history and the German version. If that is not worth $14.99 to you, the launch list is exactly how I find out.</p>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final">
+    <h2 data-reveal data-i18n="finalH2">Copied today.<br><span class="dim">Still there in March.</span></h2>
+    <p class="sub" data-reveal data-i18n="finalSub">Vlip is in private testing on Windows and launches soon. Join the list and one email brings the download and the price you saw on this page. Nothing else.</p>
+    <div class="cta-block" data-reveal>
+      <form class="signup-form" novalidate>
+        <select class="tool-select" required aria-label="What do you use today?" data-i18n-aria="toolAria">
+          <option value="" selected data-i18n="toolPh">What do you use today?</option>
+          <option value="Win+V">Win+V</option>
+          <option value="Ditto">Ditto</option>
+          <option value="CopyQ">CopyQ</option>
+          <option value="Tuckaway">Tuckaway</option>
+          <option value="Raycast">Raycast</option>
+          <option value="Something else" data-i18n="optOther">Something else</option>
+          <option value="Nothing yet" data-i18n="optNone">Nothing yet</option>
+        </select>
+        <div class="form-pill">
+          <input type="email" placeholder="you@company.com" autocomplete="email" aria-label="Email address" data-i18n-ph="emailPh" data-i18n-aria="emailAria">
+          <button class="btn btn-primary" type="submit" data-i18n="joinBtn">Join the launch list</button>
+        </div>
+      </form>
+      <p class="form-note" aria-live="polite" data-i18n="noteFinal">One email at launch. No newsletter, no spam.</p>
+      <div class="buy-row">
+        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I'd pay $14.99. Reserve mine <span class="arr">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="wordmark">Vl<i>ip</i></span>
+    <p class="foot-line" data-i18n="footLine">Vlip is in development: built for people who copy all day and are tired of losing it by lunch.</p>
+    <p class="f-label" data-i18n="srcLabel">Sources</p>
+    <ul class="src">
+      <li data-i18n="src1">Win+V keeps up to 25 items, removes older items past the limit, and its history can be cleared by a restart: Microsoft, clipboard history documentation (support.microsoft.com), checked December 20, 2026.</li>
+      <li data-i18n="src2">Ditto stores its history, copied passwords included, in an unencrypted SQLite database file: Ditto project documentation and independent analyses of the Ditto database, checked December 20, 2026.</li>
+      <li data-i18n="src3">Tuckaway Pro at $7.99 one-time, free tier with encryption and secret guard, and a semantic model download of about 330 MB: the maker's Microsoft Store listing and FAQ. These are the maker's own figures.</li>
+      <li data-i18n="src4">ClipboardFusion Pro at $19 one-time: Binary Fortress pricing, checked December 20, 2026.</li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Preis-Zelle + UTM aus der URL ---------- */
+  function resolveCell(search){
+    var cell = "a";
+    try { if (new URLSearchParams(search).get("cell") === "b") cell = "b"; } catch (e) {}
+    var price = cell === "b" ? "$9.99" : "$14.99";
+    return { cell: cell, price: price, label: cell + "-" + price.slice(1) };
+  }
+  var CELL = resolveCell(window.location.search);
+  var PRICE = CELL.price;
+  var UTM = {};
+  try {
+    var q = new URLSearchParams(window.location.search);
+    ["utm_source","utm_medium","utm_campaign"].forEach(function(k){
+      var v = q.get(k); if (v) UTM[k] = v;
+    });
+  } catch (e) {}
+
+  /* ---------- Sprache ---------- */
+  var I18N = {
+    en: {
+      metaTitle: "Vlip: You copied it this morning. It's still here.",
+      metaDesc: "Vlip is a Windows clipboard manager that keeps everything, finds it by meaning, and masks your secrets. {p}, once. No subscription.",
+      navPrice: "<b>{p}</b> once · Windows",
+      navJoin: "Join the list",
+      heroEyebrow: "Still trusting Win+V?",
+      heroH1: "You copied it this morning.<br><span class=\"dim\">It's still here.</span>",
+      heroSub: "Win+V, the history built into Windows, keeps 25 items, wipes itself at every reboot, and cannot search. Ditto, the free classic, keeps everything, including your passwords, in a database file anyone can open. Vlip keeps everything too, finds it by meaning, and masks the secrets before they can hurt you. <b>{p}, once.</b>",
+      toolPh: "What do you use today?",
+      toolAria: "What do you use today?",
+      optOther: "Something else",
+      optNone: "Nothing yet",
+      emailPh: "you@company.com",
+      emailAria: "Email address",
+      joinBtn: "Join the launch list",
+      noteHero: "In private testing on Windows. One email at launch. No newsletter, no spam.",
+      buyBtn: "I'd pay {p}. Reserve mine <span class=\"arr\">→</span>",
+      assure1: "Survives every reboot",
+      assure2: "History encrypted",
+      assure3: "No account, no cloud",
+      winTitle: "<b>Vlip</b>&nbsp;&nbsp;Columns · All clips",
+      searchHint: "Search, e.g. <b>hotel address</b>",
+      sideLabel: "Folders",
+      foldAll: "All clips",
+      foldPin: "Pinned",
+      foldEnc: "Encrypted",
+      clipIbanSub: "Detected as a secret, masked automatically",
+      inspLabel: "Found by meaning",
+      queryWord: "Query",
+      dAddress: "Address",
+      dCode: "Booking code",
+      foundCopied: "Copied today, 09:41",
+      foundPinned: "Pinned to Reise",
+      statusSaved: "Saved locally",
+      statusClips: "24 clips",
+      statusEnc: "Encrypted · Secret Guard on",
+      f1Label: "Clipboard history",
+      f1H2: "Win+V forgets. <span class=\"dim\">Vlip does not.</span>",
+      f1Body: "Twenty-five items, then the oldest copy is gone. One reboot, and the whole history is gone with it. Vlip keeps your full history on your PC, with pins for the keepers and folders for the rest, and all of it is still there after the next restart, and the one after that.",
+      f1Kbd: "One shortcut. Everything you ever copied, back in front of you.",
+      whenToday: "Today",
+      whenWeek: "Last week",
+      whenMarch: "March",
+      hist1s: "Copied 09:41, found again at 16:20",
+      hist2s: "The ticket you nearly rebooked",
+      hist3t: "The IBAN from the invoice PDF",
+      hist3s: "Masked, pinned, still there",
+      f1Caption: "Win+V would have kept none of these. The reboot alone took the first two.",
+      f2Label: "Search by meaning",
+      f2H2: "Find it the way <span class=\"dim\">you remember it.</span>",
+      f2Body: "You rarely remember the exact words you copied. You remember what it was: the hotel address, the booking code, the error message from Tuesday. Vlip searches by meaning, with a small model that ships inside the app, about 23 MB, and runs on your PC. No download the size of a game, no cloud, no waiting.",
+      f2Proof: "The comparable tool in this category downloads a model of about 330 MB instead (maker's figure). Vlip's model is bundled and works offline from the first second.",
+      hit2s: "Travel, but not the hotel: ranked second",
+      f2Caption: "Typed: hotel address. Found: the booking from this morning, although the word hotel appears nowhere in the clip's first line.",
+      f3Label: "Secret Guard",
+      f3H2: "The password you copied <span class=\"dim\">should not stay readable.</span>",
+      f3Body: "Ditto stores its history in a plain database file. Every password you ever copied sits in that file, readable by anyone who can open it. Vlip detects IBANs, card numbers and API keys as you copy them and masks them on the spot. Clips that password managers mark as secret are never stored at all.",
+      f3Proof: "The detection is deterministic, not a cloud guess: IBANs pass a mod-97 check, card numbers a Luhn check, on your PC.",
+      secCard: "Card",
+      secPw: "Password manager",
+      secPwVal: "Never stored",
+      found3: "3 secrets covered on this device",
+      bandH2: "Built to have nothing to send.",
+      bandBody: "Vlip contains no telemetry, no sync and no account system, so there is no code in the app that could send your clips anywhere. The history itself is encrypted, its key protected by Windows (DPAPI). Pull the network cable and everything still works. That is the whole privacy feature: there is nothing to switch off.",
+      priceH2: "One payment.<br><span class=\"dim\">No subscription.</span>",
+      priceSub: "{p}, once. Two PCs, updates for this major version, fully usable offline. There is nothing to cancel, because there is no subscription.",
+      cmpVlip: "Full history that survives reboots, search by meaning with a bundled 23 MB model, secrets masked automatically, history encrypted, in German and English.",
+      cmpVlipAmt: "{p}<small>one-time</small>",
+      cmpTuck: "The closest rival, and cheaper: encryption and a secret guard are even in its free tier. Its meaning search downloads a model of about 330 MB (maker's figure), and it does not speak German.",
+      oneTime: "one-time",
+      cmpDitto: "Free, fast, and the default for a decade. Its history database is an unencrypted file, copied passwords included, and the interface shows its age.",
+      forever: "forever",
+      cmpCopyq: "Free and open source, scriptable, cross-platform. Built for people who enjoy configuring their tools.",
+      forever2: "forever",
+      cmpFusion: "Macros, triggers and cloud sync from the DisplayFusion maker. Sync is the headline feature, which is exactly what this page is not selling.",
+      proOneTime: "Pro · one-time",
+      cmpWinv: "Already on your PC. 25 items, wiped at every reboot, no search. Fine, until the copy you need was number 26.",
+      builtIn: "built in",
+      priceNote: "Tuckaway is cheaper and covers part of this list. The difference here is the bundled model, the encrypted history and the German version. If that is not worth {p} to you, the launch list is exactly how I find out.",
+      finalH2: "Copied today.<br><span class=\"dim\">Still there in March.</span>",
+      finalSub: "Vlip is in private testing on Windows and launches soon. Join the list and one email brings the download and the price you saw on this page. Nothing else.",
+      noteFinal: "One email at launch. No newsletter, no spam.",
+      footLine: "Vlip is in development: built for people who copy all day and are tired of losing it by lunch.",
+      srcLabel: "Sources",
+      src1: "Win+V keeps up to 25 items, removes older items past the limit, and its history can be cleared by a restart: Microsoft, clipboard history documentation (support.microsoft.com), checked December 20, 2026.",
+      src2: "Ditto stores its history, copied passwords included, in an unencrypted SQLite database file: Ditto project documentation and independent analyses of the Ditto database, checked December 20, 2026.",
+      src3: "Tuckaway Pro at $7.99 one-time, free tier with encryption and secret guard, and a semantic model download of about 330 MB: the maker's Microsoft Store listing and FAQ. These are the maker's own figures.",
+      src4: "ClipboardFusion Pro at $19 one-time: Binary Fortress pricing, checked December 20, 2026.",
+      msgInvalid: "That email address does not look right.",
+      msgSending: "Sending...",
+      msgOk: "You are on the list. One email when Vlip launches.",
+      msgError: "That did not go through. Please try again.",
+      msgBuy: "Noted. Vlip is not on sale yet, join the list and the launch email carries your price.",
+      msgTool: "One tap first: what do you use today?"
+    },
+    de: {
+      metaTitle: "Vlip: Heute Morgen kopiert. Immer noch da.",
+      metaDesc: "Vlip ist ein Clipboard-Manager für Windows, der alles behält, es nach Bedeutung findet und deine Geheimnisse maskiert. {p}, einmalig. Kein Abo.",
+      navPrice: "<b>{p}</b> einmalig · Windows",
+      navJoin: "Auf die Liste",
+      heroEyebrow: "Vertraust du noch auf Win+V?",
+      heroH1: "Heute Morgen kopiert.<br><span class=\"dim\">Immer noch da.</span>",
+      heroSub: "Win+V, der in Windows eingebaute Verlauf, behält 25 Einträge, löscht sich bei jedem Neustart und kann nicht suchen. Ditto, der kostenlose Klassiker, behält alles, auch deine Passwörter, in einer Datenbankdatei, die jeder öffnen kann. Vlip behält auch alles, findet es nach Bedeutung und maskiert die Geheimnisse, bevor sie dir schaden können. <b>{p}, einmalig.</b>",
+      toolPh: "Was nutzt du heute?",
+      toolAria: "Was nutzt du heute?",
+      optOther: "Etwas anderes",
+      optNone: "Noch nichts",
+      emailPh: "du@beispiel.de",
+      emailAria: "E-Mail-Adresse",
+      joinBtn: "Auf die Launch-Liste",
+      noteHero: "Aktuell im privaten Windows-Test. Eine E-Mail zum Start. Kein Newsletter, kein Spam.",
+      buyBtn: "Ich würde {p} zahlen. Meins reservieren <span class=\"arr\">→</span>",
+      assure1: "Überlebt jeden Neustart",
+      assure2: "Verlauf verschlüsselt",
+      assure3: "Kein Konto, keine Cloud",
+      winTitle: "<b>Vlip</b>&nbsp;&nbsp;Spalten · Alle Clips",
+      searchHint: "Suchen, z. B. <b>Hotel-Adresse</b>",
+      sideLabel: "Ordner",
+      foldAll: "Alle Clips",
+      foldPin: "Angeheftet",
+      foldEnc: "Verschlüsselt",
+      clipIbanSub: "Als Geheimnis erkannt, automatisch maskiert",
+      inspLabel: "Nach Bedeutung gefunden",
+      queryWord: "Suche",
+      dAddress: "Adresse",
+      dCode: "Buchungscode",
+      foundCopied: "Heute kopiert, 09:41",
+      foundPinned: "An Reise angeheftet",
+      statusSaved: "Lokal gespeichert",
+      statusClips: "24 Clips",
+      statusEnc: "Verschlüsselt · Secret Guard aktiv",
+      f1Label: "Verlauf",
+      f1H2: "Win+V vergisst. <span class=\"dim\">Vlip nicht.</span>",
+      f1Body: "Fünfundzwanzig Einträge, dann ist die älteste Kopie weg. Ein Neustart, und der ganze Verlauf ist mit weg. Vlip behält deinen kompletten Verlauf auf deinem PC, mit Pins für die wichtigen und Ordnern für den Rest, und alles ist nach dem nächsten Neustart noch da, und nach dem übernächsten auch.",
+      f1Kbd: "Eine Tastenkombination. Alles, was du je kopiert hast, wieder vor dir.",
+      whenToday: "Heute",
+      whenWeek: "Letzte Woche",
+      whenMarch: "März",
+      hist1s: "09:41 kopiert, um 16:20 wiedergefunden",
+      hist2s: "Das Ticket, das du fast doppelt gebucht hättest",
+      hist3t: "Die IBAN aus der Rechnungs-PDF",
+      hist3s: "Maskiert, angeheftet, immer noch da",
+      f1Caption: "Win+V hätte nichts davon behalten. Der Neustart allein hätte die ersten beiden gekostet.",
+      f2Label: "Suche nach Bedeutung",
+      f2H2: "Finde es so, <span class=\"dim\">wie du dich erinnerst.</span>",
+      f2Body: "Du erinnerst dich selten an die genauen Worte, die du kopiert hast. Du erinnerst dich, was es war: die Hotel-Adresse, der Buchungscode, die Fehlermeldung vom Dienstag. Vlip sucht nach Bedeutung, mit einem kleinen Modell, das in der App mitgeliefert wird, etwa 23 MB, und auf deinem PC läuft. Kein Download in Spielegröße, keine Cloud, kein Warten.",
+      f2Proof: "Das vergleichbare Werkzeug in dieser Kategorie lädt stattdessen ein Modell von etwa 330 MB herunter (Anbieterangabe). Vlips Modell ist gebündelt und arbeitet ab der ersten Sekunde offline.",
+      hit2s: "Reise, aber nicht das Hotel: auf Platz zwei",
+      f2Caption: "Getippt: Hotel-Adresse. Gefunden: die Buchung von heute Morgen, obwohl das Wort Hotel in der ersten Zeile des Clips gar nicht vorkommt.",
+      f3Label: "Secret Guard",
+      f3H2: "Das Passwort, das du kopiert hast, <span class=\"dim\">sollte nicht lesbar bleiben.</span>",
+      f3Body: "Ditto speichert seinen Verlauf in einer einfachen Datenbankdatei. Jedes Passwort, das du je kopiert hast, steht darin, lesbar für jeden, der die Datei öffnen kann. Vlip erkennt IBANs, Kartennummern und API-Keys beim Kopieren und maskiert sie auf der Stelle. Clips, die Passwort-Manager als geheim markieren, werden gar nicht erst gespeichert.",
+      f3Proof: "Die Erkennung ist deterministisch, kein Cloud-Raten: IBANs laufen durch eine Mod-97-Prüfung, Kartennummern durch eine Luhn-Prüfung, auf deinem PC.",
+      secCard: "Karte",
+      secPw: "Passwort-Manager",
+      secPwVal: "Wird nie gespeichert",
+      found3: "3 Geheimnisse auf diesem Gerät abgedeckt",
+      bandH2: "Gebaut, um nichts zu senden zu haben.",
+      bandBody: "Vlip enthält keine Telemetrie, keine Synchronisierung und kein Konto-System, also gibt es in der App keinen Code, der deine Clips irgendwohin senden könnte. Der Verlauf selbst ist verschlüsselt, sein Schlüssel von Windows geschützt (DPAPI). Zieh das Netzwerkkabel, und alles funktioniert weiter. Das ist die ganze Privacy-Funktion: Es gibt nichts abzuschalten.",
+      priceH2: "Einmal zahlen.<br><span class=\"dim\">Kein Abo.</span>",
+      priceSub: "{p}, einmalig. Zwei PCs, Updates für diese Hauptversion, voll offline nutzbar. Es gibt nichts zu kündigen, weil es kein Abo gibt.",
+      cmpVlip: "Kompletter Verlauf, der Neustarts überlebt, Suche nach Bedeutung mit einem gebündelten 23-MB-Modell, Geheimnisse automatisch maskiert, Verlauf verschlüsselt, auf Deutsch und Englisch.",
+      cmpVlipAmt: "{p}<small>einmalig</small>",
+      cmpTuck: "Der nächste Rivale, und günstiger: Verschlüsselung und ein Secret Guard stecken sogar in seiner Gratis-Stufe. Seine Bedeutungssuche lädt ein Modell von etwa 330 MB herunter (Anbieterangabe), und Deutsch spricht er nicht.",
+      oneTime: "einmalig",
+      cmpDitto: "Kostenlos, schnell und seit einem Jahrzehnt der Standard. Seine Verlauf-Datenbank ist eine unverschlüsselte Datei, kopierte Passwörter inklusive, und die Oberfläche zeigt ihr Alter.",
+      forever: "für immer",
+      cmpCopyq: "Kostenlos und Open Source, skriptbar, plattformübergreifend. Gebaut für Menschen, die ihre Werkzeuge gern selbst konfigurieren.",
+      forever2: "für immer",
+      cmpFusion: "Makros, Trigger und Cloud-Sync vom DisplayFusion-Macher. Sync ist dort die Hauptfunktion, und genau die verkauft diese Seite nicht.",
+      proOneTime: "Pro · einmalig",
+      cmpWinv: "Schon auf deinem PC. 25 Einträge, bei jedem Neustart gelöscht, keine Suche. Reicht, bis die Kopie, die du brauchst, Nummer 26 war.",
+      builtIn: "eingebaut",
+      priceNote: "Tuckaway ist günstiger und deckt einen Teil dieser Liste ab. Der Unterschied hier ist das gebündelte Modell, der verschlüsselte Verlauf und die deutsche Version. Wenn dir das keine {p} wert ist, ist die Launch-Liste genau der Weg, auf dem ich es erfahre.",
+      finalH2: "Heute kopiert.<br><span class=\"dim\">Im März noch da.</span>",
+      finalSub: "Vlip ist im privaten Windows-Test und startet bald. Trag dich ein, und eine E-Mail bringt den Download und den Preis, den du auf dieser Seite gesehen hast. Sonst nichts.",
+      noteFinal: "Eine E-Mail zum Start. Kein Newsletter, kein Spam.",
+      footLine: "Vlip ist in Entwicklung: gebaut für Menschen, die den ganzen Tag kopieren und es satt haben, es bis mittags zu verlieren.",
+      srcLabel: "Quellen",
+      src1: "Win+V behält bis zu 25 Einträge, entfernt ältere über dem Limit, und sein Verlauf kann durch einen Neustart geleert werden: Microsoft, Dokumentation zum Zwischenablage-Verlauf (support.microsoft.com), geprüft am 20. Dezember 2026.",
+      src2: "Ditto speichert seinen Verlauf, kopierte Passwörter inklusive, in einer unverschlüsselten SQLite-Datenbankdatei: Ditto-Projektdokumentation und unabhängige Analysen der Ditto-Datenbank, geprüft am 20. Dezember 2026.",
+      src3: "Tuckaway Pro für $7.99 einmalig, Gratis-Stufe mit Verschlüsselung und Secret Guard, und ein Semantik-Modell-Download von etwa 330 MB: Microsoft-Store-Eintrag und FAQ des Anbieters. Das sind die Angaben des Anbieters.",
+      src4: "ClipboardFusion Pro für $19 einmalig: Binary Fortress, Preise, geprüft am 20. Dezember 2026.",
+      msgInvalid: "Diese E-Mail-Adresse sieht nicht richtig aus.",
+      msgSending: "Wird gesendet...",
+      msgOk: "Du stehst auf der Liste. Eine E-Mail, wenn Vlip startet.",
+      msgError: "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+      msgBuy: "Notiert. Vlip ist noch nicht im Verkauf, trag dich ein, und die Start-Mail bringt deinen Preis mit.",
+      msgTool: "Ein Tipp fehlt: Was nutzt du heute?"
+    }
+  };
+
+  var LANG = "en";
+  var navLang = (navigator.language || "en").toLowerCase();
+  if (navLang.indexOf("de") === 0) LANG = "de";
+
+  function T(key){
+    var v = (I18N[LANG] && I18N[LANG][key]) || I18N.en[key] || "";
+    return v.split("{p}").join(PRICE);
+  }
+  function applyLang(lang){
+    LANG = I18N[lang] ? lang : "en";
+    document.documentElement.lang = LANG;
+    document.title = T("metaTitle");
+    var md = document.querySelector("meta[name=description]");
+    if (md) md.setAttribute("content", T("metaDesc"));
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var v = T(el.getAttribute("data-i18n"));
+      if (v) el.innerHTML = v;
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      el.setAttribute("placeholder", T(el.getAttribute("data-i18n-ph")));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria")));
+    });
+    document.querySelectorAll("[data-setlang]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-setlang") === LANG ? "true" : "false");
+    });
+  }
+  document.querySelectorAll("[data-setlang]").forEach(function(btn){
+    btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-setlang")); });
+  });
+  applyLang(LANG);
+
+  /* ---------- Scroll-Reveals ---------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px 14% 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- App-Fenster: sanftes Parallax / Scale ---------- */
+  var win = document.getElementById("app-window");
+  if (win && !reduced) {
+    var ticking = false;
+    function parallax(){
+      ticking = false;
+      var rect = win.getBoundingClientRect();
+      var vh = window.innerHeight || 1;
+      var progress = (vh - rect.top) / (vh + rect.height);
+      progress = Math.max(0, Math.min(1, progress));
+      var scale = 0.972 + progress * 0.028;
+      var lift = (0.5 - progress) * 26;
+      var tilt = (1 - progress) * 1.6;
+      win.style.transform = "translateY(" + lift.toFixed(1) + "px) scale(" + scale.toFixed(4) + ") rotateX(" + tilt.toFixed(2) + "deg)";
+    }
+    function onScroll(){
+      if (!ticking) { ticking = true; window.requestAnimationFrame(parallax); }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    parallax();
+  }
+
+  /* ---------- Formulare + Kaufabsicht ---------- */
+  var endpoint = "https://formspree.io/f/xqpbybze";
+  var checkSvg = '<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>';
+
+  function noteFor(el){
+    var block = el.closest(".cta-block");
+    return block ? block.querySelector(".form-note") : null;
+  }
+  function setNote(note, html, cls){
+    if (!note) return;
+    note.innerHTML = html;
+    note.className = "form-note" + (cls ? " " + cls : "");
+  }
+  function basePayload(){
+    var p = { price: PRICE, price_cell: CELL.label, lang: LANG };
+    Object.keys(UTM).forEach(function(k){ p[k] = UTM[k]; });
+    return p;
+  }
+
+  document.querySelectorAll(".signup-form").forEach(function(form){
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var input = form.querySelector("input[type=email]");
+      var email = input.value.trim();
+      var note = noteFor(form);
+      var select = form.querySelector("select.tool-select");
+      var tool = select ? select.value : "";
+      if (!tool) {
+        setNote(note, T("msgTool"), "warn");
+        if (select) select.focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setNote(note, T("msgInvalid"), "warn");
+        input.focus();
+        return;
+      }
+      var btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      setNote(note, T("msgSending"));
+      var payload = basePayload();
+      payload.email = email;
+      payload.intent = "launch-list";
+      payload.current_tool = tool;
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function(r){
+        btn.disabled = false;
+        if (r.ok) {
+          input.value = "";
+          setNote(note, checkSvg + "<span>" + T("msgOk") + "</span>", "ok");
+        } else {
+          setNote(note, T("msgError"), "warn");
+        }
+      }).catch(function(){
+        btn.disabled = false;
+        setNote(note, T("msgError"), "warn");
+      });
+    });
+  });
+
+  document.querySelectorAll(".buy-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var payload = basePayload();
+      payload.intent = "buy-intent";
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(function(){});
+      var note = noteFor(btn);
+      setNote(note, checkSvg + "<span>" + T("msgBuy") + "</span>", "ok");
+      var block = btn.closest(".cta-block");
+      var input = block ? block.querySelector("input[type=email]") : null;
+      if (input) input.focus({ preventScroll: true });
+    });
+  });
+})();
+</script>
+<script data-goatcounter="https://andreaskrieger.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
