@@ -80,6 +80,71 @@ class Gate(unittest.TestCase):
                 (self.repo / 'extra.html').write_text(f'<script {attrs}>{code}</script>\n')
                 self.gate('build' if ';' in code else None)
 
+    def test_external_scripts(self):
+        main = self.repo / 'assets/js/main.js'
+        page = self.repo / 'software/index.html'
+        main_js = main.read_text()
+        page_html = page.read_text()
+        classic_tag = '<script src="../assets/js/main.js"></script>'
+        cases = [
+            ('valid classic', main_js, page_html, None, None, None),
+            ('classic return', 'return 1;\n', page_html, 'build', None, None),
+            ('classic export historic type', 'export default 1;\n',
+             page_html.replace(classic_tag,
+                               '<script type="text/javascript1.5" '
+                               'src="../assets/js/main.js"></script>'),
+             'build', None, None),
+            ('root-relative query classic return', 'return 1;\n',
+             page_html.replace(classic_tag,
+                               '<script src="/assets/js/main.js?v=1#frag"></script>'),
+             'build', None, None),
+            ('module export', main_js,
+             page_html + '<script type="module" src="../extra-mod.mjs"></script>\n',
+             None, 'extra-mod.mjs', 'export default 1;\n'),
+            ('module return', main_js,
+             page_html + '<script type="module" src="../extra-mod.mjs"></script>\n',
+             'build', 'extra-mod.mjs', 'return 1;\n'),
+            ('external https not fetched', main_js,
+             page_html + '<script src="https://example.invalid/bad.js"></script>\n',
+             None, None, None),
+            ('data-src not a script src', main_js,
+             page_html + '<script data-src="../assets/js/bad-data.js">1;</script>\n',
+             None, 'assets/js/bad-data.js', 'return 1;\n'),
+        ]
+        try:
+            for label, js, html, step, extra_name, extra_content in cases:
+                with self.subTest(label=label):
+                    main.write_text(js)
+                    page.write_text(html)
+                    if extra_name:
+                        (self.repo / extra_name).write_text(extra_content)
+                    try:
+                        self.gate(step)
+                    finally:
+                        if extra_name:
+                            (self.repo / extra_name).unlink(missing_ok=True)
+        finally:
+            main.write_text(main_js)
+            page.write_text(page_html)
+
+    def test_link_quoting(self):
+        page = self.repo / 'software/index.html'
+        original = page.read_text()
+        cases = [
+            ("<a href='/nonexistent-single'>x</a>\n", 'tests'),
+            ('<a href=/nonexistent-unquoted>x</a>\n', 'tests'),
+            ("<a data-href='/nonexistent-data'>x</a>\n", None),
+            ('<a title="href=\'/nonexistent-title\'" href="../index.html">x</a>\n', None),
+            ("<!-- <a href='/nonexistent-comment'> -->\n", None),
+        ]
+        try:
+            for snippet, step in cases:
+                with self.subTest(snippet=snippet):
+                    page.write_text(original + snippet)
+                    self.gate(step)
+        finally:
+            page.write_text(original)
+
     def test_paths(self):
         for name, data in [('über.css', b'x'), ('-dash.css', b'x\r\n')]:
             with self.subTest(name=name):

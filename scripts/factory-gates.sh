@@ -12,6 +12,7 @@ from pathlib import Path
 import subprocess
 import sys
 import traceback
+from urllib.parse import unquote, urljoin, urlsplit
 
 
 def now():
@@ -81,21 +82,71 @@ def node(*args, source=None):
     return run.stdout.strip()
 
 
+JS_MIME_TYPES = frozenset((
+    'application/ecmascript', 'application/javascript',
+    'application/x-ecmascript', 'application/x-javascript',
+    'text/ecmascript', 'text/javascript', 'text/javascript1.0',
+    'text/javascript1.1', 'text/javascript1.2', 'text/javascript1.3',
+    'text/javascript1.4', 'text/javascript1.5', 'text/jscript',
+    'text/livescript', 'text/x-ecmascript', 'text/x-javascript'))
+
+
+def script_kind(raw_type):
+    if raw_type is None:
+        return 'classic'
+    value = raw_type.strip().lower()
+    if not value:
+        return 'classic'
+    if value == 'module':
+        return 'module'
+    essence = value.split(';', 1)[0].strip()
+    return 'classic' if essence in JS_MIME_TYPES else None
+
+
 class Scripts(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.page = page
+        self.mode = None
+
+    def check_external(self, src, kind):
+        if src is None:
+            return
+        src = ''.join(ch for ch in src if ch not in '\t\r\n').strip()
+        if not src:
+            return
+        parsed = urlsplit(src)
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            return
+        joined = urljoin('/' + self.page.as_posix(), src)
+        raw = unquote(urlsplit(joined).path)
+        if not raw:
+            return
+        candidate = root / raw.lstrip('/')
+        resolved_root = root.resolve()
+        resolved = candidate.resolve()
+        if resolved != resolved_root and not resolved.is_relative_to(resolved_root):
+            raise ValueError(f'external script escapes repository: {src}')
+        if not resolved.is_file():
+            return
+        data = resolved.read_text(encoding='utf8')
+        if kind == 'module':
+            node('--input-type=module', '--check', source=data)
+        else:
+            node('-e', "new (require('node:vm').Script)(require('fs').readFileSync(0,'utf8'))",
+                 source=data)
+
     def handle_starttag(self, tag, attrs):
         if tag != 'script':
             return
         attrs = dict(reversed(attrs))
-        kind = (attrs.get('type') or '').strip().lower()
+        kind = script_kind(attrs.get('type'))
         self.mode = None
         if 'src' in attrs:
+            if kind is not None:
+                self.check_external(attrs.get('src'), kind)
             return
-        if kind == 'module':
-            self.mode = 'module'
-        elif not kind or kind in ('text/javascript', 'application/javascript',
-                                  'application/ecmascript', 'text/ecmascript',
-                                  'application/x-javascript', 'text/jscript'):
-            self.mode = 'classic'
+        self.mode = kind
 
     def handle_data(self, data):
         if self.cdata_elem != 'script':
@@ -120,7 +171,7 @@ def build():
             node('--check', '--', str(p.absolute()))
         elif p.suffix == '.html':
             log.append(f'checking {p}')
-            parser = Scripts()
+            parser = Scripts(p)
             parser.feed(p.read_text(encoding='utf8'))
             parser.close()
             if parser.cdata_elem == 'script':
