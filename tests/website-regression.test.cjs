@@ -61,14 +61,14 @@ test('local src/href references of every page resolve to files', () => {
     const refRe = /(?:src|href)="([^"]+)"/g;
     for (const rel of PAGES) {
         const html = readPage(rel);
-        const pageDir = path.dirname(path.join(ROOT, rel));
+        const base = new URL(rel, 'https://site.invalid/');
         let m;
         while ((m = refRe.exec(html)) !== null) {
             const ref = m[1];
-            if (/^(#|https?:|mailto:|tel:|data:)/.test(ref)) continue;
-            const clean = ref.split('#')[0].split('?')[0];
-            if (clean === '') continue;
-            const target = path.resolve(pageDir, decodeURIComponent(clean));
+            const url = new URL(ref, base);
+            if (url.origin !== base.origin) continue;
+            const target = path.resolve(ROOT, '.' + decodeURIComponent(url.pathname));
+            assert.ok(target.startsWith(ROOT + path.sep) || target === ROOT, ref);
             assert.ok(
                 fs.existsSync(target),
                 `${rel}: local reference does not resolve: ${ref}`,

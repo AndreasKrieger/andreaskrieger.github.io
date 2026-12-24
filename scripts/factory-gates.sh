@@ -1,422 +1,192 @@
 #!/usr/bin/env bash
-# factory-gates.sh — Website (andreaskrieger.github.io) mirror of the
-# dispatcher's gate contract.
-#
-# Same manifest contract as the factory-gates.sh scripts in
-# agent-factory (.NET) and vlip (Rust): writes gate.log,
-# test-results/*.trx and manifest.json into the artifact directory
-# ($FACTORY_GATES_ARTIFACTS, default ./factory-gates-artifacts),
-# manifest always written (EXIT trap), passed = build/tests/format
-# exits all zero AND test counts consistent (executed == passed +
-# failed, executed > 0, failed == 0). Prints no credentials.
-#
-# Step mapping for a static, no-build website (Node is the runtime):
-#   build  = static integrity: the entry pages exist and are
-#            non-empty, and every JavaScript the pages ship parses —
-#            standalone .js/.cjs/.mjs files and inline <script> blocks
-#            (classic/module only; external src= and non-JS types are
-#            skipped) are syntax-checked with `node --check`.
-#            Known limit: a literal "</script>" inside a JS string
-#            would truncate one extracted block; the site is
-#            machine-generated and carries no such block today.
-#   tests  = the contract test command of website issue #2, run
-#            verbatim: node --test tests/website-regression.test.cjs
-#            Counts are parsed from the runner's summary lines
-#            (TAP "# pass N" up to node 22, spec-reporter "ℹ pass N"
-#            from node 24) and
-#            mirrored into a TRX counters report (the transport
-#            format the verifier reads). A missing test file yields
-#            no counts and a non-zero tests exit: fail-closed, never
-#            an uncounted pass.
-#   format = text hygiene of the tracked sources: no CRLF in any
-#            tracked text file, and a final newline in the tracked
-#            code files (*.html, *.css, *.js, *.cjs, *.mjs, *.sh,
-#            *.yml). Prose files (README.md, CNAME) predate the rule
-#            and are covered by the CRLF check only.
-set -uo pipefail
-
-STARTED_AT_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-
-ARTIFACTS=""
-TEST_RESULTS_DIR=""
-GATE_LOG=""
-MANIFEST_PATH=""
-MANIFEST_WRITTEN=0
-BUILD_EXIT=""
-TESTS_EXIT=""
-FORMAT_EXIT=""
-TESTS_PASSED=""
-TESTS_FAILED=""
-TESTS_SKIPPED=""
-TESTS_EXECUTED=""
-COMMIT_SHA=""
-TREE_SHA=""
-SDK_VERSION=""
-TARGET="node: static website (index, software, vlip, stepshot, datenschutz, impressum)"
-PASSED=0
-PASSED_STR="false"
-FINISHED_AT_UTC=""
-INLINE_TMP=""
-
-REQUIRED_PAGES=("index.html" "software/index.html" "vlip/index.html" "stepshot/index.html" "datenschutz.html" "impressum.html")
-
-log_line() {
-    printf '%s\n' "$*" | tee -a "$GATE_LOG"
-}
-
-compute_passed() {
-    PASSED=0
-    if [ "${BUILD_EXIT:-}" = "0" ] \
-        && [ "${TESTS_EXIT:-}" = "0" ] \
-        && [ "${FORMAT_EXIT:-}" = "0" ] \
-        && [ "${TESTS_FAILED:-}" = "0" ] \
-        && [ "${TESTS_EXECUTED:-0}" -gt 0 ] 2>/dev/null \
-        && [ "${TESTS_EXECUTED:-}" = "$(( ${TESTS_PASSED:-0} + ${TESTS_FAILED:-0} ))" ] 2>/dev/null; then
-        PASSED=1
-    fi
-    if [ "$PASSED" = "1" ]; then
-        PASSED_STR="true"
-    else
-        PASSED_STR="false"
-    fi
-}
-
-capture_identity() {
-    COMMIT_SHA="$(git rev-parse HEAD 2>/dev/null || true)"
-    TREE_SHA="$(git rev-parse 'HEAD^{tree}' 2>/dev/null || true)"
-    SDK_VERSION="$(node --version 2>/dev/null || true)"
-}
-
-write_manifest() {
-    if [ "${MANIFEST_WRITTEN:-0}" = "1" ]; then
-        return 0
-    fi
-    if [ -z "${MANIFEST_PATH:-}" ]; then
-        # Early exit before the artifacts setup ran (repo-root or
-        # mkdir failure): still leave a manifest where the workflow
-        # uploads from, so the failure keeps its diagnostics. Step
-        # exits stay null and passed stays false - the verifier
-        # escalates a counts-missing, non-proven failure instead of
-        # ever treating it as a verdict.
-        local fallback_dir="${FACTORY_GATES_ARTIFACTS:-./factory-gates-artifacts}"
-        case "$fallback_dir" in
-            /*) ;;
-            *) fallback_dir="$PWD/${fallback_dir#./}" ;;
-        esac
-        ARTIFACTS="$fallback_dir"
-        MANIFEST_PATH="$ARTIFACTS/manifest.json"
-    fi
-    mkdir -p "$ARTIFACTS" 2>/dev/null || true
-    FINISHED_AT_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-    capture_identity
-    compute_passed
-
-    if command -v python3 >/dev/null 2>&1; then
-        if FG_COMMIT_SHA="$COMMIT_SHA" \
-            FG_TREE_SHA="$TREE_SHA" \
-            FG_SDK_VERSION="$SDK_VERSION" \
-            FG_TARGET="$TARGET" \
-            FG_BUILD_EXIT="$BUILD_EXIT" \
-            FG_TESTS_EXIT="$TESTS_EXIT" \
-            FG_FORMAT_EXIT="$FORMAT_EXIT" \
-            FG_TESTS_PASSED="$TESTS_PASSED" \
-            FG_TESTS_FAILED="$TESTS_FAILED" \
-            FG_TESTS_SKIPPED="$TESTS_SKIPPED" \
-            FG_TESTS_EXECUTED="$TESTS_EXECUTED" \
-            FG_PASSED="$PASSED_STR" \
-            FG_STARTED_AT_UTC="$STARTED_AT_UTC" \
-            FG_FINISHED_AT_UTC="$FINISHED_AT_UTC" \
-            python3 - >"$MANIFEST_PATH" <<'PYEOF'
+# Linux gate entry point. Python's standard library handles HTML, paths and
+# evidence serialization. Node parses JS and runs the isolated test suite.
+set -eu
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+exec python3 - <<'PY'
+import datetime
+from html.parser import HTMLParser
 import json
 import os
+from pathlib import Path
+import subprocess
+import sys
+import traceback
 
-def text_or_none(value):
-    return value if value else None
 
-def int_or_none(value):
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args])
+
+
+def paths(*args):
+    return {Path(os.fsdecode(p)) for p in git('ls-files', '-z', *args).split(b'\0') if p}
+
+
+root = Path.cwd()
+started = now()
+commit = git('rev-parse', 'HEAD').decode().strip()
+tree = git('rev-parse', commit + '^{tree}').decode().strip()
+tracked = {Path(os.fsdecode(p)) for p in git('ls-tree', '-rz', '--name-only', commit).split(b'\0') if p}
+out = Path(os.environ.get('FACTORY_GATES_ARTIFACTS') or 'factory-gates-artifacts').absolute()
+results = out / 'test-results'
+manifest = out / 'manifest.json'
+outputs = [manifest, out / 'gate.log', results / 'node-results.trx', results / 'node-test.log']
+
+
+def check_destination():
+    if out.resolve() != out or results.resolve() != results or out == root:
+        raise ValueError('unsafe artifact directory')
+    if out.is_relative_to(root / '.git') or any((root / p).is_relative_to(out) for p in tracked | paths()):
+        raise ValueError('artifact directory overlaps repository data')
+    for p in outputs:
+        if p.is_symlink() or (p.exists() and (not p.is_file() or p.stat().st_nlink != 1)):
+            raise ValueError(f'unsafe artifact file: {p}')
+
+
+check_destination()
+results.mkdir(parents=True, exist_ok=True)
+for p in outputs:
+    p.unlink(missing_ok=True)
+log = []
+steps = dict(build=None, tests=None, format=None)
+counts = None
+sdk = None
+
+
+def verify():
+    if (Path(os.fsdecode(git('rev-parse', '--show-toplevel').rstrip(b'\n'))) != root
+            or commit != os.environ.get('FACTORY_EXPECTED_SHA', commit)
+            or commit != os.environ.get('GITHUB_SHA', commit)
+            or git('rev-parse', 'HEAD').decode().strip() != commit
+            or git('write-tree').decode().strip() != tree):
+        raise RuntimeError('checkout identity mismatch')
+    if any(entry and not entry.startswith(b"H ") for entry in git("ls-files", "-v", "-z").split(b"\0")):
+        raise RuntimeError("unverifiable index flags")
+    git('diff', '--exit-code', '--quiet', '--no-ext-diff', commit, '--')
+    # Evidence is buffered until all checks finish. No path exclusions.
+    if paths('--others', '--exclude-standard'):
+        raise RuntimeError('unexpected untracked files')
+
+
+def node(*args, source=None):
+    run = subprocess.run(['node', *args], input=source, capture_output=True, text=True,
+                         errors='replace')
+    if run.stderr:
+        log.append(run.stderr)
+    run.check_returncode()
+    return run.stdout.strip()
+
+
+class Scripts(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag != 'script':
+            return
+        attrs = dict(reversed(attrs))
+        kind = (attrs.get('type') or '').strip().lower()
+        self.mode = None
+        if 'src' in attrs:
+            return
+        if kind == 'module':
+            self.mode = 'module'
+        elif not kind or kind in ('text/javascript', 'application/javascript',
+                                  'application/ecmascript', 'text/ecmascript',
+                                  'application/x-javascript', 'text/jscript'):
+            self.mode = 'classic'
+
+    def handle_data(self, data):
+        if self.cdata_elem != 'script':
+            return
+        if self.mode == 'module':
+            node('--input-type=module', '--check', source=data)
+        elif self.mode == 'classic':
+            node('-e', "new (require('node:vm').Script)(require('fs').readFileSync(0,'utf8'))",
+                 source=data)
+
+
+def build():
+    global sdk
+    sdk = node('--version')
+    for page in ('index.html', 'software/index.html', 'vlip/index.html',
+                 'stepshot/index.html', 'datenschutz.html', 'impressum.html'):
+        if Path(page) not in tracked or not Path(page).read_bytes().strip():
+            raise ValueError(f'missing or empty: {page}')
+    for p in sorted(tracked):
+        if p.suffix in ('.js', '.cjs', '.mjs'):
+            log.append(f'checking {p}')
+            node('--check', '--', str(p.absolute()))
+        elif p.suffix == '.html':
+            log.append(f'checking {p}')
+            parser = Scripts()
+            parser.feed(p.read_text(encoding='utf8'))
+            parser.close()
+            if parser.cdata_elem == 'script':
+                raise ValueError(f'unclosed script in {p}')
+
+
+def tests():
+    global counts, test_log
+    run = subprocess.run(['node', '--test', '--test-reporter=./tests/website-regression/reporter.cjs',
+                          'tests/website-regression.test.cjs'], capture_output=True, text=True,
+                         errors='replace')
+    if run.stderr:
+        log.append(run.stderr)
+    check_destination()
+    test_log = run.stderr
+    data = json.loads(run.stdout)
+    if set(data) != {'passed', 'failed', 'skipped'} or any(
+            type(n) is not int or n < 0 for n in data.values()):
+        raise ValueError('invalid test counters')
+    counts = data
+    counts['executed'] = data['passed'] + data['failed']
+    log.append(str(counts))
+    run.check_returncode()
+    if not counts['executed'] or counts['failed']:
+        raise ValueError('no executed tests or failed tests')
+
+
+def formatting():
+    for p in sorted(tracked):
+        code = p.suffix in ('.html', '.css', '.js', '.cjs', '.mjs', '.sh', '.yml', '.yaml', '.py')
+        if code or p.suffix == '.md' or p.name == 'CNAME':
+            data = p.read_bytes()
+            if b'\r' in data or (code and data and not data.endswith(b'\n')):
+                raise ValueError(f'invalid line endings: {p}')
+
+
+for name, action in [('build', build), ('tests', tests), ('format', formatting)]:
+    log.append(f'== {name} ==')
     try:
-        return int(value) if value else None
-    except ValueError:
-        return None
+        verify()
+        action()
+        verify()
+        steps[name] = 0
+    except Exception:
+        steps[name] = 1
+        log.append(traceback.format_exc())
+        break
 
-env = os.environ
-if env.get("FG_TESTS_PASSED", "") != "":
-    tests = {
-        "passed": int_or_none(env.get("FG_TESTS_PASSED", "")),
-        "failed": int_or_none(env.get("FG_TESTS_FAILED", "")),
-        "skipped": int_or_none(env.get("FG_TESTS_SKIPPED", "")),
-        "executed": int_or_none(env.get("FG_TESTS_EXECUTED", "")),
-    }
-else:
-    tests = None
-
-manifest = {
-    "commitSha": text_or_none(env.get("FG_COMMIT_SHA", "")),
-    "treeSha": text_or_none(env.get("FG_TREE_SHA", "")),
-    "sdkVersion": text_or_none(env.get("FG_SDK_VERSION", "")),
-    "target": text_or_none(env.get("FG_TARGET", "")),
-    "steps": {
-        "build": int_or_none(env.get("FG_BUILD_EXIT", "")),
-        "tests": int_or_none(env.get("FG_TESTS_EXIT", "")),
-        "format": int_or_none(env.get("FG_FORMAT_EXIT", "")),
-    },
-    "tests": tests,
-    "passed": env.get("FG_PASSED", "") == "true",
-    "startedAtUtc": env.get("FG_STARTED_AT_UTC", ""),
-    "finishedAtUtc": env.get("FG_FINISHED_AT_UTC", ""),
-}
-print(json.dumps(manifest, indent=2))
-PYEOF
-        then
-            MANIFEST_WRITTEN=1
-            return 0
-        fi
-    fi
-
-    # Fallback without python3: hand-rolled JSON (values are SHAs,
-    # integers and a node version string; quotes escaped minimally).
-    esc() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'; }
-    jstr() { if [ -z "${1:-}" ]; then printf 'null'; else printf '"%s"' "$(esc "$1")"; fi; }
-    jint() { if [ -z "${1:-}" ]; then printf 'null'; else printf '%s' "$1"; fi; }
-    {
-        printf '{\n'
-        printf '  "commitSha": %s,\n' "$(jstr "$COMMIT_SHA")"
-        printf '  "treeSha": %s,\n' "$(jstr "$TREE_SHA")"
-        printf '  "sdkVersion": %s,\n' "$(jstr "$SDK_VERSION")"
-        printf '  "target": %s,\n' "$(jstr "$TARGET")"
-        printf '  "steps": {"build": %s, "tests": %s, "format": %s},\n' \
-            "$(jint "$BUILD_EXIT")" "$(jint "$TESTS_EXIT")" "$(jint "$FORMAT_EXIT")"
-        if [ -n "$TESTS_PASSED" ]; then
-            printf '  "tests": {"passed": %s, "failed": %s, "skipped": %s, "executed": %s},\n' \
-                "$(jint "$TESTS_PASSED")" "$(jint "$TESTS_FAILED")" \
-                "$(jint "$TESTS_SKIPPED")" "$(jint "$TESTS_EXECUTED")"
-        else
-            printf '  "tests": null,\n'
-        fi
-        printf '  "passed": %s,\n' "$PASSED_STR"
-        printf '  "startedAtUtc": "%s",\n' "$(esc "$STARTED_AT_UTC")"
-        printf '  "finishedAtUtc": "%s"\n' "$(esc "$FINISHED_AT_UTC")"
-        printf '}\n'
-    } >"$MANIFEST_PATH"
-    MANIFEST_WRITTEN=1
-    return 0
-}
-
-write_trx() {
-    # Counters-only TRX mirror of the node test sums (same counter
-    # semantics the .NET script reads: executed = passed + failed,
-    # skipped carried as notExecuted).
-    local total=$(( ${TESTS_PASSED:-0} + ${TESTS_FAILED:-0} + ${TESTS_SKIPPED:-0} ))
-    {
-        printf '<?xml version="1.0" encoding="UTF-8"?>\n'
-        printf '<TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" name="node-test">\n'
-        printf '  <ResultSummary outcome="%s">\n' "$([ "${TESTS_FAILED:-0}" = "0" ] && [ "${TESTS_EXIT:-1}" = "0" ] && printf 'Completed' || printf 'Failed')"
-        printf '    <Counters total="%s" executed="%s" passed="%s" failed="%s" notExecuted="%s" />\n' \
-            "$total" "${TESTS_EXECUTED:-0}" "${TESTS_PASSED:-0}" "${TESTS_FAILED:-0}" "${TESTS_SKIPPED:-0}"
-        printf '  </ResultSummary>\n'
-        printf '</TestRun>\n'
-    } >"$TEST_RESULTS_DIR/node-results.trx"
-}
-
-finalize() {
-    compute_passed
-    write_manifest
-    if [ "$PASSED" = "1" ]; then
-        exit 0
-    fi
-    exit 1
-}
-
-on_exit() {
-    if [ "${MANIFEST_WRITTEN:-0}" != "1" ]; then
-        write_manifest || true
-    fi
-    if [ -n "${INLINE_TMP:-}" ] && [ -d "$INLINE_TMP" ]; then
-        rm -rf "$INLINE_TMP" || true
-    fi
-}
-
-# The trap goes in before every exit path below (repo-root and
-# artifacts failures included) so a manifest is always attempted.
-trap on_exit EXIT
-
-# --- Repo root -----------------------------------------------------------
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
-SCRIPT_ROOT="$(cd -- "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd -P)"
-REPO_ROOT="$SCRIPT_ROOT"
-if command -v git >/dev/null 2>&1; then
-    GIT_TOP="$(git -C "$SCRIPT_ROOT" rev-parse --show-toplevel 2>/dev/null || true)"
-    if [ -n "$GIT_TOP" ] && [ -d "$GIT_TOP" ]; then
-        REPO_ROOT="$GIT_TOP"
-    fi
-    unset GIT_TOP
-fi
-cd "$REPO_ROOT" || {
-    printf 'factory-gates: cannot cd to repo root: %s\n' "$REPO_ROOT" >&2
-    exit 1
-}
-
-# --- Artifacts -----------------------------------------------------------
-ARTIFACTS_RAW="${FACTORY_GATES_ARTIFACTS:-./factory-gates-artifacts}"
-case "$ARTIFACTS_RAW" in
-    /*) ARTIFACTS="$ARTIFACTS_RAW" ;;
-    *) ARTIFACTS="$PWD/${ARTIFACTS_RAW#./}" ;;
-esac
-if ! mkdir -p "$ARTIFACTS/test-results"; then
-    printf 'factory-gates: cannot create artifact directory: %s\n' "$ARTIFACTS" >&2
-    exit 1
-fi
-TEST_RESULTS_DIR="$ARTIFACTS/test-results"
-GATE_LOG="$ARTIFACTS/gate.log"
-MANIFEST_PATH="$ARTIFACTS/manifest.json"
-: >"$GATE_LOG" || true
-
-log_line "gate target: $TARGET"
-
-# --- Build (static integrity + JS syntax) --------------------------------
-log_line "== build =="
-BUILD_EXIT=0
-if ! command -v node >/dev/null 2>&1; then
-    log_line "node is not on PATH - the gate runtime is missing"
-    BUILD_EXIT=127
-else
-    log_line "node: $(node --version)"
-    for page in "${REQUIRED_PAGES[@]}"; do
-        if [ -s "$page" ]; then
-            log_line "-- page present: $page"
-        else
-            log_line "-- page MISSING or empty: $page"
-            BUILD_EXIT=1
-        fi
-    done
-
-    # Temp space for the file lists and the extracted inline blocks.
-    # A failure here must fail the build step, never silently skip
-    # the checks that depend on it.
-    INLINE_TMP="$(mktemp -d 2>/dev/null || true)"
-    if [ -z "$INLINE_TMP" ] || [ ! -d "$INLINE_TMP" ]; then
-        log_line "mktemp failed - cannot prepare the build checks"
-        BUILD_EXIT=1
-        INLINE_TMP=""
-    fi
-
-    # Standalone JS files shipped by the site or the tests.
-    JS_FILES="$(git ls-files '*.js' '*.cjs' '*.mjs' 2>/dev/null)" || BUILD_EXIT=1
-    while IFS= read -r jsfile; do
-        [ -n "$jsfile" ] || continue
-        node --check "$jsfile" 2>&1 | tee -a "$GATE_LOG"
-        rc=${PIPESTATUS[0]}
-        log_line "-- node --check $jsfile (exit $rc)"
-        if [ "$rc" != "0" ]; then BUILD_EXIT=$rc; fi
-    done <<< "${JS_FILES:-}"
-
-    # Inline <script> blocks: extract the classic/module ones (no src=,
-    # no non-JS type) and syntax-check each with node --check.
-    HTML_FILES="$(git ls-files '*.html' 2>/dev/null)" || BUILD_EXIT=1
-    if [ -z "${HTML_FILES:-}" ]; then
-        log_line "no tracked html files - the gate cannot verify the site"
-        BUILD_EXIT=1
-    fi
-    if [ -n "$INLINE_TMP" ] && [ -n "${HTML_FILES:-}" ]; then
-        cat >"$INLINE_TMP/extract-inline.cjs" <<'JSEOF'
-const fs = require('fs');
-const path = require('path');
-const outDir = process.argv[2];
-const files = process.argv.slice(3);
-let n = 0;
-for (const file of files) {
-    const html = fs.readFileSync(file, 'utf8');
-    const re = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
-    let m;
-    while ((m = re.exec(html)) !== null) {
-        const attrs = m[1] || '';
-        if (/\bsrc\s*=/.test(attrs)) continue;
-        const typeM = attrs.match(/\btype\s*=\s*"([^"]*)"/i) || attrs.match(/\btype\s*=\s*'([^']*)'/i);
-        const type = typeM ? typeM[1].trim().toLowerCase() : '';
-        const isModule = type === 'module';
-        if (!(type === '' || isModule || type === 'text/javascript' || type === 'application/javascript')) continue;
-        const out = path.join(outDir, 'inline-' + n + (isModule ? '.mjs' : '.js'));
-        fs.writeFileSync(out, m[2]);
-        console.log(out);
-        n++;
-    }
-}
-JSEOF
-        mapfile -t HTML_ARR <<< "$HTML_FILES"
-        node "$INLINE_TMP/extract-inline.cjs" "$INLINE_TMP" "${HTML_ARR[@]}" >"$INLINE_TMP/blocks.txt" 2>"$INLINE_TMP/extract.err"
-        rc=$?
-        if [ -s "$INLINE_TMP/extract.err" ]; then
-            cat "$INLINE_TMP/extract.err" | tee -a "$GATE_LOG"
-        fi
-        if [ "$rc" != "0" ]; then
-            log_line "-- inline script extraction failed (exit $rc)"
-            BUILD_EXIT=$rc
-        else
-            while IFS= read -r blockfile; do
-                [ -n "$blockfile" ] || continue
-                node --check "$blockfile" 2>&1 | tee -a "$GATE_LOG"
-                rc=${PIPESTATUS[0]}
-                log_line "-- node --check inline block $blockfile (exit $rc)"
-                if [ "$rc" != "0" ]; then BUILD_EXIT=$rc; fi
-            done < "$INLINE_TMP/blocks.txt"
-        fi
-    fi
-fi
-log_line "== build (exit $BUILD_EXIT) =="
-
-# --- Tests (contract command, counted from the TAP summary) --------------
-log_line "== tests =="
-TEST_LOG="$TEST_RESULTS_DIR/node-test.log"
-node --test tests/website-regression.test.cjs 2>&1 | tee -a "$GATE_LOG" >"$TEST_LOG"
-TESTS_EXIT=${PIPESTATUS[0]}
-tap_count() {
-    # TAP summary (node <= 22 when piped): "# pass 5". Spec reporter
-    # summary (node >= 24 default): "ℹ pass 5". Both are unambiguous
-    # whole-line summary fields; TAP is tried first.
-    local key="$1" v
-    v="$(sed -nE "s/^# ${key} ([0-9]+)\$/\1/p" "$TEST_LOG" | tail -n 1)"
-    if [ -z "$v" ]; then
-        v="$(sed -nE "s/^ℹ ${key} ([0-9]+)\$/\1/p" "$TEST_LOG" | tail -n 1)"
-    fi
-    printf '%s' "$v"
-}
-P="$(tap_count pass)"; F="$(tap_count fail)"; S="$(tap_count skipped)"
-if [ -n "$P" ] && [ -n "$F" ]; then
-    TESTS_PASSED="$P"
-    TESTS_FAILED="$F"
-    TESTS_SKIPPED="${S:-0}"
-    TESTS_EXECUTED=$(( TESTS_PASSED + TESTS_FAILED ))
-    log_line "tests counted: $TESTS_PASSED passed, $TESTS_FAILED failed, $TESTS_SKIPPED skipped, $TESTS_EXECUTED executed"
-    if [ "$TESTS_EXECUTED" -eq 0 ]; then
-        log_line "test run executed 0 tests - a green exit code without executed tests is not evidence"
-        if [ "$TESTS_EXIT" = "0" ]; then TESTS_EXIT=1; fi
-    fi
-    write_trx
-else
-    log_line "no TAP summary counts - the test command produced no counted tests (missing or unrunnable test file); fail-closed"
-    if [ "$TESTS_EXIT" = "0" ]; then TESTS_EXIT=1; fi
-fi
-log_line "== tests (exit $TESTS_EXIT) =="
-
-# --- Format (text hygiene of the tracked sources) -------------------------
-log_line "== format =="
-FORMAT_EXIT=0
-CRLF_FILES="$(git ls-files '*.html' '*.css' '*.js' '*.cjs' '*.mjs' '*.sh' '*.yml' '*.yaml' '*.md' 'CNAME' 2>/dev/null)" || FORMAT_EXIT=1
-while IFS= read -r f; do
-    [ -n "$f" ] && [ -f "$f" ] || continue
-    if grep -q $'\r' "$f" 2>/dev/null; then
-        log_line "-- CRLF line endings: $f"
-        FORMAT_EXIT=1
-    fi
-done <<< "${CRLF_FILES:-}"
-NL_FILES="$(git ls-files '*.html' '*.css' '*.js' '*.cjs' '*.mjs' '*.sh' '*.yml' '*.yaml' 2>/dev/null)" || FORMAT_EXIT=1
-while IFS= read -r f; do
-    [ -n "$f" ] && [ -f "$f" ] || continue
-    if [ -s "$f" ] && [ -n "$(tail -c 1 "$f" 2>/dev/null)" ]; then
-        log_line "-- no final newline: $f"
-        FORMAT_EXIT=1
-    fi
-done <<< "${NL_FILES:-}"
-log_line "== format (exit $FORMAT_EXIT) =="
-
-finalize
+passed = all(rc == 0 for rc in steps.values())
+check_destination()
+if counts is not None:
+    outputs[3].write_text(test_log)
+    outcome = 'Completed' if steps['tests'] == 0 else 'Failed'
+    total = counts['executed'] + counts['skipped']
+    outputs[2].write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" name="node-test">
+  <ResultSummary outcome="{outcome}">
+    <Counters total="{total}" executed="{counts['executed']}" passed="{counts['passed']}" failed="{counts['failed']}" notExecuted="{counts['skipped']}" />
+  </ResultSummary>
+</TestRun>
+''')
+log.append(str(steps))
+outputs[1].write_text('\n'.join(log) + '\n')
+print('\n'.join(log))
+manifest.write_text(json.dumps(dict(commitSha=commit, treeSha=tree, sdkVersion=sdk,
+                                   target='node: static website', steps=steps, tests=counts,
+                                   passed=passed, startedAtUtc=started, finishedAtUtc=now()), indent=2) + '\n')
+sys.exit(0 if passed else 1)
+PY
