@@ -92,7 +92,19 @@ write_manifest() {
         return 0
     fi
     if [ -z "${MANIFEST_PATH:-}" ]; then
-        return 0
+        # Early exit before the artifacts setup ran (repo-root or
+        # mkdir failure): still leave a manifest where the workflow
+        # uploads from, so the failure keeps its diagnostics. Step
+        # exits stay null and passed stays false - the verifier
+        # escalates a counts-missing, non-proven failure instead of
+        # ever treating it as a verdict.
+        local fallback_dir="${FACTORY_GATES_ARTIFACTS:-./factory-gates-artifacts}"
+        case "$fallback_dir" in
+            /*) ;;
+            *) fallback_dir="$PWD/${fallback_dir#./}" ;;
+        esac
+        ARTIFACTS="$fallback_dir"
+        MANIFEST_PATH="$ARTIFACTS/manifest.json"
     fi
     mkdir -p "$ARTIFACTS" 2>/dev/null || true
     FINISHED_AT_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -224,6 +236,10 @@ on_exit() {
     fi
 }
 
+# The trap goes in before every exit path below (repo-root and
+# artifacts failures included) so a manifest is always attempted.
+trap on_exit EXIT
+
 # --- Repo root -----------------------------------------------------------
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
 SCRIPT_ROOT="$(cd -- "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd -P)"
@@ -255,8 +271,6 @@ GATE_LOG="$ARTIFACTS/gate.log"
 MANIFEST_PATH="$ARTIFACTS/manifest.json"
 : >"$GATE_LOG" || true
 
-trap on_exit EXIT
-
 log_line "gate target: $TARGET"
 
 # --- Build (static integrity + JS syntax) --------------------------------
@@ -276,19 +290,35 @@ else
         fi
     done
 
+    # Temp space for the file lists and the extracted inline blocks.
+    # A failure here must fail the build step, never silently skip
+    # the checks that depend on it.
+    INLINE_TMP="$(mktemp -d 2>/dev/null || true)"
+    if [ -z "$INLINE_TMP" ] || [ ! -d "$INLINE_TMP" ]; then
+        log_line "mktemp failed - cannot prepare the build checks"
+        BUILD_EXIT=1
+        INLINE_TMP=""
+    fi
+
     # Standalone JS files shipped by the site or the tests.
+    JS_FILES="$(git ls-files '*.js' '*.cjs' '*.mjs' 2>/dev/null)" || BUILD_EXIT=1
     while IFS= read -r jsfile; do
         [ -n "$jsfile" ] || continue
         node --check "$jsfile" 2>&1 | tee -a "$GATE_LOG"
         rc=${PIPESTATUS[0]}
         log_line "-- node --check $jsfile (exit $rc)"
         if [ "$rc" != "0" ]; then BUILD_EXIT=$rc; fi
-    done < <(git ls-files '*.js' '*.cjs' '*.mjs' 2>/dev/null || true)
+    done <<< "${JS_FILES:-}"
 
     # Inline <script> blocks: extract the classic/module ones (no src=,
     # no non-JS type) and syntax-check each with node --check.
-    INLINE_TMP="$(mktemp -d)"
-    cat >"$INLINE_TMP/extract-inline.cjs" <<'JSEOF'
+    HTML_FILES="$(git ls-files '*.html' 2>/dev/null)" || BUILD_EXIT=1
+    if [ -z "${HTML_FILES:-}" ]; then
+        log_line "no tracked html files - the gate cannot verify the site"
+        BUILD_EXIT=1
+    fi
+    if [ -n "$INLINE_TMP" ] && [ -n "${HTML_FILES:-}" ]; then
+        cat >"$INLINE_TMP/extract-inline.cjs" <<'JSEOF'
 const fs = require('fs');
 const path = require('path');
 const outDir = process.argv[2];
@@ -312,15 +342,24 @@ for (const file of files) {
     }
 }
 JSEOF
-    mapfile -t HTML_FILES < <(git ls-files '*.html' 2>/dev/null || true)
-    if [ "${#HTML_FILES[@]}" -gt 0 ]; then
-        while IFS= read -r blockfile; do
-            [ -n "$blockfile" ] || continue
-            node --check "$blockfile" 2>&1 | tee -a "$GATE_LOG"
-            rc=${PIPESTATUS[0]}
-            log_line "-- node --check inline block $blockfile (exit $rc)"
-            if [ "$rc" != "0" ]; then BUILD_EXIT=$rc; fi
-        done < <(node "$INLINE_TMP/extract-inline.cjs" "$INLINE_TMP" "${HTML_FILES[@]}")
+        mapfile -t HTML_ARR <<< "$HTML_FILES"
+        node "$INLINE_TMP/extract-inline.cjs" "$INLINE_TMP" "${HTML_ARR[@]}" >"$INLINE_TMP/blocks.txt" 2>"$INLINE_TMP/extract.err"
+        rc=$?
+        if [ -s "$INLINE_TMP/extract.err" ]; then
+            cat "$INLINE_TMP/extract.err" | tee -a "$GATE_LOG"
+        fi
+        if [ "$rc" != "0" ]; then
+            log_line "-- inline script extraction failed (exit $rc)"
+            BUILD_EXIT=$rc
+        else
+            while IFS= read -r blockfile; do
+                [ -n "$blockfile" ] || continue
+                node --check "$blockfile" 2>&1 | tee -a "$GATE_LOG"
+                rc=${PIPESTATUS[0]}
+                log_line "-- node --check inline block $blockfile (exit $rc)"
+                if [ "$rc" != "0" ]; then BUILD_EXIT=$rc; fi
+            done < "$INLINE_TMP/blocks.txt"
+        fi
     fi
 fi
 log_line "== build (exit $BUILD_EXIT) =="
@@ -362,20 +401,22 @@ log_line "== tests (exit $TESTS_EXIT) =="
 # --- Format (text hygiene of the tracked sources) -------------------------
 log_line "== format =="
 FORMAT_EXIT=0
+CRLF_FILES="$(git ls-files '*.html' '*.css' '*.js' '*.cjs' '*.mjs' '*.sh' '*.yml' '*.yaml' '*.md' 'CNAME' 2>/dev/null)" || FORMAT_EXIT=1
 while IFS= read -r f; do
     [ -n "$f" ] && [ -f "$f" ] || continue
     if grep -q $'\r' "$f" 2>/dev/null; then
         log_line "-- CRLF line endings: $f"
         FORMAT_EXIT=1
     fi
-done < <(git ls-files '*.html' '*.css' '*.js' '*.cjs' '*.mjs' '*.sh' '*.yml' '*.yaml' '*.md' 'CNAME' 2>/dev/null || true)
+done <<< "${CRLF_FILES:-}"
+NL_FILES="$(git ls-files '*.html' '*.css' '*.js' '*.cjs' '*.mjs' '*.sh' '*.yml' '*.yaml' 2>/dev/null)" || FORMAT_EXIT=1
 while IFS= read -r f; do
     [ -n "$f" ] && [ -f "$f" ] || continue
     if [ -s "$f" ] && [ -n "$(tail -c 1 "$f" 2>/dev/null)" ]; then
         log_line "-- no final newline: $f"
         FORMAT_EXIT=1
     fi
-done < <(git ls-files '*.html' '*.css' '*.js' '*.cjs' '*.mjs' '*.sh' '*.yml' '*.yaml' 2>/dev/null || true)
+done <<< "${NL_FILES:-}"
 log_line "== format (exit $FORMAT_EXIT) =="
 
 finalize
