@@ -36,6 +36,10 @@ out = Path(os.environ.get('FACTORY_GATES_ARTIFACTS') or 'factory-gates-artifacts
 results = out / 'test-results'
 manifest = out / 'manifest.json'
 outputs = [manifest, out / 'gate.log', results / 'node-results.trx', results / 'node-test.log']
+GATE_MODE = os.environ.get('FACTORY_GATE_MODE') or 'native'
+CONTROLLER_REPO = 'AndreasKrieger/agent-factory'
+TARGET_REPO = 'AndreasKrieger/andreaskrieger.github.io'
+controller_identity = None
 
 
 def check_destination():
@@ -58,12 +62,90 @@ counts = None
 sdk = None
 
 
+def _required_env(name):
+    value = os.environ.get(name)
+    if not value:
+        raise RuntimeError(f'missing gate metadata: {name}')
+    return value
+
+
+def _is_object_id(value):
+    return len(value) == 40 and all(c in '0123456789abcdef' for c in value)
+
+
+def _git_in(repo_path, *args):
+    return subprocess.check_output(['git', '-C', str(repo_path), *args])
+
+
+def _check_remote(repo_path, expected_repo):
+    urls = _git_in(repo_path, 'config', '--get-all', 'remote.origin.url').decode().splitlines()
+    if len(urls) != 1:
+        raise RuntimeError('checkout must have exactly one origin remote')
+    expected = ('https://github.com/' + expected_repo).lower()
+    if urls[0].lower() not in (expected, expected + '.git'):
+        raise RuntimeError('unexpected checkout origin remote')
+
+
+def verify_cross_repo():
+    global controller_identity
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        raise RuntimeError('cross-repo gate requires GITHUB_ACTIONS=true')
+    if _required_env('GITHUB_REPOSITORY').lower() != CONTROLLER_REPO.lower():
+        raise RuntimeError('unexpected GITHUB_REPOSITORY')
+    workspace = Path(_required_env('GITHUB_WORKSPACE')).resolve()
+    checkout = Path(_required_env('FACTORY_CONTROLLER_CHECKOUT'))
+    controller = (checkout if checkout.is_absolute() else workspace / checkout).resolve()
+    target = root.resolve()
+    if (controller == target or controller.parent != workspace
+            or target.parent != workspace or not workspace.is_dir()
+            or not controller.is_dir()):
+        raise RuntimeError('checkouts must be distinct direct children of GITHUB_WORKSPACE')
+    if Path(os.fsdecode(_git_in(controller, 'rev-parse', '--show-toplevel').rstrip(b'\n'))).resolve() != controller:
+        raise RuntimeError('controller checkout toplevel mismatch')
+    _check_remote(controller, CONTROLLER_REPO)
+    _check_remote(target, TARGET_REPO)
+    controller_commit = _git_in(controller, 'rev-parse', 'HEAD').decode().strip()
+    controller_tree = _git_in(
+        controller, 'rev-parse', controller_commit + '^{tree}').decode().strip()
+    if not _is_object_id(controller_commit) or not _is_object_id(controller_tree):
+        raise RuntimeError('controller identity mismatch')
+    if _required_env('GITHUB_SHA') != controller_commit:
+        raise RuntimeError('GITHUB_SHA does not match controller HEAD')
+    expected_sha = _required_env('FACTORY_EXPECTED_SHA')
+    expected_tree = _required_env('FACTORY_EXPECTED_TREE')
+    if not _is_object_id(expected_sha) or not _is_object_id(expected_tree):
+        raise RuntimeError('expected target identity malformed')
+    if expected_sha != commit or expected_tree != tree:
+        raise RuntimeError('expected target identity mismatch')
+    if controller_identity is None:
+        controller_identity = (controller_commit, controller_tree)
+    elif controller_identity != (controller_commit, controller_tree):
+        raise RuntimeError('controller identity changed during gate')
+    if _git_in(controller, 'write-tree').decode().strip() != controller_tree:
+        raise RuntimeError('controller index mismatch')
+    if _git_in(controller, 'status', '--porcelain=v1', '--untracked-files=all').strip():
+        raise RuntimeError('controller working tree is dirty')
+    if any(entry and not entry.startswith(b"H ")
+           for entry in _git_in(controller, 'ls-files', '-v', '-z').split(b"\0")):
+        raise RuntimeError('controller index has unverifiable flags')
+
+
 def verify():
-    if (Path(os.fsdecode(git('rev-parse', '--show-toplevel').rstrip(b'\n'))) != root
-            or commit != os.environ.get('FACTORY_EXPECTED_SHA', commit)
-            or commit != os.environ.get('GITHUB_SHA', commit)
-            or git('rev-parse', 'HEAD').decode().strip() != commit
-            or git('write-tree').decode().strip() != tree):
+    if GATE_MODE not in ('native', 'cross-repo'):
+        raise RuntimeError('unknown gate mode')
+    if GATE_MODE == 'cross-repo':
+        verify_cross_repo()
+        mismatch = (Path(os.fsdecode(git('rev-parse', '--show-toplevel').rstrip(b'\n'))) != root
+                    or commit != os.environ.get('FACTORY_EXPECTED_SHA')
+                    or git('rev-parse', 'HEAD').decode().strip() != commit
+                    or git('write-tree').decode().strip() != tree)
+    else:
+        mismatch = (Path(os.fsdecode(git('rev-parse', '--show-toplevel').rstrip(b'\n'))) != root
+                    or commit != os.environ.get('FACTORY_EXPECTED_SHA', commit)
+                    or commit != os.environ.get('GITHUB_SHA', commit)
+                    or git('rev-parse', 'HEAD').decode().strip() != commit
+                    or git('write-tree').decode().strip() != tree)
+    if mismatch:
         raise RuntimeError('checkout identity mismatch')
     if any(entry and not entry.startswith(b"H ") for entry in git("ls-files", "-v", "-z").split(b"\0")):
         raise RuntimeError("unverifiable index flags")
@@ -236,8 +318,14 @@ if counts is not None:
 log.append(str(steps))
 outputs[1].write_text('\n'.join(log) + '\n')
 print('\n'.join(log))
-manifest.write_text(json.dumps(dict(commitSha=commit, treeSha=tree, sdkVersion=sdk,
-                                   target='node: static website', steps=steps, tests=counts,
-                                   passed=passed, startedAtUtc=started, finishedAtUtc=now()), indent=2) + '\n')
+manifest_data = dict(commitSha=commit, treeSha=tree, sdkVersion=sdk,
+                     target='node: static website', steps=steps, tests=counts,
+                     passed=passed, startedAtUtc=started, finishedAtUtc=now())
+if GATE_MODE == 'cross-repo':
+    manifest_data.update(controllerRepo=CONTROLLER_REPO,
+                         controllerCommitSha=controller_identity[0] if controller_identity else None,
+                         controllerTreeSha=controller_identity[1] if controller_identity else None,
+                         executionMode='cross-repo', targetRepo=TARGET_REPO)
+manifest.write_text(json.dumps(manifest_data, indent=2) + '\n')
 sys.exit(0 if passed else 1)
 PY
