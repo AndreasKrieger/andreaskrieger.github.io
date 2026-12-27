@@ -1,0 +1,55 @@
+# factory-gates.yml — Website (andreaskrieger.github.io)
+# Deterministische Gates auf Linux, Manifest-Artefakt
+# factory-gates-<run_id> mit manifest.json, wie der Dispatcher es
+# verlangt (ActionsGateClient: Commit/Tree-Hashkette, Step-Exits,
+# Testzahlen). Kein Toolchain-Install noetig: Die Seite ist statisch
+# und ohne Build; Node liegt im Gate-Box-Runner-Image (v22) und auf
+# GitHub-gehosteten ubuntu-24.04-Runnern bereits auf dem PATH — der
+# Build-Schritt des Gate-Skripts prueft das fail-closed.
+name: factory-gates
+
+on:
+  push:
+    branches:
+      - "factory/**"
+  workflow_dispatch:
+    inputs:
+      venue:
+        description: "Gate venue (box = self-hosted gate box, hosted = GitHub)"
+        type: choice
+        options: [box, hosted]
+        default: hosted
+
+permissions: {}
+
+jobs:
+  gates:
+    permissions:
+      contents: read
+    # Public website: standard GitHub-hosted Linux is free and isolated.
+    # The existing gate box remains available via explicit manual dispatch.
+    runs-on: ${{ inputs.venue == 'box' && fromJSON('["self-hosted", "linux", "x64", "factory-gate"]') || 'ubuntu-24.04' }}
+    timeout-minutes: 30
+    concurrency:
+      group: factory-gates-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Run factory gates
+        env:
+          FACTORY_GATES_ARTIFACTS: ${{ runner.temp }}/factory-gates-artifacts-${{ github.run_id }}-${{ github.run_attempt }}
+          FACTORY_EXPECTED_SHA: ${{ github.sha }}
+        run: bash scripts/factory-gates.sh
+
+      - name: Upload gate artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: factory-gates-${{ github.run_id }}
+          path: ${{ runner.temp }}/factory-gates-artifacts-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: error
