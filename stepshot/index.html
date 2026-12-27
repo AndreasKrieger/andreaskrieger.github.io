@@ -4,12 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="StepShot imports your Snagit library and records step guides from your clicks. $29, once. No subscription.">
+<meta name="description" content="StepShot is in development to import your Snagit library and record step guides from your clicks. Planned at $29, once. No subscription.">
 <link rel="icon" href="data:,">
-<title data-i18n="metaTitle">StepShot: Snagit 2024 support ends December 31, 2026</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title data-i18n="metaTitle">StepShot: Snagit 2024 support without active maintenance ends December 31, 2026</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <script>document.documentElement.classList.add("js");</script>
 <style>
 :root{
@@ -276,6 +274,12 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
 .src{margin:0;padding:0;list-style:none;color:var(--faint);font-size:.9rem;line-height:1.65;max-width:52rem}
 .src li{padding:7px 0;border-top:1px solid #1e1e1e}
 .src li:first-child{border-top:0}
+.backlink{color:var(--muted);font-size:.95rem;font-weight:550}
+.backlink:hover{color:var(--primary)}
+.form-legal{margin-top:12px;font-size:.88rem;color:var(--faint)}
+.form-legal a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.status-note{margin-top:26px;color:var(--muted);font-size:.95rem;max-width:46rem;line-height:1.6}
+.legal-links{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:26px;font-size:.98rem}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -291,6 +295,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   <nav class="nav rise">
     <span class="wordmark">Step<i>Shot</i></span>
     <div class="nav-right">
+      <a class="backlink" href="../index.html" data-i18n="backHome">Andreas Krieger Software</a>
       <span class="nav-price" data-i18n="navPrice"><b>$29</b> once · Windows</span>
       <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-setlang="de">DE</button><span class="sep" aria-hidden="true">|</span><button type="button" data-setlang="en">EN</button></span>
       <a class="btn btn-primary btn-small" href="#join" data-i18n="navJoin">Join the list</a>
@@ -299,21 +304,23 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
 
   <header class="hero">
     <p class="eyebrow rise" data-i18n="heroEyebrow">Still on Snagit 2024?</p>
-    <h1 class="rise rise-1" data-i18n="heroH1">Snagit 2024 support ends<br><span class="dim">December 31, 2026.</span></h1>
-    <p class="sub rise rise-2" data-i18n="heroSub">StepShot imports your Snagit library, .snagx files and all, and builds the same step guides your documentation runs on. It costs <b>$29, once</b>. One year of the subscription TechSmith is moving you to costs $39, and when you stop paying, the app stops opening.</p>
+    <h1 class="rise rise-1" data-i18n="heroH1">Snagit 2024 support without<br><span class="dim">active maintenance ends<br>December 31, 2026.</span></h1>
+    <p class="sub rise rise-2" data-i18n="heroSub">StepShot is in development to import your Snagit library, .snagx files included, and build step guides like the ones your documentation runs on. It is planned at <b>$29, once</b>. One year of the subscription TechSmith is moving you to costs $39 — for subscribed versions, when you stop paying, the app stops opening.</p>
 
     <div class="cta-block rise rise-3" id="join">
       <form class="signup-form" novalidate>
         <input type="email" placeholder="you@company.com" autocomplete="email" aria-label="Email address" data-i18n-ph="emailPh" data-i18n-aria="emailAria">
         <button class="btn btn-primary" type="submit" data-i18n="joinBtn">Join the launch list</button>
       </form>
-      <p class="form-note" aria-live="polite" data-i18n="noteHero">Launching before the deadline. One email at launch. No newsletter, no spam.</p>
+      <p class="form-note" aria-live="polite" data-i18n="noteHero">In development, testing whether it becomes a product. No launch date promised yet. One email at launch if it ships. No newsletter, no spam.</p>
+      <p class="form-legal"><a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
       <div class="buy-row">
-        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I’d pay $29. Reserve mine <span class="arr">→</span></button>
+        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I’d pay $29. Let me know <span class="arr">→</span></button>
       </div>
     </div>
 
-    <p class="assure rise rise-4"><span data-i18n="assure1">Runs without internet</span><i>·</i><span data-i18n="assure2">Your Snagit library comes with you</span><i>·</i><span data-i18n="assure3">Passwords blacked out automatically</span></p>
+    <p class="assure rise rise-4"><span data-i18n="assure1">Designed to run offline</span><i>·</i><span data-i18n="assure2">Snagit library import in development</span><i>·</i><span data-i18n="assure3">Automatic redaction in development</span></p>
+    <p class="status-note rise rise-4" data-i18n="statusNote">Status: in development and evaluation. The features described on this page are planned and under evaluation; they may change, and no launch date is promised.</p>
   </header>
 
   <!-- App-Fenster -->
@@ -387,7 +394,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       <div class="f-text" data-reveal>
         <p class="f-label" data-i18n="scrollLabel">Scrolling capture</p>
         <h2 data-i18n="scrollH2">Scrolling capture that finishes the page.</h2>
-        <p class="f-body" data-i18n="scrollBody">Long pages, tall spreadsheets, endless settings screens. Captured whole, first try. No black strip at the bottom, no second attempt at half speed.</p>
+        <p class="f-body" data-i18n="scrollBody">Long pages, tall spreadsheets, endless settings screens. The aim in development: captured whole, without a black strip at the bottom or a second attempt at half speed.</p>
         <div class="kbd-row"><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd></span><span data-i18n="kbdText">Press it. The screenshot is already saved.</span></div>
       </div>
       <div class="detail" data-reveal>
@@ -415,7 +422,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       <div class="f-text" data-reveal>
         <p class="f-label" data-i18n="guideLabel">Step guide</p>
         <h2 data-i18n="guideH2">Record the workflow once.</h2>
-        <p class="f-body" data-i18n="guideBody">StepShot turns your clicks into a numbered guide: every step with its screenshot and your words. This is the step-capture workflow your help pages are built on, the one Snagit now rents to you by the year. What you send is finished, not a rough draft you’ll spend an hour cleaning up.</p>
+        <p class="f-body" data-i18n="guideBody">StepShot is being developed to turn your clicks into a numbered guide: every step with its screenshot and your words. This is the step-capture workflow your help pages are built on, the one Snagit now rents to you by the year in its subscription versions. The aim: what you send is finished, not a rough draft you’ll spend an hour cleaning up.</p>
         <div class="export-row"><span class="export-chip">Markdown</span><span class="export-chip">PDF</span><span class="export-chip">HTML</span></div>
       </div>
       <div class="detail" data-reveal>
@@ -434,7 +441,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       <div class="f-text" data-reveal>
         <p class="f-label" data-i18n="redactLabel">Auto-redact</p>
         <h2 data-i18n="redactH2">The key you forget to blur is the one that leaks.</h2>
-        <p class="f-body" data-i18n="redactBody">StepShot finds emails, API keys, card numbers and names before you hit send, and covers them with solid blocks, not blur that can be undone. You review the list. Then you share, without the cold feeling.</p>
+        <p class="f-body" data-i18n="redactBody">StepShot is being developed to find emails, API keys, card numbers and names before you hit send and cover them with solid blocks, not blur that can be undone. You review the list. Then you share, without the cold feeling.</p>
         <p class="proof" data-i18n="redactProof">The check runs on your PC. The image is never uploaded.</p>
       </div>
       <div class="detail" data-reveal>
@@ -458,7 +465,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   <!-- Migration -->
   <section class="band">
     <h2 data-reveal data-i18n="migH2">Your Snagit library comes with you.</h2>
-    <p data-reveal data-i18n="migBody">Point StepShot at your library folder and the .snagx captures import with their names and dates. Years of documentation don’t get stranded because a support contract ended.</p>
+    <p data-reveal data-i18n="migBody">The plan: point StepShot at your library folder so the .snagx captures import with their names and dates. Years of documentation should not get stranded because a support contract ended.</p>
   </section>
 
   <!-- Preis -->
@@ -467,11 +474,11 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     <p class="sub" data-reveal data-i18n="priceSub">$29, once. Two PCs, updates for this major version, works offline. There is nothing to cancel, because there is no subscription.</p>
     <div class="compare" data-reveal>
       <div class="compare-row mine">
-        <div><h3>StepShot</h3><p data-i18n="cmpStepShot">Step guides recorded from your clicks, a redaction pass before you share, and your Snagit library imported.</p></div>
+        <div><h3>StepShot</h3><p data-i18n="cmpStepShot">Planned: step guides recorded from your clicks, a redaction pass before you share, and your Snagit library imported.</p></div>
         <div class="amount">$29<small data-i18n="oneTime">one-time</small></div>
       </div>
       <div class="compare-row">
-        <div><h3>Snagit</h3><p data-i18n="cmpSnagit">The benchmark: video recording, enterprise rollout, an ecosystem nothing on this page matches. Subscription-only since the 2025 release: stop paying and the app stops working.</p></div>
+        <div><h3>Snagit</h3><p data-i18n="cmpSnagit">The benchmark: video recording, enterprise rollout, an ecosystem nothing on this page matches. Subscription-only since the 2025 release: for subscribed versions, stop paying and the app stops working.</p></div>
         <div class="amount">$39<small data-i18n="perYear">per user / year</small></div>
       </div>
       <div class="compare-row">
@@ -487,21 +494,22 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         <div class="amount">$0<small data-i18n="forever">forever</small></div>
       </div>
     </div>
-    <p class="price-note" data-reveal data-i18n="priceNote">One year of Snagit costs $39, and the app leaves with the subscription. StepShot is $29, once, and stays.</p>
+    <p class="price-note" data-reveal data-i18n="priceNote">One year of Snagit costs $39, and for subscribed versions the app leaves with the subscription. StepShot is planned at $29, once, with no subscription.</p>
   </section>
 
   <!-- Final CTA -->
   <section class="final">
-    <h2 data-reveal data-i18n="finalH2">Snagit 2024 support<br><span class="dim">ends December 31.</span></h2>
-    <p class="sub" data-reveal data-i18n="finalSub">Be on the list before it does. StepShot launches ahead of the deadline: one email with the download link and the $29 price. Nothing else.</p>
+    <h2 data-reveal data-i18n="finalH2">Snagit 2024 support without<br><span class="dim">active maintenance ends<br>December 31.</span></h2>
+    <p class="sub" data-reveal data-i18n="finalSub">Be on the list before it does. StepShot is in development and no launch date is promised yet: if it ships, one email brings the download link and the $29 price. Nothing else.</p>
     <div class="cta-block" data-reveal>
       <form class="signup-form" novalidate>
         <input type="email" placeholder="you@company.com" autocomplete="email" aria-label="Email address" data-i18n-ph="emailPh" data-i18n-aria="emailAria">
         <button class="btn btn-primary" type="submit" data-i18n="joinBtn">Join the launch list</button>
       </form>
-      <p class="form-note" aria-live="polite" data-i18n="noteFinal">Launching before the deadline. No newsletter, no spam.</p>
+      <p class="form-note" aria-live="polite" data-i18n="noteFinal">In development, no launch date promised yet. No newsletter, no spam.</p>
+      <p class="form-legal"><a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
       <div class="buy-row">
-        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I’d pay $29. Reserve mine <span class="arr">→</span></button>
+        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I’d pay $29. Let me know <span class="arr">→</span></button>
       </div>
     </div>
   </section>
@@ -511,11 +519,16 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     <p class="foot-line" data-i18n="footLine">StepShot is in development: built for the people who write the help pages, answer the tickets, and document the settings nobody else wants to open twice.</p>
     <p class="f-label" data-i18n="srcLabel">Sources</p>
     <ul class="src">
-      <li data-i18n="src1">Snagit moved to annual subscription pricing with the 2025 release; cancelling stops the app from working, and support for Snagit 2024 ends December 31, 2026: TechSmith, <a href="https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025">support.techsmith.com</a> (checked December 20, 2026).</li>
+      <li data-i18n="src1">A perpetual Snagit 2024 license remains usable. Without active maintenance, support for Snagit 2024 ends December 31, 2026; with active maintenance it runs until October 2, 2027. The subscription-access rule concerns subscribed versions (from the 2025 release), not perpetual licenses held already: TechSmith, <a href="https://support.techsmith.com/hc/de/articles/203732728-TechSmith-Support-Richtlinie">support policy (DE)</a> and <a href="https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025">transition to annual subscription pricing</a> (checked December 20, 2026).</li>
       <li data-i18n="src2">Snagit Individual at $39 per user per year: <a href="https://grabcanvas.com/guides/snagit-pricing-2026/">grabcanvas.com</a> pricing guide (updated November 25, 2026).</li>
       <li data-i18n="src3">ScreenSnap Pro at $34 one-time: <a href="https://www.screensnap.pro/pricing">screensnap.pro/pricing</a> (checked December 20, 2026). Its user numbers are the maker’s own figures, not verified sales.</li>
       <li data-i18n="src4">CleanShot X stays Mac-only, with no Windows version planned: <a href="https://cleanshot.com/pricing">cleanshot.com/pricing</a> (checked December 20, 2026).</li>
     </ul>
+    <nav class="legal-links" aria-label="Legal">
+      <a href="../index.html" data-i18n="backHome">Andreas Krieger Software</a>
+      <a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a>
+      <a href="../impressum.html" data-i18n="footImprint">Imprint</a>
+    </nav>
   </footer>
 </div>
 
@@ -527,22 +540,26 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   /* ---------- Sprache: Auto-Erkennung + DE|EN-Umschalter ---------- */
   var I18N = {
     en: {
-      metaTitle: "StepShot: Snagit 2024 support ends December 31, 2026",
-      metaDesc: "StepShot imports your Snagit library and records step guides from your clicks. $29, once. No subscription.",
+      metaTitle: "StepShot: Snagit 2024 support without active maintenance ends December 31, 2026",
+      metaDesc: "StepShot is in development to import your Snagit library and record step guides from your clicks. Planned at $29, once. No subscription.",
       navPrice: "<b>$29</b> once · Windows",
       navJoin: "Join the list",
+      backHome: "Andreas Krieger Software",
+      footPrivacy: "Privacy",
+      footImprint: "Imprint",
+      statusNote: "Status: in development and evaluation. The features described on this page are planned and under evaluation; they may change, and no launch date is promised.",
       heroEyebrow: "Still on Snagit 2024?",
-      heroH1: "Snagit 2024 support ends<br><span class=\"dim\">December 31, 2026.</span>",
-      heroSub: "StepShot imports your Snagit library, .snagx files and all, and builds the same step guides your documentation runs on. It costs <b>$29, once</b>. One year of the subscription TechSmith is moving you to costs $39, and when you stop paying, the app stops opening.",
+      heroH1: "Snagit 2024 support without<br><span class=\"dim\">active maintenance ends<br>December 31, 2026.</span>",
+      heroSub: "StepShot is in development to import your Snagit library, .snagx files included, and build step guides like the ones your documentation runs on. It is planned at <b>$29, once</b>. One year of the subscription TechSmith is moving you to costs $39 — for subscribed versions, when you stop paying, the app stops opening.",
       emailPh: "you@company.com",
       emailAria: "Email address",
       joinBtn: "Join the launch list",
-      noteHero: "Launching before the deadline. One email at launch. No newsletter, no spam.",
-      noteFinal: "Launching before the deadline. No newsletter, no spam.",
-      buyBtn: "I’d pay $29. Reserve mine <span class=\"arr\">→</span>",
-      assure1: "Runs without internet",
-      assure2: "Your Snagit library comes with you",
-      assure3: "Passwords blacked out automatically",
+      noteHero: "In development, testing whether it becomes a product. No launch date promised yet. One email at launch if it ships. No newsletter, no spam.",
+      noteFinal: "In development, no launch date promised yet. No newsletter, no spam.",
+      buyBtn: "I’d pay $29. Let me know <span class=\"arr\">→</span>",
+      assure1: "Designed to run offline",
+      assure2: "Snagit library import in development",
+      assure3: "Automatic redaction in development",
       winTitle: "<b>StepShot</b>&nbsp;&nbsp;Workspace settings · guide",
       toolSelect: "Select", toolSteps: "Steps", toolArrow: "Arrow", toolText: "Text", toolRedact: "Redact", toolCrop: "Crop",
       exportGuide: "Export guide",
@@ -561,7 +578,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       statusSaved: "Saved locally", statusSteps: "3 steps", statusSecrets: "2 secrets covered",
       scrollLabel: "Scrolling capture",
       scrollH2: "Scrolling capture that finishes the page.",
-      scrollBody: "Long pages, tall spreadsheets, endless settings screens. Captured whole, first try. No black strip at the bottom, no second attempt at half speed.",
+      scrollBody: "Long pages, tall spreadsheets, endless settings screens. The aim in development: captured whole, without a black strip at the bottom or a second attempt at half speed.",
       kbdText: "Press it. The screenshot is already saved.",
       tpApp: "Settings", tpTitle: "Workspace preferences",
       tpLanguage: "Language", tpEmail: "Email notifications", tpTwoFactor: "Two-factor sign-in",
@@ -570,60 +587,64 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       tpCaption: "One capture: the whole settings page, top to bottom.",
       guideLabel: "Step guide",
       guideH2: "Record the workflow once.",
-      guideBody: "StepShot turns your clicks into a numbered guide: every step with its screenshot and your words. This is the step-capture workflow your help pages are built on, the one Snagit now rents to you by the year. What you send is finished, not a rough draft you’ll spend an hour cleaning up.",
+      guideBody: "StepShot is being developed to turn your clicks into a numbered guide: every step with its screenshot and your words. This is the step-capture workflow your help pages are built on, the one Snagit now rents to you by the year in its subscription versions. The aim: what you send is finished, not a rough draft you’ll spend an hour cleaning up.",
       g1t: "Open the ticket", g1s: "Click the customer name in the inbox.",
       g2t: "Check the invoice", g2s: "Compare the total with the order.",
       g3t: "Send the reply", g3s: "Use the template, attach the capture.",
       redactLabel: "Auto-redact",
       redactH2: "The key you forget to blur is the one that leaks.",
-      redactBody: "StepShot finds emails, API keys, card numbers and names before you hit send, and covers them with solid blocks, not blur that can be undone. You review the list. Then you share, without the cold feeling.",
+      redactBody: "StepShot is being developed to find emails, API keys, card numbers and names before you hit send and cover them with solid blocks, not blur that can be undone. You review the list. Then you share, without the cold feeling.",
       redactProof: "The check runs on your PC. The image is never uploaded.",
       recApp: "Customer record", fEmail: "Email", fCard: "Card", fApiKey: "API key", fPlan: "Plan",
       found4: "4 secrets found: review before sharing",
       migH2: "Your Snagit library comes with you.",
-      migBody: "Point StepShot at your library folder and the .snagx captures import with their names and dates. Years of documentation don’t get stranded because a support contract ended.",
+      migBody: "The plan: point StepShot at your library folder so the .snagx captures import with their names and dates. Years of documentation should not get stranded because a support contract ended.",
       priceH2: "Less than one year<br><span class=\"dim\">of Snagit.</span>",
       priceSub: "$29, once. Two PCs, updates for this major version, works offline. There is nothing to cancel, because there is no subscription.",
-      cmpStepShot: "Step guides recorded from your clicks, a redaction pass before you share, and your Snagit library imported.",
-      cmpSnagit: "The benchmark: video recording, enterprise rollout, an ecosystem nothing on this page matches. Subscription-only since the 2025 release: stop paying and the app stops working.",
+      cmpStepShot: "Planned: step guides recorded from your clicks, a redaction pass before you share, and your Snagit library imported.",
+      cmpSnagit: "The benchmark: video recording, enterprise rollout, an ecosystem nothing on this page matches. Subscription-only since the 2025 release: for subscribed versions, stop paying and the app stops working.",
       perYear: "per user / year",
       cmpSnap: "Polished capture and annotation, screen recording on top, and you can buy it today; StepShot is still in development. It doesn’t record step guides or import a Snagit library.",
       cmpPresso: "Capture with a document generator, a documentation staple for years. You assemble the documents yourself. Nothing is recorded from your clicks.",
       cmpFreeT: "The free tools",
       cmpFree: "Snipping Tool and ShareX are genuinely good. They just don’t build your step guides or redact your API keys.",
       oneTime: "one-time", forever: "forever",
-      priceNote: "One year of Snagit costs $39, and the app leaves with the subscription. StepShot is $29, once, and stays.",
-      finalH2: "Snagit 2024 support<br><span class=\"dim\">ends December 31.</span>",
-      finalSub: "Be on the list before it does. StepShot launches ahead of the deadline: one email with the download link and the $29 price. Nothing else.",
+      priceNote: "One year of Snagit costs $39, and for subscribed versions the app leaves with the subscription. StepShot is planned at $29, once, with no subscription.",
+      finalH2: "Snagit 2024 support without<br><span class=\"dim\">active maintenance ends<br>December 31.</span>",
+      finalSub: "Be on the list before it does. StepShot is in development and no launch date is promised yet: if it ships, one email brings the download link and the $29 price. Nothing else.",
       footLine: "StepShot is in development: built for the people who write the help pages, answer the tickets, and document the settings nobody else wants to open twice.",
       srcLabel: "Sources",
-      src1: "Snagit moved to annual subscription pricing with the 2025 release; cancelling stops the app from working, and support for Snagit 2024 ends December 31, 2026: TechSmith, <a href=\"https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025\">support.techsmith.com</a> (checked December 20, 2026).",
+      src1: "A perpetual Snagit 2024 license remains usable. Without active maintenance, support for Snagit 2024 ends December 31, 2026; with active maintenance it runs until October 2, 2027. The subscription-access rule concerns subscribed versions (from the 2025 release), not perpetual licenses held already: TechSmith, <a href=\"https://support.techsmith.com/hc/de/articles/203732728-TechSmith-Support-Richtlinie\">support policy (DE)</a> and <a href=\"https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025\">transition to annual subscription pricing</a> (checked December 20, 2026).",
       src2: "Snagit Individual at $39 per user per year: <a href=\"https://grabcanvas.com/guides/snagit-pricing-2026/\">grabcanvas.com</a> pricing guide (updated November 25, 2026).",
       src3: "ScreenSnap Pro at $34 one-time: <a href=\"https://www.screensnap.pro/pricing\">screensnap.pro/pricing</a> (checked December 20, 2026). Its user numbers are the maker’s own figures, not verified sales.",
       src4: "CleanShot X stays Mac-only, with no Windows version planned: <a href=\"https://cleanshot.com/pricing\">cleanshot.com/pricing</a> (checked December 20, 2026).",
       msgInvalid: "That email doesn’t look right. Mind checking it?",
       msgSending: "Sending…",
       msgError: "Something went wrong sending that. Please try again.",
-      msgOk: "You’re on the list. One email at launch: the download link and the price.",
-      msgBuy: "Not for sale yet, and no fake checkout. Join the launch list and you’ll get the launch email at $29, the day it opens."
+      msgOk: "Received, thank you. If StepShot ships, we plan one email at launch with the download link and price — delivery to your inbox is not guaranteed.",
+      msgBuy: "Thanks — your interest note was received. That is non-binding interest, not a purchase or reservation, and no money moves. StepShot is not on sale yet. Leave your email above and, if it ships, we plan one launch email with the $29 price; delivery is not guaranteed."
     },
     de: {
-      metaTitle: "StepShot: Der Support für Snagit 2024 endet am 31. Dezember 2026",
-      metaDesc: "StepShot importiert deine Snagit-Bibliothek und erstellt Schritt-Anleitungen aus deinen Klicks. 29 $, einmalig. Kein Abo.",
+      metaTitle: "StepShot: Ohne aktive Wartung endet der Support für Snagit 2024 am 31. Dezember 2026",
+      metaDesc: "StepShot wird entwickelt, um deine Snagit-Bibliothek zu importieren und Schritt-Anleitungen aus deinen Klicks zu erstellen. Geplant: 29 $, einmalig. Kein Abo.",
       navPrice: "<b>29 $</b> einmalig · Windows",
       navJoin: "Auf die Liste",
+      backHome: "Andreas Krieger Software",
+      footPrivacy: "Datenschutz",
+      footImprint: "Impressum",
+      statusNote: "Status: in Entwicklung und Prüfung. Die hier beschriebenen Funktionen sind geplant und werden geprüft; sie können sich ändern, und ein Starttermin ist nicht versprochen.",
       heroEyebrow: "Noch auf Snagit 2024?",
-      heroH1: "Der Support für Snagit 2024 endet<br><span class=\"dim\">am 31. Dezember 2026.</span>",
-      heroSub: "StepShot importiert deine Snagit-Bibliothek, .snagx-Dateien inklusive, und erstellt dieselben Schritt-Anleitungen, auf denen deine Dokumentation läuft. Es kostet <b>29 $, einmalig</b>. Ein Jahr des Abos, auf das TechSmith dich umstellt, kostet 39 $. Und sobald du nicht mehr zahlst, öffnet sich die App nicht mehr.",
+      heroH1: "Ohne aktive Wartung endet<br><span class=\"dim\">der Support für Snagit 2024<br>am 31. Dezember 2026.</span>",
+      heroSub: "StepShot wird entwickelt, um deine Snagit-Bibliothek zu importieren, .snagx-Dateien inklusive, und Schritt-Anleitungen zu erstellen, wie sie deine Dokumentation nutzt. Geplant sind <b>29 $, einmalig</b>. Ein Jahr des Abos, auf das TechSmith dich umstellt, kostet 39 $ — bei abonnierten Versionen öffnet sich die App nicht mehr, sobald du nicht mehr zahlst.",
       emailPh: "name@firma.de",
       emailAria: "E-Mail-Adresse",
       joinBtn: "Auf die Launch-Liste",
-      noteHero: "Start noch vor der Frist. Eine E-Mail zum Start. Kein Newsletter, kein Spam.",
-      noteFinal: "Start noch vor der Frist. Kein Newsletter, kein Spam.",
-      buyBtn: "Ich würde 29 $ zahlen. Meins reservieren <span class=\"arr\">→</span>",
-      assure1: "Läuft ohne Internet",
-      assure2: "Deine Snagit-Bibliothek zieht mit um",
-      assure3: "Passwörter werden automatisch geschwärzt",
+      noteHero: "In Entwicklung, Markttest läuft. Kein Starttermin versprochen. Eine E-Mail zum Start, falls es erscheint. Kein Newsletter, kein Spam.",
+      noteFinal: "In Entwicklung, kein Starttermin versprochen. Kein Newsletter, kein Spam.",
+      buyBtn: "Ich würde 29 $ zahlen. Benachrichtigt mich <span class=\"arr\">→</span>",
+      assure1: "Offline konzipiert",
+      assure2: "Snagit-Import in Entwicklung",
+      assure3: "Automatische Schwärzung in Entwicklung",
       winTitle: "<b>StepShot</b>&nbsp;&nbsp;Arbeitsbereich-Einstellungen · Anleitung",
       toolSelect: "Auswahl", toolSteps: "Schritte", toolArrow: "Pfeil", toolText: "Text", toolRedact: "Schwärzen", toolCrop: "Zuschneiden",
       exportGuide: "Anleitung exportieren",
@@ -642,7 +663,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       statusSaved: "Lokal gespeichert", statusSteps: "3 Schritte", statusSecrets: "2 Geheimnisse abgedeckt",
       scrollLabel: "Scroll-Aufnahme",
       scrollH2: "Die Scroll-Aufnahme schafft die ganze Seite.",
-      scrollBody: "Lange Seiten, hohe Tabellen, endlose Einstellungsfenster. Komplett aufgenommen, beim ersten Versuch. Kein schwarzer Streifen am Ende, kein zweiter Anlauf in halber Geschwindigkeit.",
+      scrollBody: "Lange Seiten, hohe Tabellen, endlose Einstellungsfenster. Ziel der Entwicklung: komplett aufgenommen, ohne schwarzen Streifen am Ende und ohne zweiten Anlauf in halber Geschwindigkeit.",
       kbdText: "Drücken. Der Screenshot ist schon gespeichert.",
       tpApp: "Einstellungen", tpTitle: "Arbeitsbereich-Voreinstellungen",
       tpLanguage: "Sprache", tpEmail: "E-Mail-Benachrichtigungen", tpTwoFactor: "Zwei-Faktor-Anmeldung",
@@ -651,51 +672,56 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       tpCaption: "Eine Aufnahme: die komplette Einstellungsseite, von oben bis unten.",
       guideLabel: "Schritt-Anleitung",
       guideH2: "Nimm den Ablauf einmal auf.",
-      guideBody: "StepShot macht aus deinen Klicks eine nummerierte Anleitung: jeder Schritt mit seinem Screenshot und deinen Worten. Genau so entstehen die Hilfe-Seiten, die dein Team pflegt. Snagit vermietet dir diesen Ablauf inzwischen im Jahresabo. Was du verschickst, ist fertig. Kein Rohentwurf, an dem du noch eine Stunde feilst.",
+      guideBody: "StepShot wird entwickelt, um aus deinen Klicks eine nummerierte Anleitung zu machen: jeder Schritt mit seinem Screenshot und deinen Worten. Genau so entstehen die Hilfe-Seiten, die dein Team pflegt. Snagit vermietet dir diesen Ablauf inzwischen in seinen Abo-Versionen im Jahresabo. Ziel ist: Was du verschickst, ist fertig. Kein Rohentwurf, an dem du noch eine Stunde feilst.",
       g1t: "Ticket öffnen", g1s: "Klicke auf den Kundennamen im Posteingang.",
       g2t: "Rechnung prüfen", g2s: "Gleiche den Betrag mit der Bestellung ab.",
       g3t: "Antwort senden", g3s: "Vorlage nutzen, Aufnahme anhängen.",
       redactLabel: "Automatisch schwärzen",
       redactH2: "Der Key, den du zu schwärzen vergisst, ist der, der durchsickert.",
-      redactBody: "StepShot findet E-Mails, API-Keys, Kartennummern und Namen, bevor du auf Senden klickst, und deckt sie mit massiven Blöcken ab. Kein Weichzeichner, den jemand rückgängig machen kann. Du prüfst die Liste. Dann teilst du, ohne das mulmige Gefühl.",
+      redactBody: "StepShot wird entwickelt, um E-Mails, API-Keys, Kartennummern und Namen zu finden, bevor du auf Senden klickst, und sie mit massiven Blöcken abzudecken. Kein Weichzeichner, den jemand rückgängig machen kann. Du prüfst die Liste. Dann teilst du, ohne das mulmige Gefühl.",
       redactProof: "Die Prüfung läuft auf deinem PC. Das Bild wird nie hochgeladen.",
       recApp: "Kundendatensatz", fEmail: "E-Mail", fCard: "Karte", fApiKey: "API-Key", fPlan: "Tarif",
       found4: "4 Geheimnisse gefunden: vor dem Teilen prüfen",
       migH2: "Deine Snagit-Bibliothek zieht mit um.",
-      migBody: "Zeige StepShot auf deinen Bibliotheks-Ordner, und die .snagx-Aufnahmen werden mit Namen und Datum importiert. Jahre an Dokumentation bleiben nicht liegen, nur weil ein Support-Vertrag endet.",
+      migBody: "Der Plan: Zeige StepShot auf deinen Bibliotheks-Ordner, damit die .snagx-Aufnahmen mit Namen und Datum importiert werden. Jahre an Dokumentation sollen nicht liegen bleiben, nur weil ein Support-Vertrag endet.",
       priceH2: "Weniger als ein Jahr<br><span class=\"dim\">Snagit.</span>",
       priceSub: "29 $, einmalig. Zwei PCs, Updates für diese Hauptversion, läuft offline. Es gibt nichts zu kündigen, weil es kein Abo gibt.",
-      cmpStepShot: "Schritt-Anleitungen aus deinen Klicks, ein Schwärzungs-Durchlauf vor dem Teilen und deine importierte Snagit-Bibliothek.",
-      cmpSnagit: "Der Maßstab: Videoaufnahme, Rollout für Unternehmen, ein Ökosystem, an das auf dieser Seite nichts heranreicht. Seit der Version 2025 nur im Abo. Wer nicht mehr zahlt, dessen App funktioniert nicht mehr.",
+      cmpStepShot: "Geplant: Schritt-Anleitungen aus deinen Klicks, ein Schwärzungs-Durchlauf vor dem Teilen und deine importierte Snagit-Bibliothek.",
+      cmpSnagit: "Der Maßstab: Videoaufnahme, Rollout für Unternehmen, ein Ökosystem, an das auf dieser Seite nichts heranreicht. Seit der Version 2025 nur im Abo. Bei abonnierten Versionen funktioniert die App nach Zahlungsstopp nicht mehr.",
       perYear: "pro Nutzer / Jahr",
       cmpSnap: "Saubere Aufnahme und Annotation, dazu Bildschirm-Video, und du kannst es heute kaufen. StepShot ist noch in Entwicklung. Es zeichnet keine Schritt-Anleitungen auf und importiert keine Snagit-Bibliothek.",
       cmpPresso: "Aufnahme mit Dokumenten-Generator, seit Jahren ein Doku-Standard. Die Dokumente stellst du selbst zusammen. Aus deinen Klicks wird nichts aufgezeichnet.",
       cmpFreeT: "Die Gratis-Tools",
       cmpFree: "Snipping Tool und ShareX sind wirklich gut. Sie bauen nur keine Schritt-Anleitungen und schwärzen keine API-Keys.",
       oneTime: "einmalig", forever: "für immer",
-      priceNote: "Ein Jahr Snagit kostet 39 $, und die App geht mit dem Abo. StepShot kostet 29 $, einmalig, und bleibt.",
-      finalH2: "Der Support für Snagit 2024<br><span class=\"dim\">endet am 31. Dezember.</span>",
-      finalSub: "Sei auf der Liste, bevor es so weit ist. StepShot startet vor der Frist: eine E-Mail mit Download-Link und dem Preis von 29 $. Mehr nicht.",
+      priceNote: "Ein Jahr Snagit kostet 39 $, und bei abonnierten Versionen geht die App mit dem Abo. StepShot ist für 29 $, einmalig, ohne Abo geplant.",
+      finalH2: "Ohne aktive Wartung endet<br><span class=\"dim\">der Support für Snagit 2024<br>am 31. Dezember.</span>",
+      finalSub: "Sei auf der Liste, bevor es so weit ist. StepShot ist in Entwicklung, ein Starttermin ist noch nicht versprochen: falls es erscheint, bringt eine E-Mail den Download-Link und den Preis von 29 $. Mehr nicht.",
       footLine: "StepShot ist in Entwicklung: gebaut für die Menschen, die Hilfe-Seiten schreiben, Tickets beantworten und Einstellungen dokumentieren, die sonst niemand zweimal öffnen will.",
       srcLabel: "Quellen",
-      src1: "Snagit wechselte mit der Version 2025 zu jährlichen Abo-Preisen. Bei Kündigung funktioniert die App nicht mehr, und der Support für Snagit 2024 endet am 31. Dezember 2026: TechSmith, <a href=\"https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025\">support.techsmith.com</a> (geprüft am 20. Dezember 2026).",
+      src1: "Eine unbefristete Snagit-2024-Lizenz bleibt nutzbar. Ohne aktive Wartung endet der Support für Snagit 2024 am 31.12.2026; mit aktiver Wartung läuft er bis zum 02.10.2027. Die Abo-Zugangsregel betrifft abonnierte Versionen (ab Version 2025), nicht bereits vorhandene unbefristete Lizenzen: TechSmith, <a href=\"https://support.techsmith.com/hc/de/articles/203732728-TechSmith-Support-Richtlinie\">Support-Richtlinie</a> und <a href=\"https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025\">Umstellung auf Jahresabo-Preise</a> (geprüft am 20. Dezember 2026).",
       src2: "Snagit Individual für 39 $ pro Nutzer und Jahr: <a href=\"https://grabcanvas.com/guides/snagit-pricing-2026/\">grabcanvas.com</a> Preisübersicht (aktualisiert am 25. November 2026).",
       src3: "ScreenSnap Pro für 34 $ einmalig: <a href=\"https://www.screensnap.pro/pricing\">screensnap.pro/pricing</a> (geprüft am 20. Dezember 2026). Die Nutzerzahlen dort sind Angaben des Herstellers, keine geprüften Verkaufszahlen.",
       src4: "CleanShot X bleibt Mac-exklusiv, eine Windows-Version ist nicht geplant: <a href=\"https://cleanshot.com/pricing\">cleanshot.com/pricing</a> (geprüft am 20. Dezember 2026).",
       msgInvalid: "Die E-Mail sieht nicht richtig aus. Kurz prüfen?",
       msgSending: "Wird gesendet.",
       msgError: "Beim Senden ist etwas schiefgegangen. Bitte noch einmal versuchen.",
-      msgOk: "Du bist auf der Liste. Eine E-Mail zum Start: der Download-Link und der Preis.",
-      msgBuy: "Noch nicht zu kaufen, und kein Fake-Checkout. Trag dich in die Launch-Liste ein, und du bekommst die Start-E-Mail zu 29 $ an dem Tag, an dem es losgeht."
+      msgOk: "Angekommen, danke. Falls StepShot erscheint, planen wir eine E-Mail zum Start mit Download-Link und Preis — die Zustellung in dein Postfach ist nicht garantiert.",
+      msgBuy: "Danke — deine Interessensmeldung ist angekommen. Das ist unverbindliches Interesse, kein Kauf und keine Reservierung, und es fließt kein Geld. StepShot ist noch nicht zu kaufen. Hinterlasse oben deine E-Mail, und falls es erscheint, planen wir eine Start-Mail mit dem Preis von 29 $; die Zustellung ist nicht garantiert."
     }
   };
   var LANG = "en";
   try {
-    var stored = window.sessionStorage.getItem("stepshot-lang");
-    if (stored === "de" || stored === "en") LANG = stored;
-    else {
-      var nav = (navigator.language || "en").toLowerCase();
-      LANG = nav.indexOf("de") === 0 ? "de" : "en";
+    var qLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+    if (qLang === "de" || qLang === "en") {
+      LANG = qLang;
+    } else {
+      var stored = window.sessionStorage.getItem("stepshot-lang");
+      if (stored === "de" || stored === "en") LANG = stored;
+      else {
+        var nav = (navigator.language || "en").toLowerCase();
+        LANG = nav.indexOf("de") === 0 ? "de" : "en";
+      }
     }
   } catch (e) {
     var nav2 = (navigator.language || "en").toLowerCase();
@@ -720,6 +746,12 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     });
     document.querySelectorAll("[data-setlang]").forEach(function(btn){
       btn.setAttribute("aria-pressed", btn.getAttribute("data-setlang") === LANG ? "true" : "false");
+    });
+    document.querySelectorAll("a[data-i18n=backHome]").forEach(function(a){
+      a.setAttribute("href", "../index.html?lang=" + LANG);
+    });
+    document.querySelectorAll(".form-note").forEach(function(n){
+      if (n._msgKey) renderNote(n);
     });
     try { window.sessionStorage.setItem("stepshot-lang", LANG); } catch (e) {}
   }
@@ -771,62 +803,118 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   /* ---------- Formulare + Kaufabsicht ---------- */
   var endpoint = "https://formspree.io/f/mvkrwaoo";
   var checkSvg = '<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>';
+  var UTM = {};
+  try {
+    var q = new URLSearchParams(window.location.search);
+    ["utm_source","utm_medium","utm_campaign"].forEach(function(k){
+      var v = q.get(k); if (v) UTM[k] = v;
+    });
+  } catch (e) {}
+  function withUtm(p){ Object.keys(UTM).forEach(function(k){ p[k] = UTM[k]; }); return p; }
 
   function noteFor(el){
     var block = el.closest(".cta-block");
     return block ? block.querySelector(".form-note") : null;
   }
-  function setNote(note, html, cls){
-    if(!note) return;
+  function renderNote(note){
+    if(!note || !note._msgKey) return;
+    var html = T(note._msgKey);
+    if(note._check) html = checkSvg + "<span>" + html + "</span>";
     note.innerHTML = html;
-    note.className = "form-note" + (cls ? " " + cls : "");
+    note.className = "form-note" + (note._cls ? " " + note._cls : "");
+    if(note.setAttribute) note.setAttribute("aria-busy", note._msgKey === "msgSending" ? "true" : "false");
+  }
+  function setNote(note, msgKey, cls, withCheck){
+    if(!note) return;
+    note._msgKey = msgKey;
+    note._cls = cls || "";
+    note._check = !!withCheck;
+    renderNote(note);
+  }
+  function is2xx(r){
+    if(r && typeof r.status === "number") return r.status >= 200 && r.status < 300;
+    return !!(r && r.ok);
+  }
+  var pending = false;
+  function setPending(on){
+    pending = on;
+    document.querySelectorAll(".signup-form").forEach(function(f){
+      var b = f.querySelector("button[type=submit]");
+      if(b) b.disabled = on;
+    });
+    document.querySelectorAll(".buy-btn").forEach(function(b){ b.disabled = on; });
   }
 
   document.querySelectorAll(".signup-form").forEach(function(form){
     form.addEventListener("submit", function(ev){
       ev.preventDefault();
+      if(pending) return;
       var input = form.querySelector("input[type=email]");
       var email = input.value.trim();
       var note = noteFor(form);
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-        setNote(note, T("msgInvalid"), "warn");
+        setNote(note, "msgInvalid", "warn");
         input.focus();
         return;
       }
-      var btn = form.querySelector("button[type=submit]");
-      btn.disabled = true;
-      setNote(note, T("msgSending"));
-      fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ email: email, intent: "launch-list", price: "$29", lang: LANG })
-      }).then(function(r){
-        btn.disabled = false;
-        if(r.ok){
+      setPending(true);
+      setNote(note, "msgSending");
+      var req;
+      try {
+        req = fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(withUtm({ email: email, intent: "launch-list", price: "$29", lang: LANG }))
+        });
+      } catch (e) {
+        setPending(false);
+        setNote(note, "msgError", "warn");
+        return;
+      }
+      req.then(function(r){
+        setPending(false);
+        if(is2xx(r)){
           input.value = "";
-          setNote(note, checkSvg + "<span>" + T("msgOk") + "</span>", "ok");
+          setNote(note, "msgOk", "ok", true);
         } else {
-          setNote(note, T("msgError"), "warn");
+          setNote(note, "msgError", "warn");
         }
       }).catch(function(){
-        btn.disabled = false;
-        setNote(note, T("msgError"), "warn");
+        setPending(false);
+        setNote(note, "msgError", "warn");
       });
     });
   });
 
   document.querySelectorAll(".buy-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
-      fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ intent: "buy-29", price: "$29", lang: LANG })
-      }).catch(function(){});
+      if(pending) return;
+      setPending(true);
       var note = noteFor(btn);
-      setNote(note, checkSvg + "<span>" + T("msgBuy") + "</span>", "ok");
-      var block = btn.closest(".cta-block");
-      var input = block ? block.querySelector("input[type=email]") : null;
-      if(input) input.focus({ preventScroll: true });
+      setNote(note, "msgSending");
+      var req;
+      try {
+        req = fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(withUtm({ intent: "buy-29", price: "$29", lang: LANG }))
+        });
+      } catch (e) {
+        setPending(false);
+        setNote(note, "msgError", "warn");
+        return;
+      }
+      req.then(function(r){
+        setPending(false);
+        if(is2xx(r)) {
+          setNote(note, "msgBuy", "ok", true);
+        } else {
+          setNote(note, "msgError", "warn");
+        }
+      }).catch(function(){
+        setPending(false);
+        setNote(note, "msgError", "warn");
+      });
     });
   });
 })();

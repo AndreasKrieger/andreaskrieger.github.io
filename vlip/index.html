@@ -4,12 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Vlip is a Windows clipboard manager that keeps everything, finds it by meaning, and masks your secrets. $14.99, once. No subscription.">
+<meta name="description" content="Vlip is a Windows clipboard manager in development, planned to keep your history, find it by meaning, and mask secrets. Planned at $14.99, once. No subscription.">
 <link rel="icon" href="data:,">
 <title data-i18n="metaTitle">Vlip: You copied it this morning. It's still here.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <script>document.documentElement.classList.add("js");</script>
 <style>
 :root{
@@ -250,6 +248,12 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
 .src{margin:0;padding:0;list-style:none;color:var(--faint);font-size:.9rem;line-height:1.65;max-width:52rem}
 .src li{padding:7px 0;border-top:1px solid #1e1e1e}
 .src li:first-child{border-top:0}
+.backlink{color:var(--muted);font-size:.95rem;font-weight:550}
+.backlink:hover{color:var(--primary)}
+.form-legal{margin-top:12px;font-size:.88rem;color:var(--faint)}
+.form-legal a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.status-note{margin-top:26px;color:var(--muted);font-size:.95rem;max-width:46rem;line-height:1.6}
+.legal-links{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:26px;font-size:.98rem}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -265,6 +269,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   <nav class="nav rise">
     <span class="wordmark">Vl<i>ip</i></span>
     <div class="nav-right">
+      <a class="backlink" href="../index.html" data-i18n="backHome">Andreas Krieger Software</a>
       <span class="nav-price" data-i18n="navPrice"><b>$14.99</b> once · Windows</span>
       <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-setlang="de">DE</button><span class="sep" aria-hidden="true">|</span><button type="button" data-setlang="en">EN</button></span>
       <a class="btn btn-primary btn-small" href="#join" data-i18n="navJoin">Join the list</a>
@@ -274,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   <header class="hero">
     <p class="eyebrow rise" data-i18n="heroEyebrow">Still trusting Win+V?</p>
     <h1 class="rise rise-1" data-i18n="heroH1">You copied it this morning.<br><span class="dim">It's still here.</span></h1>
-    <p class="sub rise rise-2" data-i18n="heroSub">Win+V, the history built into Windows, keeps 25 items, wipes itself at every reboot, and cannot search. Ditto, the free classic, keeps everything, including your passwords, in a database file anyone can open. Vlip keeps everything too, finds it by meaning, and masks the secrets before they can hurt you. <b>$14.99, once.</b></p>
+    <p class="sub rise rise-2" data-i18n="heroSub">Win+V, the history built into Windows, keeps up to 25 items, removes older items past the limit, and a restart can clear its history — items you pin stay pinned, even after a restart. Ditto, the free classic, stores its history in a database file on your PC (see Sources). Vlip is in development: it is planned to keep everything, find it by meaning, and mask secrets before they can hurt you. <b>$14.99, once.</b></p>
 
     <div class="cta-block rise rise-3" id="join">
       <form class="signup-form" novalidate>
@@ -294,12 +299,14 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         </div>
       </form>
       <p class="form-note" aria-live="polite" data-i18n="noteHero">In private testing on Windows. One email at launch. No newsletter, no spam.</p>
+      <p class="form-legal"><a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
       <div class="buy-row">
-        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I'd pay $14.99. Reserve mine <span class="arr">→</span></button>
+        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I'd pay $14.99. Let me know <span class="arr">→</span></button>
       </div>
     </div>
 
-    <p class="assure rise rise-4"><span data-i18n="assure1">Survives every reboot</span><i>·</i><span data-i18n="assure2">History encrypted</span><i>·</i><span data-i18n="assure3">No account, no cloud</span></p>
+    <p class="assure rise rise-4"><span data-i18n="assure1">Planned: survives restarts</span><i>·</i><span data-i18n="assure2">Planned: encrypted history</span><i>·</i><span data-i18n="assure3">Planned: no account, no cloud</span></p>
+    <p class="status-note rise rise-4" data-i18n="statusNote">Status: in development, in private testing. The features described on this page are planned and under evaluation; they may change before launch and are not a shipping product yet.</p>
   </header>
 
   <!-- App-Fenster: Spalten-Ansicht mit Demo-Daten -->
@@ -322,7 +329,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
           <div class="folder-item"><span class="t">Code</span><span class="n">6</span></div>
           <div class="folder-item"><span class="t">Rezepte</span><span class="n">5</span></div>
           <div class="folder-item"><span class="t">Finanzen</span><span class="n">4</span></div>
-          <div class="folder-item"><span class="t" data-i18n="foldEnc">Encrypted</span><span class="n">24</span></div>
+          <div class="folder-item"><span class="t" data-i18n="foldEnc">Encrypted (planned)</span><span class="n">24</span></div>
         </aside>
 
         <div class="clip-list" aria-hidden="true">
@@ -333,7 +340,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
           </div>
           <div class="clip-item">
             <div class="t masked">IBAN DE•• •••• •••• •••• ••42</div>
-            <div class="s" data-i18n="clipIbanSub">Detected as a secret, masked automatically</div>
+            <div class="s" data-i18n="clipIbanSub">Detected as a secret, masked automatically (planned)</div>
             <span class="tag guard">Secret Guard</span>
           </div>
           <div class="clip-item">
@@ -372,7 +379,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       <div class="win-status">
         <span><span class="dot">●</span>&nbsp; <span data-i18n="statusSaved">Saved locally</span></span>
         <span data-i18n="statusClips">24 clips</span>
-        <span data-i18n="statusEnc">Encrypted · Secret Guard on</span>
+        <span data-i18n="statusEnc">Encrypted (planned) · Secret Guard (planned)</span>
       </div>
     </div>
   </div>
@@ -383,14 +390,14 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       <div class="f-text" data-reveal>
         <p class="f-label" data-i18n="f1Label">Clipboard history</p>
         <h2 data-i18n="f1H2">Win+V forgets. <span class="dim">Vlip does not.</span></h2>
-        <p class="f-body" data-i18n="f1Body">Twenty-five items, then the oldest copy is gone. One reboot, and the whole history is gone with it. Vlip keeps your full history on your PC, with pins for the keepers and folders for the rest, and all of it is still there after the next restart, and the one after that.</p>
+        <p class="f-body" data-i18n="f1Body">Twenty-five items, then the oldest copy is gone, and a restart can clear the history. What you pin stays — pinned items survive restarts and the item limit. Vlip is being built to keep your full history on your PC, with pins for the keepers and folders for the rest. Keeping it there after the next restart, and the one after that, is the plan — planned and under evaluation, not yet verified.</p>
         <div class="kbd-row"><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd></span><span data-i18n="f1Kbd">One shortcut. Everything you ever copied, back in front of you.</span></div>
       </div>
       <div class="detail" data-reveal>
         <div class="history-row"><span class="when" data-i18n="whenToday">Today</span><span><b>Hotel Isarhof, Buchung bestätigt</b><span data-i18n="hist1s">Copied 09:41, found again at 16:20</span></span></div>
         <div class="history-row"><span class="when" data-i18n="whenWeek">Last week</span><span><b>ICE 592 nach Berlin Hbf</b><span data-i18n="hist2s">The ticket you nearly rebooked</span></span></div>
         <div class="history-row"><span class="when" data-i18n="whenMarch">March</span><span><b data-i18n="hist3t">The IBAN from the invoice PDF</b><span data-i18n="hist3s">Masked, pinned, still there</span></span></div>
-        <p class="tp-caption" data-i18n="f1Caption">Win+V would have kept none of these. The reboot alone took the first two.</p>
+        <p class="tp-caption" data-i18n="f1Caption">Win+V would have kept at most 25 of these, and a restart could have cleared them — unless pinned.</p>
       </div>
     </div>
   </section>
@@ -401,8 +408,8 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       <div class="f-text" data-reveal>
         <p class="f-label" data-i18n="f2Label">Search by meaning</p>
         <h2 data-i18n="f2H2">Find it the way <span class="dim">you remember it.</span></h2>
-        <p class="f-body" data-i18n="f2Body">You rarely remember the exact words you copied. You remember what it was: the hotel address, the booking code, the error message from Tuesday. Vlip searches by meaning, with a small model that ships inside the app, about 23 MB, and runs on your PC. No download the size of a game, no cloud, no waiting.</p>
-        <p class="proof" data-i18n="f2Proof">The comparable tool in this category downloads a model of about 330 MB instead (maker's figure). Vlip's model is bundled and works offline from the first second.</p>
+        <p class="f-body" data-i18n="f2Body">You rarely remember the exact words you copied. You remember what it was: the hotel address, the booking code, the error message from Tuesday. Vlip is being built to search by meaning, with a small model planned to ship inside the app (about 23 MB, planned) and run on your PC. Planned: no download the size of a game, no cloud, no waiting.</p>
+        <p class="proof" data-i18n="f2Proof">The comparable tool in this category downloads a model of about 330 MB instead (maker's figure). Vlip's model is planned to be bundled and to work offline from the first second; that is planned and under evaluation, not yet verified.</p>
       </div>
       <div class="detail search-demo" data-reveal>
         <div class="win-search">
@@ -422,15 +429,15 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       <div class="f-text" data-reveal>
         <p class="f-label" data-i18n="f3Label">Secret Guard</p>
         <h2 data-i18n="f3H2">The password you copied <span class="dim">should not stay readable.</span></h2>
-        <p class="f-body" data-i18n="f3Body">Ditto stores its history in a plain database file. Every password you ever copied sits in that file, readable by anyone who can open it. Vlip detects IBANs, card numbers and API keys as you copy them and masks them on the spot. Clips that password managers mark as secret are never stored at all.</p>
-        <p class="proof" data-i18n="f3Proof">The detection is deterministic, not a cloud guess: IBANs pass a mod-97 check, card numbers a Luhn check, on your PC.</p>
+        <p class="f-body" data-i18n="f3Body">Ditto stores its history in a database file on your PC (see Sources; this page makes no categorical claim about individual copied entries). Vlip is being built to detect IBANs, card numbers and API keys as you copy them and mask them on the spot (planned). Clips that password managers mark as secret are planned never to be stored at all.</p>
+        <p class="proof" data-i18n="f3Proof">Planned detection is deterministic, not a cloud guess: IBANs would pass a mod-97 check and card numbers a Luhn check, on your PC.</p>
       </div>
       <div class="detail" data-reveal>
         <div class="secret-rows">
           <div class="secret-row"><b>IBAN</b><span class="val">DE•• <span class="redacted">0000 0000 0000 00</span> ••42</span></div>
           <div class="secret-row"><b data-i18n="secCard">Card</b><span class="val">•••• <span class="redacted">0000 0000</span> 4242</span></div>
           <div class="secret-row"><b>API-Key</b><span class="val"><span class="redacted">sk-live-0000000000</span></span></div>
-          <div class="secret-row"><b data-i18n="secPw">Password manager</b><span class="val" data-i18n="secPwVal">Never stored</span></div>
+          <div class="secret-row"><b data-i18n="secPw">Password manager</b><span class="val" data-i18n="secPwVal">Never stored (planned)</span></div>
         </div>
         <div class="found-list">
           <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="found3">3 secrets covered on this device</span></div>
@@ -442,16 +449,16 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   <!-- Beweis-Band -->
   <section class="band">
     <h2 data-reveal data-i18n="bandH2">Built to have nothing to send.</h2>
-    <p data-reveal data-i18n="bandBody">Vlip contains no telemetry, no sync and no account system, so there is no code in the app that could send your clips anywhere. The history itself is encrypted, its key protected by Windows (DPAPI). Pull the network cable and everything still works. That is the whole privacy feature: there is nothing to switch off.</p>
+    <p data-reveal data-i18n="bandBody">Vlip is designed with no telemetry, no sync and no account system (planned), so there would be no code in the app that could send your clips anywhere. Encrypted history with a key protected by Windows (DPAPI) is planned, as is working without a network. Pulling the network cable and everything still working is the intended privacy feature — planned and under evaluation, not yet verified.</p>
   </section>
 
   <!-- Preis -->
   <section class="price">
     <h2 data-reveal data-i18n="priceH2">One payment.<br><span class="dim">No subscription.</span></h2>
-    <p class="sub" data-reveal data-i18n="priceSub">$14.99, once. Two PCs, updates for this major version, fully usable offline. There is nothing to cancel, because there is no subscription.</p>
+    <p class="sub" data-reveal data-i18n="priceSub">$14.99, once. Two PCs, updates for this major version, planned to be fully usable offline. There is nothing to cancel, because there is no subscription.</p>
     <div class="compare" data-reveal>
       <div class="compare-row mine">
-        <div><h3>Vlip</h3><p data-i18n="cmpVlip">Full history that survives reboots, search by meaning with a bundled 23 MB model, secrets masked automatically, history encrypted, in German and English.</p></div>
+        <div><h3>Vlip</h3><p data-i18n="cmpVlip">Planned: full history kept after restarts, search by meaning with a bundled 23 MB model (planned), secrets masked automatically (planned), encrypted history (planned), in German and English.</p></div>
         <div class="amount" data-i18n="cmpVlipAmt">$14.99<small>one-time</small></div>
       </div>
       <div class="compare-row">
@@ -459,7 +466,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         <div class="amount">$7.99<small data-i18n="oneTime">one-time</small></div>
       </div>
       <div class="compare-row">
-        <div><h3>Ditto</h3><p data-i18n="cmpDitto">Free, fast, and the default for a decade. Its history database is an unencrypted file, copied passwords included, and the interface shows its age.</p></div>
+        <div><h3>Ditto</h3><p data-i18n="cmpDitto">Free, fast, and the default for a decade. Its history sits in a database file kept on your PC (see Sources), and the interface shows its age.</p></div>
         <div class="amount">$0<small data-i18n="forever">forever</small></div>
       </div>
       <div class="compare-row">
@@ -471,17 +478,17 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         <div class="amount">$19<small data-i18n="proOneTime">Pro · one-time</small></div>
       </div>
       <div class="compare-row">
-        <div><h3>Win+V</h3><p data-i18n="cmpWinv">Already on your PC. 25 items, wiped at every reboot, no search. Fine, until the copy you need was number 26.</p></div>
+        <div><h3>Win+V</h3><p data-i18n="cmpWinv">Already on your PC. Up to 25 items, older ones removed past the limit, a restart can clear the history, no search — pinned items stay. Fine, until the copy you need was number 26.</p></div>
         <div class="amount">$0<small data-i18n="builtIn">built in</small></div>
       </div>
     </div>
-    <p class="price-note" data-reveal data-i18n="priceNote">Tuckaway is cheaper and covers part of this list. The difference here is the bundled model, the encrypted history and the German version. If that is not worth $14.99 to you, the launch list is exactly how I find out.</p>
+    <p class="price-note" data-reveal data-i18n="priceNote">Tuckaway is cheaper and covers part of this list. The planned difference here is the bundled model, the encrypted history and the German version. If that is not worth $14.99 to you, the launch list is exactly how I find out.</p>
   </section>
 
   <!-- Final CTA -->
   <section class="final">
     <h2 data-reveal data-i18n="finalH2">Copied today.<br><span class="dim">Still there in March.</span></h2>
-    <p class="sub" data-reveal data-i18n="finalSub">Vlip is in private testing on Windows and launches soon. Join the list and one email brings the download and the price you saw on this page. Nothing else.</p>
+    <p class="sub" data-reveal data-i18n="finalSub">Vlip is in private testing on Windows. Join the list and one email brings the download and the price you saw on this page when it launches. Nothing else.</p>
     <div class="cta-block" data-reveal>
       <form class="signup-form" novalidate>
         <select class="tool-select" required aria-label="What do you use today?" data-i18n-aria="toolAria">
@@ -500,8 +507,9 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         </div>
       </form>
       <p class="form-note" aria-live="polite" data-i18n="noteFinal">One email at launch. No newsletter, no spam.</p>
+      <p class="form-legal"><a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
       <div class="buy-row">
-        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I'd pay $14.99. Reserve mine <span class="arr">→</span></button>
+        <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I'd pay $14.99. Let me know <span class="arr">→</span></button>
       </div>
     </div>
   </section>
@@ -511,11 +519,16 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     <p class="foot-line" data-i18n="footLine">Vlip is in development: built for people who copy all day and are tired of losing it by lunch.</p>
     <p class="f-label" data-i18n="srcLabel">Sources</p>
     <ul class="src">
-      <li data-i18n="src1">Win+V keeps up to 25 items, removes older items past the limit, and its history can be cleared by a restart: Microsoft, clipboard history documentation (support.microsoft.com), checked December 20, 2026.</li>
-      <li data-i18n="src2">Ditto stores its history, copied passwords included, in an unencrypted SQLite database file: Ditto project documentation and independent analyses of the Ditto database, checked December 20, 2026.</li>
+      <li data-i18n="src1">Win+V keeps up to 25 items, removes older items past the limit, a restart can clear its history, and pinned items stay pinned, even after a restart or past the limit: Microsoft, <a href="https://support.microsoft.com/de-de/windows/apps/using-the-clipboard">Using the clipboard</a> (support.microsoft.com), checked December 20, 2026.</li>
+      <li data-i18n="src2">Our evaluation of the Ditto project documentation (checked December 20, 2026) covers where the history is stored. This page makes no categorical claim about encryption of the file or about individual copied entries.</li>
       <li data-i18n="src3">Tuckaway Pro at $7.99 one-time, free tier with encryption and secret guard, and a semantic model download of about 330 MB: the maker's Microsoft Store listing and FAQ. These are the maker's own figures.</li>
       <li data-i18n="src4">ClipboardFusion Pro at $19 one-time: Binary Fortress pricing, checked December 20, 2026.</li>
     </ul>
+    <nav class="legal-links" aria-label="Legal">
+      <a href="../index.html" data-i18n="backHome">Andreas Krieger Software</a>
+      <a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a>
+      <a href="../impressum.html" data-i18n="footImprint">Imprint</a>
+    </nav>
   </footer>
 </div>
 
@@ -545,12 +558,16 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   var I18N = {
     en: {
       metaTitle: "Vlip: You copied it this morning. It's still here.",
-      metaDesc: "Vlip is a Windows clipboard manager that keeps everything, finds it by meaning, and masks your secrets. {p}, once. No subscription.",
+      metaDesc: "Vlip is a Windows clipboard manager in development, planned to keep your history, find it by meaning, and mask secrets. Planned at {p}, once. No subscription.",
       navPrice: "<b>{p}</b> once · Windows",
       navJoin: "Join the list",
+      backHome: "Andreas Krieger Software",
+      footPrivacy: "Privacy",
+      footImprint: "Imprint",
+      statusNote: "Status: in development, in private testing. The features described on this page are planned and under evaluation; they may change before launch and are not a shipping product yet.",
       heroEyebrow: "Still trusting Win+V?",
       heroH1: "You copied it this morning.<br><span class=\"dim\">It's still here.</span>",
-      heroSub: "Win+V, the history built into Windows, keeps 25 items, wipes itself at every reboot, and cannot search. Ditto, the free classic, keeps everything, including your passwords, in a database file anyone can open. Vlip keeps everything too, finds it by meaning, and masks the secrets before they can hurt you. <b>{p}, once.</b>",
+      heroSub: "Win+V, the history built into Windows, keeps up to 25 items, removes older items past the limit, and a restart can clear its history — items you pin stay pinned, even after a restart. Ditto, the free classic, stores its history in a database file on your PC (see Sources). Vlip is in development: it is planned to keep everything, find it by meaning, and mask secrets before they can hurt you. <b>{p}, once.</b>",
       toolPh: "What do you use today?",
       toolAria: "What do you use today?",
       optOther: "Something else",
@@ -559,17 +576,17 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       emailAria: "Email address",
       joinBtn: "Join the launch list",
       noteHero: "In private testing on Windows. One email at launch. No newsletter, no spam.",
-      buyBtn: "I'd pay {p}. Reserve mine <span class=\"arr\">→</span>",
-      assure1: "Survives every reboot",
-      assure2: "History encrypted",
-      assure3: "No account, no cloud",
+      buyBtn: "I'd pay {p}. Let me know <span class=\"arr\">→</span>",
+      assure1: "Planned: survives restarts",
+      assure2: "Planned: encrypted history",
+      assure3: "Planned: no account, no cloud",
       winTitle: "<b>Vlip</b>&nbsp;&nbsp;Columns · All clips",
       searchHint: "Search, e.g. <b>hotel address</b>",
       sideLabel: "Folders",
       foldAll: "All clips",
       foldPin: "Pinned",
-      foldEnc: "Encrypted",
-      clipIbanSub: "Detected as a secret, masked automatically",
+      foldEnc: "Encrypted (planned)",
+      clipIbanSub: "Detected as a secret, masked automatically (planned)",
       inspLabel: "Found by meaning",
       queryWord: "Query",
       dAddress: "Address",
@@ -578,10 +595,10 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       foundPinned: "Pinned to Reise",
       statusSaved: "Saved locally",
       statusClips: "24 clips",
-      statusEnc: "Encrypted · Secret Guard on",
+      statusEnc: "Encrypted (planned) · Secret Guard (planned)",
       f1Label: "Clipboard history",
       f1H2: "Win+V forgets. <span class=\"dim\">Vlip does not.</span>",
-      f1Body: "Twenty-five items, then the oldest copy is gone. One reboot, and the whole history is gone with it. Vlip keeps your full history on your PC, with pins for the keepers and folders for the rest, and all of it is still there after the next restart, and the one after that.",
+      f1Body: "Twenty-five items, then the oldest copy is gone, and a restart can clear the history. What you pin stays — pinned items survive restarts and the item limit. Vlip is being built to keep your full history on your PC, with pins for the keepers and folders for the rest. Keeping it there after the next restart, and the one after that, is the plan — planned and under evaluation, not yet verified.",
       f1Kbd: "One shortcut. Everything you ever copied, back in front of you.",
       whenToday: "Today",
       whenWeek: "Last week",
@@ -590,62 +607,66 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       hist2s: "The ticket you nearly rebooked",
       hist3t: "The IBAN from the invoice PDF",
       hist3s: "Masked, pinned, still there",
-      f1Caption: "Win+V would have kept none of these. The reboot alone took the first two.",
+      f1Caption: "Win+V would have kept at most 25 of these, and a restart could have cleared them — unless pinned.",
       f2Label: "Search by meaning",
       f2H2: "Find it the way <span class=\"dim\">you remember it.</span>",
-      f2Body: "You rarely remember the exact words you copied. You remember what it was: the hotel address, the booking code, the error message from Tuesday. Vlip searches by meaning, with a small model that ships inside the app, about 23 MB, and runs on your PC. No download the size of a game, no cloud, no waiting.",
-      f2Proof: "The comparable tool in this category downloads a model of about 330 MB instead (maker's figure). Vlip's model is bundled and works offline from the first second.",
+      f2Body: "You rarely remember the exact words you copied. You remember what it was: the hotel address, the booking code, the error message from Tuesday. Vlip is being built to search by meaning, with a small model planned to ship inside the app (about 23 MB, planned) and run on your PC. Planned: no download the size of a game, no cloud, no waiting.",
+      f2Proof: "The comparable tool in this category downloads a model of about 330 MB instead (maker's figure). Vlip's model is planned to be bundled and to work offline from the first second; that is planned and under evaluation, not yet verified.",
       hit2s: "Travel, but not the hotel: ranked second",
       f2Caption: "Typed: hotel address. Found: the booking from this morning, although the word hotel appears nowhere in the clip's first line.",
       f3Label: "Secret Guard",
       f3H2: "The password you copied <span class=\"dim\">should not stay readable.</span>",
-      f3Body: "Ditto stores its history in a plain database file. Every password you ever copied sits in that file, readable by anyone who can open it. Vlip detects IBANs, card numbers and API keys as you copy them and masks them on the spot. Clips that password managers mark as secret are never stored at all.",
-      f3Proof: "The detection is deterministic, not a cloud guess: IBANs pass a mod-97 check, card numbers a Luhn check, on your PC.",
+      f3Body: "Ditto stores its history in a database file on your PC (see Sources; this page makes no categorical claim about individual copied entries). Vlip is being built to detect IBANs, card numbers and API keys as you copy them and mask them on the spot (planned). Clips that password managers mark as secret are planned never to be stored at all.",
+      f3Proof: "Planned detection is deterministic, not a cloud guess: IBANs would pass a mod-97 check and card numbers a Luhn check, on your PC.",
       secCard: "Card",
       secPw: "Password manager",
-      secPwVal: "Never stored",
+      secPwVal: "Never stored (planned)",
       found3: "3 secrets covered on this device",
       bandH2: "Built to have nothing to send.",
-      bandBody: "Vlip contains no telemetry, no sync and no account system, so there is no code in the app that could send your clips anywhere. The history itself is encrypted, its key protected by Windows (DPAPI). Pull the network cable and everything still works. That is the whole privacy feature: there is nothing to switch off.",
+      bandBody: "Vlip is designed with no telemetry, no sync and no account system (planned), so there would be no code in the app that could send your clips anywhere. Encrypted history with a key protected by Windows (DPAPI) is planned, as is working without a network. Pulling the network cable and everything still working is the intended privacy feature — planned and under evaluation, not yet verified.",
       priceH2: "One payment.<br><span class=\"dim\">No subscription.</span>",
-      priceSub: "{p}, once. Two PCs, updates for this major version, fully usable offline. There is nothing to cancel, because there is no subscription.",
-      cmpVlip: "Full history that survives reboots, search by meaning with a bundled 23 MB model, secrets masked automatically, history encrypted, in German and English.",
+      priceSub: "{p}, once. Two PCs, updates for this major version, planned to be fully usable offline. There is nothing to cancel, because there is no subscription.",
+      cmpVlip: "Planned: full history kept after restarts, search by meaning with a bundled 23 MB model (planned), secrets masked automatically (planned), encrypted history (planned), in German and English.",
       cmpVlipAmt: "{p}<small>one-time</small>",
       cmpTuck: "The closest rival, and cheaper: encryption and a secret guard are even in its free tier. Its meaning search downloads a model of about 330 MB (maker's figure), and it does not speak German.",
       oneTime: "one-time",
-      cmpDitto: "Free, fast, and the default for a decade. Its history database is an unencrypted file, copied passwords included, and the interface shows its age.",
+      cmpDitto: "Free, fast, and the default for a decade. Its history sits in a database file kept on your PC (see Sources), and the interface shows its age.",
       forever: "forever",
       cmpCopyq: "Free and open source, scriptable, cross-platform. Built for people who enjoy configuring their tools.",
       forever2: "forever",
       cmpFusion: "Macros, triggers and cloud sync from the DisplayFusion maker. Sync is the headline feature, which is exactly what this page is not selling.",
       proOneTime: "Pro · one-time",
-      cmpWinv: "Already on your PC. 25 items, wiped at every reboot, no search. Fine, until the copy you need was number 26.",
+      cmpWinv: "Already on your PC. Up to 25 items, older ones removed past the limit, a restart can clear the history, no search — pinned items stay. Fine, until the copy you need was number 26.",
       builtIn: "built in",
-      priceNote: "Tuckaway is cheaper and covers part of this list. The difference here is the bundled model, the encrypted history and the German version. If that is not worth {p} to you, the launch list is exactly how I find out.",
+      priceNote: "Tuckaway is cheaper and covers part of this list. The planned difference here is the bundled model, the encrypted history and the German version. If that is not worth {p} to you, the launch list is exactly how I find out.",
       finalH2: "Copied today.<br><span class=\"dim\">Still there in March.</span>",
-      finalSub: "Vlip is in private testing on Windows and launches soon. Join the list and one email brings the download and the price you saw on this page. Nothing else.",
+      finalSub: "Vlip is in private testing on Windows. Join the list and one email brings the download and the price you saw on this page when it launches. Nothing else.",
       noteFinal: "One email at launch. No newsletter, no spam.",
       footLine: "Vlip is in development: built for people who copy all day and are tired of losing it by lunch.",
       srcLabel: "Sources",
-      src1: "Win+V keeps up to 25 items, removes older items past the limit, and its history can be cleared by a restart: Microsoft, clipboard history documentation (support.microsoft.com), checked December 20, 2026.",
-      src2: "Ditto stores its history, copied passwords included, in an unencrypted SQLite database file: Ditto project documentation and independent analyses of the Ditto database, checked December 20, 2026.",
+      src1: "Win+V keeps up to 25 items, removes older items past the limit, a restart can clear its history, and pinned items stay pinned, even after a restart or past the limit: Microsoft, <a href=\"https://support.microsoft.com/de-de/windows/apps/using-the-clipboard\">Using the clipboard</a> (support.microsoft.com), checked December 20, 2026.",
+      src2: "Our evaluation of the Ditto project documentation (checked December 20, 2026) covers where the history is stored. This page makes no categorical claim about encryption of the file or about individual copied entries.",
       src3: "Tuckaway Pro at $7.99 one-time, free tier with encryption and secret guard, and a semantic model download of about 330 MB: the maker's Microsoft Store listing and FAQ. These are the maker's own figures.",
       src4: "ClipboardFusion Pro at $19 one-time: Binary Fortress pricing, checked December 20, 2026.",
       msgInvalid: "That email address does not look right.",
       msgSending: "Sending...",
-      msgOk: "You are on the list. One email when Vlip launches.",
+      msgOk: "Received, thank you. We plan one email at launch if Vlip ships — whether it reaches your inbox is not guaranteed.",
       msgError: "That did not go through. Please try again.",
-      msgBuy: "Noted. Vlip is not on sale yet, join the list and the launch email carries your price.",
+      msgBuy: "Thanks — your interest note was received. That is non-binding interest, not a purchase or reservation. Nothing is charged. If you leave your email above, we plan one launch email with your price; delivery is not guaranteed.",
       msgTool: "One tap first: what do you use today?"
     },
     de: {
       metaTitle: "Vlip: Heute Morgen kopiert. Immer noch da.",
-      metaDesc: "Vlip ist ein Clipboard-Manager für Windows, der alles behält, es nach Bedeutung findet und deine Geheimnisse maskiert. {p}, einmalig. Kein Abo.",
+      metaDesc: "Vlip ist ein Clipboard-Manager für Windows in Entwicklung; geplant ist, den Verlauf zu behalten, ihn nach Bedeutung zu finden und Geheimnisse zu maskieren. Geplant: {p}, einmalig. Kein Abo.",
       navPrice: "<b>{p}</b> einmalig · Windows",
       navJoin: "Auf die Liste",
+      backHome: "Andreas Krieger Software",
+      footPrivacy: "Datenschutz",
+      footImprint: "Impressum",
+      statusNote: "Status: in Entwicklung, im privaten Test. Die hier beschriebenen Funktionen sind geplant und werden geprüft; sie können sich bis zum Start ändern und sind noch kein fertiges Produkt.",
       heroEyebrow: "Vertraust du noch auf Win+V?",
       heroH1: "Heute Morgen kopiert.<br><span class=\"dim\">Immer noch da.</span>",
-      heroSub: "Win+V, der in Windows eingebaute Verlauf, behält 25 Einträge, löscht sich bei jedem Neustart und kann nicht suchen. Ditto, der kostenlose Klassiker, behält alles, auch deine Passwörter, in einer Datenbankdatei, die jeder öffnen kann. Vlip behält auch alles, findet es nach Bedeutung und maskiert die Geheimnisse, bevor sie dir schaden können. <b>{p}, einmalig.</b>",
+      heroSub: "Win+V, der in Windows eingebaute Verlauf, behält bis zu 25 Einträge, entfernt ältere über dem Limit, und ein Neustart kann den Verlauf leeren — angeheftete Einträge bleiben auch nach einem Neustart erhalten. Ditto, der kostenlose Klassiker, speichert seinen Verlauf in einer Datenbankdatei auf deinem PC (siehe Quellen). Vlip ist in Entwicklung: geplant ist, alles zu behalten, es nach Bedeutung zu finden und Geheimnisse zu maskieren, bevor sie dir schaden können. <b>{p}, einmalig.</b>",
       toolPh: "Was nutzt du heute?",
       toolAria: "Was nutzt du heute?",
       optOther: "Etwas anderes",
@@ -654,17 +675,17 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       emailAria: "E-Mail-Adresse",
       joinBtn: "Auf die Launch-Liste",
       noteHero: "Aktuell im privaten Windows-Test. Eine E-Mail zum Start. Kein Newsletter, kein Spam.",
-      buyBtn: "Ich würde {p} zahlen. Meins reservieren <span class=\"arr\">→</span>",
-      assure1: "Überlebt jeden Neustart",
-      assure2: "Verlauf verschlüsselt",
-      assure3: "Kein Konto, keine Cloud",
+      buyBtn: "Ich würde {p} zahlen. Benachrichtigt mich <span class=\"arr\">→</span>",
+      assure1: "Geplant: übersteht Neustarts",
+      assure2: "Geplant: Verlauf verschlüsselt",
+      assure3: "Geplant: kein Konto, keine Cloud",
       winTitle: "<b>Vlip</b>&nbsp;&nbsp;Spalten · Alle Clips",
       searchHint: "Suchen, z. B. <b>Hotel-Adresse</b>",
       sideLabel: "Ordner",
       foldAll: "Alle Clips",
       foldPin: "Angeheftet",
-      foldEnc: "Verschlüsselt",
-      clipIbanSub: "Als Geheimnis erkannt, automatisch maskiert",
+      foldEnc: "Verschlüsselt (geplant)",
+      clipIbanSub: "Als Geheimnis erkannt, automatisch maskiert (geplant)",
       inspLabel: "Nach Bedeutung gefunden",
       queryWord: "Suche",
       dAddress: "Adresse",
@@ -673,10 +694,10 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       foundPinned: "An Reise angeheftet",
       statusSaved: "Lokal gespeichert",
       statusClips: "24 Clips",
-      statusEnc: "Verschlüsselt · Secret Guard aktiv",
+      statusEnc: "Verschlüsselt (geplant) · Secret Guard (geplant)",
       f1Label: "Verlauf",
       f1H2: "Win+V vergisst. <span class=\"dim\">Vlip nicht.</span>",
-      f1Body: "Fünfundzwanzig Einträge, dann ist die älteste Kopie weg. Ein Neustart, und der ganze Verlauf ist mit weg. Vlip behält deinen kompletten Verlauf auf deinem PC, mit Pins für die wichtigen und Ordnern für den Rest, und alles ist nach dem nächsten Neustart noch da, und nach dem übernächsten auch.",
+      f1Body: "Fünfundzwanzig Einträge, dann ist die älteste Kopie weg, und ein Neustart kann den Verlauf leeren. Was du anheftest, bleibt — angeheftete Einträge überstehen Neustarts und das Eintrags-Limit. Vlip wird dafür gebaut, deinen kompletten Verlauf auf deinem PC zu behalten, mit Pins für die wichtigen und Ordnern für den Rest. Dass er nach dem nächsten Neustart und danach noch da ist, ist geplant — geplant und in Prüfung, noch nicht verifiziert.",
       f1Kbd: "Eine Tastenkombination. Alles, was du je kopiert hast, wieder vor dir.",
       whenToday: "Heute",
       whenWeek: "Letzte Woche",
@@ -685,59 +706,69 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       hist2s: "Das Ticket, das du fast doppelt gebucht hättest",
       hist3t: "Die IBAN aus der Rechnungs-PDF",
       hist3s: "Maskiert, angeheftet, immer noch da",
-      f1Caption: "Win+V hätte nichts davon behalten. Der Neustart allein hätte die ersten beiden gekostet.",
+      f1Caption: "Win+V hätte höchstens 25 davon behalten, und ein Neustart hätte sie leeren können — außer den angehefteten.",
       f2Label: "Suche nach Bedeutung",
       f2H2: "Finde es so, <span class=\"dim\">wie du dich erinnerst.</span>",
-      f2Body: "Du erinnerst dich selten an die genauen Worte, die du kopiert hast. Du erinnerst dich, was es war: die Hotel-Adresse, der Buchungscode, die Fehlermeldung vom Dienstag. Vlip sucht nach Bedeutung, mit einem kleinen Modell, das in der App mitgeliefert wird, etwa 23 MB, und auf deinem PC läuft. Kein Download in Spielegröße, keine Cloud, kein Warten.",
-      f2Proof: "Das vergleichbare Werkzeug in dieser Kategorie lädt stattdessen ein Modell von etwa 330 MB herunter (Anbieterangabe). Vlips Modell ist gebündelt und arbeitet ab der ersten Sekunde offline.",
+      f2Body: "Du erinnerst dich selten an die genauen Worte, die du kopiert hast. Du erinnerst dich, was es war: die Hotel-Adresse, der Buchungscode, die Fehlermeldung vom Dienstag. Vlip wird dafür gebaut, nach Bedeutung zu suchen; geplant ist ein kleines Modell in der App (etwa 23 MB, geplant), das auf deinem PC laufen soll. Geplant: kein Download in Spielegröße, keine Cloud, kein Warten.",
+      f2Proof: "Das vergleichbare Werkzeug in dieser Kategorie lädt stattdessen ein Modell von etwa 330 MB herunter (Anbieterangabe). Vlips Modell soll gebündelt sein und ab der ersten Sekunde offline arbeiten; das ist geplant und in Prüfung, noch nicht verifiziert.",
       hit2s: "Reise, aber nicht das Hotel: auf Platz zwei",
       f2Caption: "Getippt: Hotel-Adresse. Gefunden: die Buchung von heute Morgen, obwohl das Wort Hotel in der ersten Zeile des Clips gar nicht vorkommt.",
       f3Label: "Secret Guard",
       f3H2: "Das Passwort, das du kopiert hast, <span class=\"dim\">sollte nicht lesbar bleiben.</span>",
-      f3Body: "Ditto speichert seinen Verlauf in einer einfachen Datenbankdatei. Jedes Passwort, das du je kopiert hast, steht darin, lesbar für jeden, der die Datei öffnen kann. Vlip erkennt IBANs, Kartennummern und API-Keys beim Kopieren und maskiert sie auf der Stelle. Clips, die Passwort-Manager als geheim markieren, werden gar nicht erst gespeichert.",
-      f3Proof: "Die Erkennung ist deterministisch, kein Cloud-Raten: IBANs laufen durch eine Mod-97-Prüfung, Kartennummern durch eine Luhn-Prüfung, auf deinem PC.",
+      f3Body: "Ditto speichert seinen Verlauf in einer Datenbankdatei auf deinem PC (siehe Quellen; diese Seite erhebt keine kategorische Aussage zu einzelnen kopierten Einträgen). Vlip soll IBANs, Kartennummern und API-Keys beim Kopieren erkennen und auf der Stelle maskieren (geplant). Clips, die Passwort-Manager als geheim markieren, sollen gar nicht erst gespeichert werden (geplant).",
+      f3Proof: "Die geplante Erkennung ist deterministisch, kein Cloud-Raten: IBANs sollen eine Mod-97-Prüfung und Kartennummern eine Luhn-Prüfung durchlaufen, auf deinem PC.",
       secCard: "Karte",
       secPw: "Passwort-Manager",
-      secPwVal: "Wird nie gespeichert",
+      secPwVal: "Wird nie gespeichert (geplant)",
       found3: "3 Geheimnisse auf diesem Gerät abgedeckt",
       bandH2: "Gebaut, um nichts zu senden zu haben.",
-      bandBody: "Vlip enthält keine Telemetrie, keine Synchronisierung und kein Konto-System, also gibt es in der App keinen Code, der deine Clips irgendwohin senden könnte. Der Verlauf selbst ist verschlüsselt, sein Schlüssel von Windows geschützt (DPAPI). Zieh das Netzwerkkabel, und alles funktioniert weiter. Das ist die ganze Privacy-Funktion: Es gibt nichts abzuschalten.",
+      bandBody: "Vlip ist ohne Telemetrie, ohne Synchronisierung und ohne Konto-System konzipiert (geplant), sodass es in der App keinen Code geben soll, der deine Clips irgendwohin senden könnte. Verschlüsselter Verlauf mit einem von Windows geschützten Schlüssel (DPAPI) ist geplant, ebenso die Arbeit ohne Netzwerk. Netzwerkkabel ziehen und alles funktioniert weiter — das ist die vorgesehene Privacy-Funktion: geplant und in Prüfung, noch nicht verifiziert.",
       priceH2: "Einmal zahlen.<br><span class=\"dim\">Kein Abo.</span>",
-      priceSub: "{p}, einmalig. Zwei PCs, Updates für diese Hauptversion, voll offline nutzbar. Es gibt nichts zu kündigen, weil es kein Abo gibt.",
-      cmpVlip: "Kompletter Verlauf, der Neustarts überlebt, Suche nach Bedeutung mit einem gebündelten 23-MB-Modell, Geheimnisse automatisch maskiert, Verlauf verschlüsselt, auf Deutsch und Englisch.",
+      priceSub: "{p}, einmalig. Zwei PCs, Updates für diese Hauptversion, voll offline nutzbar ist geplant. Es gibt nichts zu kündigen, weil es kein Abo gibt.",
+      cmpVlip: "Geplant: vollständiger Verlauf über Neustarts hinweg, Bedeutungssuche mit gebündeltem 23-MB-Modell (geplant), Geheimnisse automatisch maskiert (geplant), Verlauf verschlüsselt (geplant), auf Deutsch und Englisch.",
       cmpVlipAmt: "{p}<small>einmalig</small>",
       cmpTuck: "Der nächste Rivale, und günstiger: Verschlüsselung und ein Secret Guard stecken sogar in seiner Gratis-Stufe. Seine Bedeutungssuche lädt ein Modell von etwa 330 MB herunter (Anbieterangabe), und Deutsch spricht er nicht.",
       oneTime: "einmalig",
-      cmpDitto: "Kostenlos, schnell und seit einem Jahrzehnt der Standard. Seine Verlauf-Datenbank ist eine unverschlüsselte Datei, kopierte Passwörter inklusive, und die Oberfläche zeigt ihr Alter.",
+      cmpDitto: "Kostenlos, schnell und seit einem Jahrzehnt der Standard. Sein Verlauf liegt in einer Datenbankdatei auf deinem PC (siehe Quellen), und die Oberfläche zeigt ihr Alter.",
       forever: "für immer",
       cmpCopyq: "Kostenlos und Open Source, skriptbar, plattformübergreifend. Gebaut für Menschen, die ihre Werkzeuge gern selbst konfigurieren.",
       forever2: "für immer",
       cmpFusion: "Makros, Trigger und Cloud-Sync vom DisplayFusion-Macher. Sync ist dort die Hauptfunktion, und genau die verkauft diese Seite nicht.",
       proOneTime: "Pro · einmalig",
-      cmpWinv: "Schon auf deinem PC. 25 Einträge, bei jedem Neustart gelöscht, keine Suche. Reicht, bis die Kopie, die du brauchst, Nummer 26 war.",
+      cmpWinv: "Schon auf deinem PC. Bis zu 25 Einträge, ältere werden über dem Limit entfernt, ein Neustart kann den Verlauf leeren, keine Suche — angeheftete Einträge bleiben. Reicht, bis die Kopie, die du brauchst, Nummer 26 war.",
       builtIn: "eingebaut",
-      priceNote: "Tuckaway ist günstiger und deckt einen Teil dieser Liste ab. Der Unterschied hier ist das gebündelte Modell, der verschlüsselte Verlauf und die deutsche Version. Wenn dir das keine {p} wert ist, ist die Launch-Liste genau der Weg, auf dem ich es erfahre.",
+      priceNote: "Tuckaway ist günstiger und deckt einen Teil dieser Liste ab. Der geplante Unterschied hier ist das gebündelte Modell, der verschlüsselte Verlauf und die deutsche Version. Wenn dir das keine {p} wert ist, ist die Launch-Liste genau der Weg, auf dem ich es erfahre.",
       finalH2: "Heute kopiert.<br><span class=\"dim\">Im März noch da.</span>",
-      finalSub: "Vlip ist im privaten Windows-Test und startet bald. Trag dich ein, und eine E-Mail bringt den Download und den Preis, den du auf dieser Seite gesehen hast. Sonst nichts.",
+      finalSub: "Vlip ist im privaten Windows-Test. Trag dich ein, und eine E-Mail bringt den Download und den Preis, den du auf dieser Seite gesehen hast, sobald es startet. Sonst nichts.",
       noteFinal: "Eine E-Mail zum Start. Kein Newsletter, kein Spam.",
       footLine: "Vlip ist in Entwicklung: gebaut für Menschen, die den ganzen Tag kopieren und es satt haben, es bis mittags zu verlieren.",
       srcLabel: "Quellen",
-      src1: "Win+V behält bis zu 25 Einträge, entfernt ältere über dem Limit, und sein Verlauf kann durch einen Neustart geleert werden: Microsoft, Dokumentation zum Zwischenablage-Verlauf (support.microsoft.com), geprüft am 20. Dezember 2026.",
-      src2: "Ditto speichert seinen Verlauf, kopierte Passwörter inklusive, in einer unverschlüsselten SQLite-Datenbankdatei: Ditto-Projektdokumentation und unabhängige Analysen der Ditto-Datenbank, geprüft am 20. Dezember 2026.",
+      src1: "Win+V behält bis zu 25 Einträge, entfernt ältere über dem Limit, ein Neustart kann den Verlauf leeren, und angeheftete Einträge bleiben angeheftet, auch nach einem Neustart oder über dem Limit: Microsoft, <a href=\"https://support.microsoft.com/de-de/windows/apps/using-the-clipboard\">Nutzung der Zwischenablage</a> (support.microsoft.com), geprüft am 20. Dezember 2026.",
+      src2: "Unsere Prüfung der Ditto-Projektdokumentation (geprüft am 20. Dezember 2026) betrifft, wo der Verlauf gespeichert wird. Diese Seite erhebt keine kategorische Aussage zur Verschlüsselung der Datei oder zu einzelnen kopierten Einträgen.",
       src3: "Tuckaway Pro für $7.99 einmalig, Gratis-Stufe mit Verschlüsselung und Secret Guard, und ein Semantik-Modell-Download von etwa 330 MB: Microsoft-Store-Eintrag und FAQ des Anbieters. Das sind die Angaben des Anbieters.",
       src4: "ClipboardFusion Pro für $19 einmalig: Binary Fortress, Preise, geprüft am 20. Dezember 2026.",
       msgInvalid: "Diese E-Mail-Adresse sieht nicht richtig aus.",
       msgSending: "Wird gesendet...",
-      msgOk: "Du stehst auf der Liste. Eine E-Mail, wenn Vlip startet.",
+      msgOk: "Angekommen, danke. Wir planen eine E-Mail zum Start, falls Vlip erscheint — ob sie in deinem Postfach ankommt, ist nicht garantiert.",
       msgError: "Das hat nicht geklappt. Bitte versuch es noch einmal.",
-      msgBuy: "Notiert. Vlip ist noch nicht im Verkauf, trag dich ein, und die Start-Mail bringt deinen Preis mit.",
+      msgBuy: "Danke — deine Interessensmeldung ist angekommen. Das ist unverbindliches Interesse, kein Kauf und keine Reservierung. Es wird nichts abgebucht. Wenn du oben deine E-Mail hinterlässt, planen wir eine Start-Mail mit deinem Preis; die Zustellung ist nicht garantiert.",
       msgTool: "Ein Tipp fehlt: Was nutzt du heute?"
     }
   };
 
   var LANG = "en";
-  var navLang = (navigator.language || "en").toLowerCase();
-  if (navLang.indexOf("de") === 0) LANG = "de";
+  try {
+    var qLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+    if (qLang === "de" || qLang === "en") {
+      LANG = qLang;
+    } else {
+      var storedLang = window.sessionStorage.getItem("vlip-lang");
+      if (storedLang === "de" || storedLang === "en") LANG = storedLang;
+      else if ((navigator.language || "en").toLowerCase().indexOf("de") === 0) LANG = "de";
+    }
+  } catch (e) {
+    if ((navigator.language || "en").toLowerCase().indexOf("de") === 0) LANG = "de";
+  }
 
   function T(key){
     var v = (I18N[LANG] && I18N[LANG][key]) || I18N.en[key] || "";
@@ -762,6 +793,13 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     document.querySelectorAll("[data-setlang]").forEach(function(btn){
       btn.setAttribute("aria-pressed", btn.getAttribute("data-setlang") === LANG ? "true" : "false");
     });
+    document.querySelectorAll("a[data-i18n=backHome]").forEach(function(a){
+      a.setAttribute("href", "../index.html?lang=" + LANG);
+    });
+    document.querySelectorAll(".form-note").forEach(function(n){
+      if (n._msgKey) renderNote(n);
+    });
+    try { window.sessionStorage.setItem("vlip-lang", LANG); } catch (e) {}
   }
   document.querySelectorAll("[data-setlang]").forEach(function(btn){
     btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-setlang")); });
@@ -815,10 +853,33 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     var block = el.closest(".cta-block");
     return block ? block.querySelector(".form-note") : null;
   }
-  function setNote(note, html, cls){
-    if (!note) return;
+  function renderNote(note){
+    if (!note || !note._msgKey) return;
+    var html = T(note._msgKey);
+    if (note._check) html = checkSvg + "<span>" + html + "</span>";
     note.innerHTML = html;
-    note.className = "form-note" + (cls ? " " + cls : "");
+    note.className = "form-note" + (note._cls ? " " + note._cls : "");
+    if (note.setAttribute) note.setAttribute("aria-busy", note._msgKey === "msgSending" ? "true" : "false");
+  }
+  function setNote(note, msgKey, cls, withCheck){
+    if (!note) return;
+    note._msgKey = msgKey;
+    note._cls = cls || "";
+    note._check = !!withCheck;
+    renderNote(note);
+  }
+  function is2xx(r){
+    if (r && typeof r.status === "number") return r.status >= 200 && r.status < 300;
+    return !!(r && r.ok);
+  }
+  var pending = false;
+  function setPending(on){
+    pending = on;
+    document.querySelectorAll(".signup-form").forEach(function(f){
+      var b = f.querySelector("button[type=submit]");
+      if (b) b.disabled = on;
+    });
+    document.querySelectorAll(".buy-btn").forEach(function(b){ b.disabled = on; });
   }
   function basePayload(){
     var p = { price: PRICE, price_cell: CELL.label, lang: LANG };
@@ -829,61 +890,86 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   document.querySelectorAll(".signup-form").forEach(function(form){
     form.addEventListener("submit", function(ev){
       ev.preventDefault();
+      if (pending) return;
       var input = form.querySelector("input[type=email]");
       var email = input.value.trim();
       var note = noteFor(form);
       var select = form.querySelector("select.tool-select");
       var tool = select ? select.value : "";
       if (!tool) {
-        setNote(note, T("msgTool"), "warn");
+        setNote(note, "msgTool", "warn");
         if (select) select.focus();
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setNote(note, T("msgInvalid"), "warn");
+        setNote(note, "msgInvalid", "warn");
         input.focus();
         return;
       }
-      var btn = form.querySelector("button[type=submit]");
-      btn.disabled = true;
-      setNote(note, T("msgSending"));
+      setPending(true);
+      setNote(note, "msgSending");
       var payload = basePayload();
       payload.email = email;
       payload.intent = "launch-list";
       payload.current_tool = tool;
-      fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      }).then(function(r){
-        btn.disabled = false;
-        if (r.ok) {
+      var req;
+      try {
+        req = fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        setPending(false);
+        setNote(note, "msgError", "warn");
+        return;
+      }
+      req.then(function(r){
+        setPending(false);
+        if (is2xx(r)) {
           input.value = "";
-          setNote(note, checkSvg + "<span>" + T("msgOk") + "</span>", "ok");
+          setNote(note, "msgOk", "ok", true);
         } else {
-          setNote(note, T("msgError"), "warn");
+          setNote(note, "msgError", "warn");
         }
       }).catch(function(){
-        btn.disabled = false;
-        setNote(note, T("msgError"), "warn");
+        setPending(false);
+        setNote(note, "msgError", "warn");
       });
     });
   });
 
   document.querySelectorAll(".buy-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
+      if (pending) return;
+      setPending(true);
+      var note = noteFor(btn);
+      setNote(note, "msgSending");
       var payload = basePayload();
       payload.intent = "buy-intent";
-      fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      }).catch(function(){});
-      var note = noteFor(btn);
-      setNote(note, checkSvg + "<span>" + T("msgBuy") + "</span>", "ok");
-      var block = btn.closest(".cta-block");
-      var input = block ? block.querySelector("input[type=email]") : null;
-      if (input) input.focus({ preventScroll: true });
+      var req;
+      try {
+        req = fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        setPending(false);
+        setNote(note, "msgError", "warn");
+        return;
+      }
+      req.then(function(r){
+        setPending(false);
+        if (is2xx(r)) {
+          setNote(note, "msgBuy", "ok", true);
+        } else {
+          setNote(note, "msgError", "warn");
+        }
+      }).catch(function(){
+        setPending(false);
+        setNote(note, "msgError", "warn");
+      });
     });
   });
 })();

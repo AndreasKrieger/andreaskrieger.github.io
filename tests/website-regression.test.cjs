@@ -253,3 +253,742 @@ test('data-*, comments, text and external URLs are not local references', () => 
     ].join('\n');
     assert.deepEqual(brokenLocalRefs(html, 'index.html', exists), []);
 });
+
+/* =====================================================================
+   Website issue #2 regression suite (added on top of the 7 seed tests).
+   Static copy/link/payload checks plus hermetic mock-request behaviour
+   tests: the real inline landing-page scripts run in a vm sandbox with
+   a stubbed fetch. No network, no real leads, no live analytics.
+   ===================================================================== */
+
+const vm = require('node:vm');
+
+test('homepage has labelled DE/EN product links with site-navigation UTM', () => {
+    const html = readPage('index.html');
+    assert.ok(html.includes('href="vlip/?utm_source=aks_home&amp;utm_campaign=site_navigation"'), 'index.html: Vlip link with whitelisted UTM missing');
+    assert.ok(html.includes('href="stepshot/?utm_source=aks_home&amp;utm_campaign=site_navigation"'), 'index.html: StepShot link with whitelisted UTM missing');
+    for (const label of ['Vlip entdecken', 'Discover Vlip', 'StepShot entdecken', 'Discover StepShot']) {
+        assert.ok(html.includes(label), `index.html: missing link label "${label}"`);
+    }
+    assert.ok(html.includes(':focus-visible'), 'index.html: no visible focus style');
+});
+
+test('homepage mockups do not present decorative controls as buttons', () => {
+    // Check the element itself, not the quote position of the JS string
+    // literal that carries it (concatenation style must not matter).
+    const html = readPage('index.html');
+    assert.ok(!html.includes('<button class="tool'), 'index.html: decorative tool rendered as <button>');
+    assert.ok(!html.includes('<button class="dbtn'), 'index.html: decorative dbtn rendered as <button>');
+    assert.ok(html.includes('<span class="tool'), 'index.html: decorative tool span missing');
+    assert.ok(html.includes('<span class="dbtn fill"'), 'index.html: decorative dbtn span missing');
+});
+
+test('landing pages link back home and to Datenschutz/Impressum at the forms and footer', () => {
+    for (const rel of ['vlip/index.html', 'stepshot/index.html']) {
+        const html = readPage(rel);
+        for (const href of ['href="../index.html"', 'href="../datenschutz.html"', 'href="../impressum.html"']) {
+            assert.ok(html.includes(href), `${rel}: missing ${href}`);
+        }
+        assert.ok(html.includes('form-legal'), `${rel}: no legal links at the form`);
+        for (const key of ['backHome', 'footPrivacy', 'footImprint']) {
+            assert.ok(html.includes(`${key}:`), `${rel}: i18n key ${key} missing`);
+        }
+        assert.ok(html.includes('Datenschutz') && html.includes('Impressum'), `${rel}: DE legal labels missing`);
+        assert.ok(html.includes('Privacy') && html.includes('Imprint'), `${rel}: EN legal labels missing`);
+    }
+});
+
+test('no external font requests, reservation wording, launch promises or first-try guarantees remain', () => {
+    const forbidden = [
+        'fonts.googleapis.com',
+        'fonts.gstatic.com',
+        'Reserve mine',
+        'Meins reservieren',
+        'Launching before the deadline',
+        'Start noch vor der Frist',
+        'launches ahead of the deadline',
+        'startet vor der Frist',
+        'Captured whole, first try',
+        'beim ersten Versuch',
+        'wipes itself at every reboot',
+        'löscht sich bei jedem Neustart',
+        'would have kept none of these',
+        'hätte nichts davon behalten',
+        'One reboot, and the whole history is gone',
+        'Ein Neustart, und der ganze Verlauf ist mit weg',
+    ];
+    for (const rel of ['index.html', 'vlip/index.html', 'stepshot/index.html']) {
+        const html = readPage(rel);
+        for (const phrase of forbidden) {
+            assert.ok(!html.includes(phrase), `${rel}: forbidden phrase present: ${phrase}`);
+        }
+    }
+});
+
+test('sourced DE/EN claims match the cited official sources', () => {
+    const vlip = readPage('vlip/index.html');
+    assert.ok(vlip.includes('https://support.microsoft.com/de-de/windows/apps/using-the-clipboard'), 'vlip: Microsoft clipboard source link missing');
+    assert.ok(vlip.includes('pinned items stay pinned'), 'vlip: EN pinned-retained statement missing');
+    assert.ok(vlip.includes('angeheftete Einträge bleiben angeheftet'), 'vlip: DE pinned-retained statement missing');
+    const stepshot = readPage('stepshot/index.html');
+    assert.ok(stepshot.includes('https://support.techsmith.com/hc/de/articles/203732728-TechSmith-Support-Richtlinie'), 'stepshot: TechSmith support policy (DE) link missing');
+    assert.ok(stepshot.includes('https://support.techsmith.com/hc/en-us/articles/27009223314701-TechSmith-Transition-to-Annual-Subscription-Pricing-Model-in-2025'), 'stepshot: TechSmith transition link missing');
+    for (const phrase of ['December 31, 2026', 'October 2, 2027', '31.12.2026', '02.10.2027', 'perpetual', 'unbefristete', 'subscribed versions', 'abonnierte Versionen']) {
+        assert.ok(stepshot.includes(phrase), `stepshot: sourced statement missing: ${phrase}`);
+    }
+});
+
+test('stepshot visible hero/final copy qualifies the 2026 support end with missing maintenance', () => {
+    const stepshot = readPage('stepshot/index.html');
+    // Static (EN) visible copy, not only the sourced note at the foot of the page.
+    assert.ok(stepshot.includes('<h1 class="rise rise-1" data-i18n="heroH1">Snagit 2024 support without'), 'stepshot: static hero H1 missing maintenance qualifier');
+    assert.ok(stepshot.includes('data-i18n="finalH2">Snagit 2024 support without'), 'stepshot: static final H2 missing maintenance qualifier');
+    assert.ok(stepshot.includes('StepShot: Snagit 2024 support without active maintenance ends December 31, 2026'), 'stepshot: EN title missing maintenance qualifier');
+    assert.ok(stepshot.includes('active maintenance ends<br>December 31, 2026.'), 'stepshot: EN hero H1 missing qualified date');
+    assert.ok(stepshot.includes('active maintenance ends<br>December 31.'), 'stepshot: EN final H2 missing qualified date');
+    assert.ok(stepshot.includes('Ohne aktive Wartung endet der Support für Snagit 2024 am 31. Dezember 2026'), 'stepshot: DE title missing maintenance qualifier');
+    assert.ok(stepshot.includes('der Support für Snagit 2024<br>am 31. Dezember 2026.'), 'stepshot: DE hero H1 missing qualified date');
+    assert.ok(stepshot.includes('der Support für Snagit 2024<br>am 31. Dezember.'), 'stepshot: DE final H2 missing qualified date');
+});
+
+test('vlip and homepage copy qualify unverified claims and soften Ditto wording', () => {
+    const vlip = readPage('vlip/index.html');
+    const home = readPage('index.html');
+    // Categorical, unverified product/security claims must be gone (DE+EN).
+    for (const phrase of [
+        'Survives every reboot',
+        'Überlebt jeden Neustart',
+        'works offline from the first second',
+        'anything can open',
+        'anyone can open',
+        'die jeder öffnen kann',
+        'unencrypted SQLite',
+        'unverschlüsselte',
+        'copied passwords included',
+        'kopierte Passwörter inklusive',
+        "Vlip's model is bundled and works offline",
+    ]) {
+        assert.ok(!vlip.includes(phrase), `vlip: categorical claim still present: ${phrase}`);
+    }
+    for (const phrase of ['Verschlüsselt, und du findest', 'bleibt durchsuchbar erhalten, auch nach einem Neustart. Komplett lokal']) {
+        assert.ok(!home.includes(phrase), `index.html: categorical claim still present: ${phrase}`);
+    }
+    // Planned/evaluated qualification present in both locales and statically.
+    for (const phrase of ['Planned: survives restarts', 'Geplant: übersteht Neustarts', 'planned to be bundled', 'no categorical claim', 'keine kategorische Aussage']) {
+        assert.ok(vlip.includes(phrase), `vlip: planned qualification missing: ${phrase}`);
+    }
+    assert.ok(home.includes('Geplant: bleibt erhalten'), 'index.html: DE planned qualification missing');
+    assert.ok(home.includes('Planned: stays put'), 'index.html: EN planned qualification missing');
+    // 2xx acknowledges transport only; no mail/delivery guarantee (DE+EN, both pages).
+    for (const html of [vlip, readPage('stepshot/index.html')]) {
+        assert.ok(html.includes('not guaranteed'), 'landing: transport-only wording (EN) missing');
+        assert.ok(html.includes('nicht garantiert'), 'landing: transport-only wording (DE) missing');
+    }
+});
+
+test('price cells, endpoints and payload semantics are preserved', () => {
+    const vlip = readPage('vlip/index.html');
+    for (const phrase of ['https://formspree.io/f/xqpbybze', '"$14.99"', '"$9.99"', 'price_cell', 'current_tool', 'intent = "buy-intent"', '"launch-list"', '"utm_source"', '"utm_medium"', '"utm_campaign"']) {
+        assert.ok(vlip.includes(phrase), `vlip: missing ${phrase}`);
+    }
+    const stepshot = readPage('stepshot/index.html');
+    for (const phrase of ['https://formspree.io/f/mvkrwaoo', '"buy-29"', '"launch-list"', '"$29"', 'withUtm', '"utm_source"', '"utm_medium"', '"utm_campaign"']) {
+        assert.ok(stepshot.includes(phrase), `stepshot: missing ${phrase}`);
+    }
+});
+
+test('datenschutz.html documents the real embedded services without contradiction', () => {
+    const html = readPage('datenschutz.html');
+    for (const phrase of ['GoatCounter', 'Formspree', 'Betreiberentscheidung ausstehend', 'unverbindliches Interesse', 'gc.zgo.at', 'formspree.io']) {
+        assert.ok(html.includes(phrase), `datenschutz.html: missing ${phrase}`);
+    }
+    for (const phrase of ['keine Analyse- oder Tracking-Dienste', 'Es werden keine Schriftarten oder sonstigen Inhalte von Drittanbietern geladen']) {
+        assert.ok(!html.includes(phrase), `datenschutz.html: false blanket claim still present: ${phrase}`);
+    }
+});
+
+function landingScript(rel) {
+    const html = readPage(rel);
+    const scripts = [...html.matchAll(/<script(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+    const main = scripts.find((s) => s.includes('formspree.io/f/'));
+    assert.ok(main, `${rel}: inline form script not found`);
+    return main;
+}
+
+function runLanding(rel, opts = {}) {
+    // Two-CTA harness: hero + final forms, two buy buttons, two notes.
+    // fetch is always the stub below, so no live request can occur.
+    function makeNote(key) {
+        return {
+            innerHTML: '', className: '', _msgKey: undefined, _cls: '', _check: false,
+            attrs: {},
+            getAttribute(k) { return k === 'data-i18n' ? key : (k in this.attrs ? this.attrs[k] : null); },
+            setAttribute(k, v) { this.attrs[k] = v; },
+        };
+    }
+    function makeInput(v) { return { value: v, focusCalls: 0, focus() { this.focusCalls++; } }; }
+    function makeBtn() {
+        return {
+            disabled: false, _h: {}, attrs: {},
+            addEventListener(type, fn) { this._h[type] = fn; },
+            setAttribute(k, v) { this.attrs[k] = v; },
+            getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
+        };
+    }
+    const noteHero = makeNote('noteHero');
+    const noteFinal = makeNote('noteFinal');
+    const inputHero = makeInput(opts.email ?? '');
+    const inputFinal = makeInput(opts.emailFinal ?? opts.email ?? '');
+    const submitHero = makeBtn();
+    const submitFinal = makeBtn();
+    const buyHero = makeBtn();
+    const buyFinal = makeBtn();
+    const selectHero = opts.tool === null ? null : { value: opts.tool ?? 'Win+V', focusCalls: 0, focus() { this.focusCalls++; } };
+    const selectFinal = opts.tool === null ? null : { value: opts.toolFinal ?? opts.tool ?? 'Win+V', focusCalls: 0, focus() { this.focusCalls++; } };
+    function makeBlock(note, input) {
+        return {
+            querySelector(sel) {
+                if (sel.includes('form-note')) return note;
+                if (sel.includes('email')) return input;
+                return null;
+            },
+        };
+    }
+    const blockHero = makeBlock(noteHero, inputHero);
+    const blockFinal = makeBlock(noteFinal, inputFinal);
+    function makeForm(input, submitBtn, select, block) {
+        return {
+            _h: {}, attrs: {},
+            addEventListener(type, fn) { this._h[type] = fn; },
+            setAttribute(k, v) { this.attrs[k] = v; },
+            getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
+            querySelector(sel) {
+                if (sel.includes('email')) return input;
+                if (sel.includes('submit')) return submitBtn;
+                if (sel.includes('tool-select')) return select;
+                return null;
+            },
+            closest() { return block; },
+        };
+    }
+    const formHero = makeForm(inputHero, submitHero, selectHero, blockHero);
+    const formFinal = makeForm(inputFinal, submitFinal, selectFinal, blockFinal);
+    buyHero.closest = () => blockHero;
+    buyFinal.closest = () => blockFinal;
+    function makeBackLink() {
+        return {
+            innerHTML: '', attrs: { href: '../index.html' },
+            getAttribute(k) {
+                if (k === 'data-i18n') return 'backHome';
+                return k in this.attrs ? this.attrs[k] : null;
+            },
+            setAttribute(k, v) { this.attrs[k] = v; },
+        };
+    }
+    const backHomeLinks = [makeBackLink(), makeBackLink()];
+    const i18nEls = [...backHomeLinks, noteHero, noteFinal];
+    function makeLangBtn(l) {
+        return {
+            _lang: l, _h: {}, attrs: {},
+            getAttribute(k) { return k === 'data-setlang' ? l : (k in this.attrs ? this.attrs[k] : null); },
+            setAttribute(k, v) { this.attrs[k] = v; },
+            addEventListener(type, fn) { this._h[type] = fn; },
+        };
+    }
+    const langBtns = [makeLangBtn('de'), makeLangBtn('en')];
+    const metaDesc = {
+        attrs: {},
+        setAttribute(k, v) { this.attrs[k] = v; },
+        getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
+    };
+    const sessionData = {};
+    const storageKey = opts.storageKey || (rel.startsWith('vlip') ? 'vlip-lang' : 'stepshot-lang');
+    if (opts.sessionLang) sessionData[storageKey] = opts.sessionLang;
+    const localData = {};
+    if (opts.localLang) localData['aks-lang'] = opts.localLang;
+    const calls = [];
+    const fetchImpl = opts.fetch || (async () => ({ ok: true, status: 200 }));
+    const doc = {
+        documentElement: { lang: '', classList: { add() {}, toggle() {} } },
+        title: '',
+        querySelector(sel) {
+            if (sel.includes('meta[name=description]')) return metaDesc;
+            return null;
+        },
+        getElementById() { return null; },
+        querySelectorAll(sel) {
+            if (sel === '.signup-form') return [formHero, formFinal];
+            if (sel === '.buy-btn') return [buyHero, buyFinal];
+            if (sel.includes('backHome')) return backHomeLinks;
+            if (sel === '[data-setlang]') return langBtns;
+            if (sel === '.form-note') return [noteHero, noteFinal];
+            if (sel === '[data-i18n]') return i18nEls;
+            return [];
+        },
+    };
+    const win = {
+        matchMedia() { return { matches: true }; },
+        location: { search: opts.search || '' },
+        sessionStorage: {
+            getItem(k) { return k in sessionData ? sessionData[k] : null; },
+            setItem(k, v) { sessionData[k] = v; },
+        },
+        localStorage: {
+            getItem(k) { return k in localData ? localData[k] : null; },
+            setItem(k, v) { localData[k] = v; },
+        },
+        addEventListener() {},
+    };
+    const sandbox = {
+        window: win,
+        document: doc,
+        localStorage: win.localStorage,
+        sessionStorage: win.sessionStorage,
+        navigator: { language: opts.navigatorLang || 'en' },
+        fetch(url, init) { calls.push({ url, init }); return fetchImpl(url, init); },
+        URLSearchParams,
+        console,
+    };
+    vm.createContext(sandbox);
+    vm.runInContext(landingScript(rel), sandbox);
+    return {
+        note: noteHero, noteFinal, input: inputHero, inputFinal,
+        submitBtn: submitHero, submitFinalBtn: submitFinal, buyBtn: buyHero, buyFinal,
+        select: selectHero, selectFinal, calls, doc, backHomeLinks, langBtns, sessionData,
+        submit() { formHero._h.submit({ preventDefault() {} }); },
+        submitFinal() { formFinal._h.submit({ preventDefault() {} }); },
+        clickBuy() { buyHero._h.click(); },
+        clickBuyFinal() { buyFinal._h.click(); },
+        setLang(l) { langBtns.find((b) => b._lang === l)._h.click(); },
+        lang() { return doc.documentElement.lang; },
+    };
+}
+
+async function flush() {
+    await new Promise((r) => setImmediate(r));
+    await new Promise((r) => setImmediate(r));
+}
+
+function payloadOf(h) {
+    assert.equal(h.calls.length, 1, 'expected exactly one mocked request');
+    return JSON.parse(h.calls[0].init.body);
+}
+
+function deferredFetch() {
+    let resolveFn;
+    const promise = new Promise((res) => { resolveFn = res; });
+    return { fetch: () => promise, resolve(v) { resolveFn(v); } };
+}
+
+test('vlip mock: invalid email sends nothing and warns', async () => {
+    const h = runLanding('vlip/index.html', { email: 'not-an-email' });
+    h.submit();
+    await flush();
+    assert.equal(h.calls.length, 0);
+    assert.match(h.note.className, /warn/);
+});
+
+test('vlip mock: missing tool sends nothing and warns', async () => {
+    const h = runLanding('vlip/index.html', { email: 'a@b.de', tool: '' });
+    h.submit();
+    await flush();
+    assert.equal(h.calls.length, 0);
+    assert.match(h.note.innerHTML, /what do you use today/i);
+});
+
+test('vlip mock: valid submit on 2xx posts preserved payload and confirms', async () => {
+    const h = runLanding('vlip/index.html', { email: 'a@b.de', search: '?utm_source=aks_home&utm_campaign=site_navigation' });
+    h.submit();
+    await flush();
+    assert.equal(h.calls[0].url, 'https://formspree.io/f/xqpbybze');
+    assert.deepEqual(payloadOf(h), {
+        price: '$14.99', price_cell: 'a-14.99', lang: 'en',
+        utm_source: 'aks_home', utm_campaign: 'site_navigation',
+        email: 'a@b.de', intent: 'launch-list', current_tool: 'Win+V',
+    });
+    assert.match(h.note.innerHTML, /Received, thank you/);
+    assert.match(h.note.innerHTML, /not guaranteed/);
+    assert.equal(h.input.value, '');
+    assert.equal(h.submitBtn.disabled, false);
+});
+
+test('vlip mock: price cell b and UTM whitelist are forwarded', async () => {
+    const h = runLanding('vlip/index.html', { email: 'a@b.de', search: '?cell=b&utm_medium=news' });
+    h.submit();
+    await flush();
+    const p = payloadOf(h);
+    assert.equal(p.price, '$9.99');
+    assert.equal(p.price_cell, 'b-9.99');
+    assert.equal(p.utm_medium, 'news');
+    assert.ok(!('utm_source' in p));
+});
+
+test('vlip mock: non-2xx and network error warn retryably without confirming', async () => {
+    for (const fetchImpl of [async () => ({ ok: false, status: 500 }), async () => { throw new Error('offline'); }]) {
+        const h = runLanding('vlip/index.html', { email: 'a@b.de', fetch: fetchImpl });
+        h.submit();
+        await flush();
+        assert.match(h.note.className, /warn/);
+        assert.match(h.note.innerHTML, /try again/i);
+        assert.ok(!h.note.innerHTML.includes('Received, thank you'), 'must not confirm on failure');
+        assert.equal(h.input.value, 'a@b.de');
+        assert.equal(h.submitBtn.disabled, false);
+    }
+});
+
+test('vlip mock: double submit while in flight sends once', async () => {
+    const h = runLanding('vlip/index.html', { email: 'a@b.de', fetch: () => new Promise(() => {}) });
+    h.submit();
+    h.submit();
+    assert.equal(h.calls.length, 1);
+});
+
+test('vlip mock: buy click confirms only on 2xx as non-binding interest', async () => {
+    const ok = runLanding('vlip/index.html', { email: '' });
+    ok.clickBuy();
+    await flush();
+    const p = payloadOf(ok);
+    assert.equal(p.intent, 'buy-intent');
+    assert.ok(!('email' in p));
+    assert.match(ok.note.innerHTML, /non-binding interest/);
+
+    const bad = runLanding('vlip/index.html', { email: '', fetch: async () => { throw new Error('offline'); } });
+    bad.clickBuy();
+    await flush();
+    assert.match(bad.note.className, /warn/);
+    assert.ok(!bad.note.innerHTML.includes('non-binding interest'), 'must not confirm interest on failed POST');
+});
+
+test('vlip mock: double buy click while in flight sends once', async () => {
+    const h = runLanding('vlip/index.html', { email: '', fetch: () => new Promise(() => {}) });
+    h.clickBuy();
+    h.clickBuy();
+    assert.equal(h.calls.length, 1);
+});
+
+test('stepshot mock: invalid email sends nothing and warns', async () => {
+    const h = runLanding('stepshot/index.html', { email: 'nope' });
+    h.submit();
+    await flush();
+    assert.equal(h.calls.length, 0);
+    assert.match(h.note.className, /warn/);
+});
+
+test('stepshot mock: valid submit on 2xx posts preserved payload plus whitelisted UTM', async () => {
+    const h = runLanding('stepshot/index.html', { email: 'a@b.de', search: '?utm_source=aks_home&utm_campaign=site_navigation&utm_medium=x' });
+    h.submit();
+    await flush();
+    assert.equal(h.calls[0].url, 'https://formspree.io/f/mvkrwaoo');
+    assert.deepEqual(payloadOf(h), {
+        email: 'a@b.de', intent: 'launch-list', price: '$29', lang: 'en',
+        utm_source: 'aks_home', utm_campaign: 'site_navigation', utm_medium: 'x',
+    });
+    assert.match(h.note.innerHTML, /Received, thank you/);
+    assert.match(h.note.innerHTML, /not guaranteed/);
+    assert.equal(h.input.value, '');
+});
+
+test('stepshot mock: non-2xx and network error warn retryably without confirming', async () => {
+    for (const fetchImpl of [async () => ({ ok: false, status: 503 }), async () => { throw new Error('offline'); }]) {
+        const h = runLanding('stepshot/index.html', { email: 'a@b.de', fetch: fetchImpl });
+        h.submit();
+        await flush();
+        assert.match(h.note.className, /warn/);
+        assert.ok(!h.note.innerHTML.includes('Received, thank you'), 'must not confirm on failure');
+        assert.equal(h.input.value, 'a@b.de');
+        assert.equal(h.submitBtn.disabled, false);
+    }
+});
+
+test('stepshot mock: double submit while in flight sends once', async () => {
+    const h = runLanding('stepshot/index.html', { email: 'a@b.de', fetch: () => new Promise(() => {}) });
+    h.submit();
+    h.submit();
+    assert.equal(h.calls.length, 1);
+});
+
+test('stepshot mock: buy click confirms only on 2xx as non-binding interest', async () => {
+    const ok = runLanding('stepshot/index.html', { email: '', search: '?utm_source=aks_home' });
+    ok.clickBuy();
+    await flush();
+    const p = payloadOf(ok);
+    assert.deepEqual(p, { intent: 'buy-29', price: '$29', lang: 'en', utm_source: 'aks_home' });
+    assert.match(ok.note.innerHTML, /non-binding interest/);
+
+    const bad = runLanding('stepshot/index.html', { email: '', fetch: async () => ({ ok: false, status: 500 }) });
+    bad.clickBuy();
+    await flush();
+    assert.match(bad.note.className, /warn/);
+    assert.ok(!bad.note.innerHTML.includes('non-binding interest'), 'must not confirm interest on failed POST');
+});
+
+test('stepshot mock: double buy click while in flight sends once', async () => {
+    const h = runLanding('stepshot/index.html', { email: '', fetch: () => new Promise(() => {}) });
+    h.clickBuy();
+    h.clickBuy();
+    assert.equal(h.calls.length, 1);
+});
+
+test('vlip mock: pending hero submit blocks final submit and both buy buttons', async () => {
+    const d = deferredFetch();
+    const h = runLanding('vlip/index.html', { email: 'a@b.de', fetch: d.fetch });
+    h.submit();
+    assert.equal(h.calls.length, 1);
+    assert.equal(h.submitBtn.disabled, true);
+    assert.equal(h.submitFinalBtn.disabled, true);
+    assert.equal(h.buyBtn.disabled, true);
+    assert.equal(h.buyFinal.disabled, true);
+    assert.equal(h.note.attrs['aria-busy'], 'true');
+    h.submitFinal();
+    h.clickBuy();
+    h.clickBuyFinal();
+    assert.equal(h.calls.length, 1, 'cross-CTA duplicate POST while pending');
+    d.resolve({ ok: true, status: 200 });
+    await flush();
+    assert.equal(h.submitBtn.disabled, false);
+    assert.equal(h.submitFinalBtn.disabled, false);
+    assert.equal(h.buyBtn.disabled, false);
+    assert.equal(h.buyFinal.disabled, false);
+    assert.equal(h.note.attrs['aria-busy'], 'false');
+    assert.match(h.note.innerHTML, /Received, thank you/);
+    h.submitFinal();
+    await flush();
+    assert.equal(h.calls.length, 2, 'final form works again after release');
+});
+
+test('stepshot mock: pending buy blocks both submits and the other buy', async () => {
+    const d = deferredFetch();
+    const h = runLanding('stepshot/index.html', { email: 'a@b.de', fetch: d.fetch });
+    h.clickBuyFinal();
+    assert.equal(h.calls.length, 1);
+    assert.equal(h.submitBtn.disabled, true);
+    assert.equal(h.submitFinalBtn.disabled, true);
+    assert.equal(h.buyBtn.disabled, true);
+    assert.equal(h.buyFinal.disabled, true);
+    assert.equal(h.noteFinal.attrs['aria-busy'], 'true');
+    h.submit();
+    h.clickBuy();
+    assert.equal(h.calls.length, 1, 'cross-CTA duplicate POST while pending');
+    d.resolve({ ok: true, status: 204 });
+    await flush();
+    assert.equal(h.noteFinal.attrs['aria-busy'], 'false');
+    assert.match(h.noteFinal.innerHTML, /non-binding interest/);
+    assert.equal(h.submitBtn.disabled, false);
+    assert.equal(h.buyFinal.disabled, false);
+});
+
+test('vlip mock: 204 without ok flag counts as 2xx transport success', async () => {
+    const h = runLanding('vlip/index.html', { email: 'a@b.de', fetch: async () => ({ status: 204 }) });
+    h.submit();
+    await flush();
+    assert.match(h.note.innerHTML, /Received, thank you/);
+    assert.match(h.note.className, /ok/);
+    assert.equal(h.input.value, '');
+});
+
+test('stepshot mock: 204 buy counts as 2xx transport success', async () => {
+    const h = runLanding('stepshot/index.html', { email: '', fetch: async () => ({ ok: true, status: 204 }) });
+    h.clickBuy();
+    await flush();
+    assert.match(h.note.innerHTML, /non-binding interest/);
+    assert.equal(h.buyBtn.disabled, false);
+});
+
+test('vlip mock: 500 then retry sends again with unchanged payload', async () => {
+    let attempt = 0;
+    const h = runLanding('vlip/index.html', {
+        email: 'a@b.de',
+        search: '?utm_source=aks_home&utm_campaign=site_navigation',
+        fetch: async () => (++attempt === 1 ? { ok: false, status: 500 } : { ok: true, status: 200 }),
+    });
+    h.submit();
+    await flush();
+    assert.match(h.note.className, /warn/);
+    assert.equal(h.calls.length, 1);
+    h.submit();
+    await flush();
+    assert.equal(h.calls.length, 2);
+    assert.deepEqual(JSON.parse(h.calls[0].init.body), JSON.parse(h.calls[1].init.body));
+    assert.match(h.note.innerHTML, /Received, thank you/);
+});
+
+test('vlip mock: language switch during pending keeps translated sending state', async () => {
+    const d = deferredFetch();
+    const h = runLanding('vlip/index.html', { email: 'a@b.de', fetch: d.fetch });
+    h.submit();
+    assert.match(h.note.innerHTML, /Sending/);
+    h.setLang('de');
+    assert.equal(h.lang(), 'de');
+    assert.match(h.note.innerHTML, /Wird gesendet/);
+    assert.equal(h.note.attrs['aria-busy'], 'true');
+    assert.equal(h.submitFinalBtn.disabled, true);
+    assert.equal(h.calls.length, 1);
+    d.resolve({ ok: true, status: 200 });
+    await flush();
+    assert.match(h.note.innerHTML, /Angekommen, danke/);
+    h.setLang('en');
+    assert.match(h.note.innerHTML, /Received, thank you/);
+    assert.ok(!h.note.innerHTML.includes('In private testing on Windows'), 'success must not revert to idle note');
+});
+
+test('vlip mock: error status survives language switch translated', async () => {
+    const h = runLanding('vlip/index.html', { email: 'a@b.de', fetch: async () => ({ ok: false, status: 500 }) });
+    h.submit();
+    await flush();
+    assert.match(h.note.innerHTML, /try again/);
+    h.setLang('de');
+    assert.match(h.note.innerHTML, /noch einmal/);
+    assert.match(h.note.className, /warn/);
+});
+
+test('stepshot mock: language switch during pending keeps translated state', async () => {
+    const d = deferredFetch();
+    const h = runLanding('stepshot/index.html', { email: 'a@b.de', fetch: d.fetch });
+    h.submit();
+    assert.match(h.note.innerHTML, /Sending/);
+    h.setLang('de');
+    assert.match(h.note.innerHTML, /Wird gesendet/);
+    assert.equal(h.note.attrs['aria-busy'], 'true');
+    d.resolve({ ok: true, status: 200 });
+    await flush();
+    assert.match(h.note.innerHTML, /Angekommen, danke/);
+    h.setLang('en');
+    assert.match(h.note.innerHTML, /Received, thank you/);
+});
+
+test('stepshot mock: network error then retry sends again with unchanged payload', async () => {
+    let attempt = 0;
+    const h = runLanding('stepshot/index.html', {
+        email: 'a@b.de',
+        fetch: async () => { if (++attempt === 1) throw new Error('offline'); return { ok: true, status: 200 }; },
+    });
+    h.submit();
+    await flush();
+    assert.match(h.note.className, /warn/);
+    h.submit();
+    await flush();
+    assert.equal(h.calls.length, 2);
+    assert.deepEqual(JSON.parse(h.calls[0].init.body), JSON.parse(h.calls[1].init.body));
+    assert.match(h.note.innerHTML, /Received, thank you/);
+});
+
+test('vlip mock: valid ?lang=de wins over navigator, invalid ?lang=fr falls back', async () => {
+    const de = runLanding('vlip/index.html', { email: 'a@b.de', search: '?lang=de', navigatorLang: 'en' });
+    assert.equal(de.lang(), 'de');
+    de.submit();
+    await flush();
+    assert.equal(payloadOf(de).lang, 'de');
+    assert.equal(de.backHomeLinks[0].attrs.href, '../index.html?lang=de');
+
+    const fr = runLanding('vlip/index.html', { email: 'a@b.de', search: '?lang=fr', navigatorLang: 'en' });
+    assert.equal(fr.lang(), 'en');
+    fr.submit();
+    await flush();
+    assert.equal(payloadOf(fr).lang, 'en');
+    assert.equal(fr.backHomeLinks[0].attrs.href, '../index.html?lang=en');
+});
+
+test('stepshot mock: valid ?lang=en wins over stored de, invalid ?lang=fr falls back to stored', async () => {
+    const en = runLanding('stepshot/index.html', { email: 'a@b.de', search: '?lang=en', sessionLang: 'de' });
+    assert.equal(en.lang(), 'en');
+    en.submit();
+    await flush();
+    assert.equal(payloadOf(en).lang, 'en');
+
+    const fr = runLanding('stepshot/index.html', { email: 'a@b.de', search: '?lang=fr', sessionLang: 'de' });
+    assert.equal(fr.lang(), 'de');
+    fr.submit();
+    await flush();
+    assert.equal(payloadOf(fr).lang, 'de');
+    assert.equal(fr.backHomeLinks[1].attrs.href, '../index.html?lang=de');
+});
+
+test('landing mocks only ever call the exact Formspree endpoint (no live request)', async () => {
+    for (const [rel, endpoint] of [['vlip/index.html', 'https://formspree.io/f/xqpbybze'], ['stepshot/index.html', 'https://formspree.io/f/mvkrwaoo']]) {
+        const h = runLanding(rel, { email: 'a@b.de' });
+        h.submit();
+        h.clickBuy();
+        await flush();
+        assert.ok(h.calls.length >= 1);
+        for (const c of h.calls) assert.equal(c.url, endpoint);
+    }
+});
+
+function runHome(opts = {}) {
+    const html = readPage('index.html');
+    const scripts = [...html.matchAll(/<script(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+    const main = scripts.find((s) => s.includes('vlipHTML'));
+    assert.ok(main, 'index.html: main script not found');
+    const stored = {};
+    if (opts.storedLang) stored['aks-lang'] = opts.storedLang;
+    function makeToggle(l) {
+        return {
+            _lang: l, _h: {}, classes: new Set(),
+            getAttribute(k) { return k === 'data-lang' ? l : null; },
+            addEventListener(t, fn) { this._h[t] = fn; },
+            classList: { toggle(c, on) { if (on) this._s.add(c); else this._s.delete(c); }, _s: null },
+        };
+    }
+    const toggles = [makeToggle('de'), makeToggle('en')];
+    toggles.forEach((t) => { t.classList._s = t.classes; });
+    function makeSceneLink(key, href) {
+        return {
+            _key: key, attrs: { href },
+            getAttribute(k) { return k === 'data-i' ? key : (k === 'href' ? this.attrs.href : null); },
+            setAttribute(k, v) { this.attrs[k] = v; },
+        };
+    }
+    const sceneLinks = [
+        makeSceneLink('vlip_link', 'vlip/?utm_source=aks_home&utm_campaign=site_navigation'),
+        makeSceneLink('ss_link', 'stepshot/?utm_source=aks_home&utm_campaign=site_navigation'),
+    ];
+    const docEl = { lang: '', classList: { add() {} } };
+    const doc = {
+        documentElement: docEl,
+        title: '',
+        querySelector() { return null; },
+        getElementById() { return null; },
+        querySelectorAll(sel) {
+            if (sel === 'a.scene-link') return sceneLinks;
+            if (sel === '.langtoggle button') return toggles;
+            return [];
+        },
+    };
+    const win = {
+        matchMedia() { return { matches: true }; },
+        location: { search: opts.search || '' },
+        addEventListener() {},
+    };
+    const sandbox = {
+        window: win,
+        document: doc,
+        navigator: { language: opts.navigatorLang || 'en-US' },
+        localStorage: {
+            getItem(k) { return k in stored ? stored[k] : null; },
+            setItem(k, v) { stored[k] = v; },
+        },
+        URLSearchParams,
+        setTimeout, clearTimeout, setInterval, clearInterval,
+        console,
+    };
+    vm.createContext(sandbox);
+    vm.runInContext(main, sandbox);
+    return { docEl, sceneLinks, stored };
+}
+
+test('homepage: valid ?lang= wins over stored and is appended to product links with UTM', () => {
+    const h = runHome({ search: '?lang=de', storedLang: 'en', navigatorLang: 'en-US' });
+    assert.equal(h.docEl.lang, 'de');
+    assert.equal(h.sceneLinks[0].attrs.href, 'vlip/?utm_source=aks_home&utm_campaign=site_navigation&lang=de');
+    assert.equal(h.sceneLinks[1].attrs.href, 'stepshot/?utm_source=aks_home&utm_campaign=site_navigation&lang=de');
+    assert.equal(h.stored['aks-lang'], 'de');
+});
+
+test('homepage: invalid ?lang=fr falls back to stored, then navigator', () => {
+    const storedCase = runHome({ search: '?lang=fr', storedLang: 'en', navigatorLang: 'de-DE' });
+    assert.equal(storedCase.docEl.lang, 'en');
+    assert.ok(storedCase.sceneLinks[0].attrs.href.endsWith('&lang=en'));
+    const navCase = runHome({ search: '?lang=fr', navigatorLang: 'de-DE' });
+    assert.equal(navCase.docEl.lang, 'de');
+    assert.ok(navCase.sceneLinks[1].attrs.href.endsWith('&lang=de'));
+});
