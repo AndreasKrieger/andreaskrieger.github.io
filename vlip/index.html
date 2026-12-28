@@ -299,7 +299,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         </div>
       </form>
       <p class="form-note" aria-live="polite" data-i18n="noteHero">In private testing on Windows. One email at launch. No newsletter, no spam.</p>
-      <p class="form-legal"><a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
+      <p class="form-legal"><span data-i18n="formDataHint">Use only your email address; do not enter sensitive personal information. You can withdraw your launch email consent anytime.</span> <a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
       <div class="buy-row">
         <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I'd pay $14.99. Let me know <span class="arr">→</span></button>
       </div>
@@ -507,7 +507,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         </div>
       </form>
       <p class="form-note" aria-live="polite" data-i18n="noteFinal">One email at launch. No newsletter, no spam.</p>
-      <p class="form-legal"><a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
+      <p class="form-legal"><span data-i18n="formDataHint">Use only your email address; do not enter sensitive personal information. You can withdraw your launch email consent anytime.</span> <a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
       <div class="buy-row">
         <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I'd pay $14.99. Let me know <span class="arr">→</span></button>
       </div>
@@ -562,6 +562,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       navPrice: "<b>{p}</b> once · Windows",
       navJoin: "Join the list",
       backHome: "Andreas Krieger Software",
+      formDataHint: "Use only your email address; do not enter sensitive personal information. You can withdraw your launch email consent anytime.",
       footPrivacy: "Privacy",
       footImprint: "Imprint",
       statusNote: "Status: in development, in private testing. The features described on this page are planned and under evaluation; they may change before launch and are not a shipping product yet.",
@@ -661,6 +662,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       navPrice: "<b>{p}</b> einmalig · Windows",
       navJoin: "Auf die Liste",
       backHome: "Andreas Krieger Software",
+      formDataHint: "Gib nur deine E-Mail-Adresse an, keine sensiblen personenbezogenen Daten. Die Einwilligung in die Start-Mail kannst du jederzeit widerrufen.",
       footPrivacy: "Datenschutz",
       footImprint: "Impressum",
       statusNote: "Status: in Entwicklung, im privaten Test. Die hier beschriebenen Funktionen sind geplant und werden geprüft; sie können sich bis zum Start ändern und sind noch kein fertiges Produkt.",
@@ -846,7 +848,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   }
 
   /* ---------- Formulare + Kaufabsicht ---------- */
-  var endpoint = "https://formspree.io/f/xqpbybze";
+  var endpoint = "https://form.taxi/s/zbe8e28q";
   var checkSvg = '<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>';
 
   function noteFor(el){
@@ -868,9 +870,18 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     note._check = !!withCheck;
     renderNote(note);
   }
-  function is2xx(r){
-    if (r && typeof r.status === "number") return r.status >= 200 && r.status < 300;
-    return !!(r && r.ok);
+  function postForm(payload){
+    var body = new FormData();
+    Object.keys(payload).forEach(function(k){ body.append(k, payload[k]); });
+    return fetch(endpoint, {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: body
+    });
+  }
+  function accepted(r){
+    if (!r || r.status !== 200 || typeof r.json !== "function") return false;
+    return r.json().then(function(data){ return !!data && data.success === true; });
   }
   var pending = false;
   function setPending(on){
@@ -914,19 +925,15 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       payload.current_tool = tool;
       var req;
       try {
-        req = fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        req = postForm(payload);
       } catch (e) {
         setPending(false);
         setNote(note, "msgError", "warn");
         return;
       }
-      req.then(function(r){
+      req.then(accepted).then(function(ok){
         setPending(false);
-        if (is2xx(r)) {
+        if (ok) {
           input.value = "";
           setNote(note, "msgOk", "ok", true);
         } else {
@@ -949,19 +956,15 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       payload.intent = "buy-intent";
       var req;
       try {
-        req = fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        req = postForm(payload);
       } catch (e) {
         setPending(false);
         setNote(note, "msgError", "warn");
         return;
       }
-      req.then(function(r){
+      req.then(accepted).then(function(ok){
         setPending(false);
-        if (is2xx(r)) {
+        if (ok) {
           setNote(note, "msgBuy", "ok", true);
         } else {
           setNote(note, "msgError", "warn");

@@ -4,7 +4,7 @@
 // Chromium:
 //  - every page and local asset answers HTTP 200 (hermetic, local only)
 //  - strict request allowlist: only the local origin is continued;
-//    the two exact Formspree endpoints are mocked (2xx incl. 204,
+//    the two exact Form.taxi endpoints are mocked (2xx incl. 204,
 //    4xx, 5xx, network abort, delayed/pending) and GoatCounter's
 //    count.js is fulfilled empty locally. Every other external
 //    request is aborted and recorded as a failure. No real lead or
@@ -77,7 +77,7 @@ function resetMock(state) {
     state.captured.length = 0;
 }
 
-// Strict allowlist: local origin continues; the exact Formspree
+// Strict allowlist: local origin continues; the exact Form.taxi
 // endpoints are mocked; GoatCounter count.js is served empty
 // locally; anything else is aborted and recorded as a violation.
 function attachAllowlist(context, base, state) {
@@ -87,14 +87,24 @@ function attachAllowlist(context, base, state) {
         let u;
         try { u = new URL(url); } catch { state.violations.push(url); await route.abort(); return; }
         if (u.origin === base) { await route.continue(); return; }
-        const isFormspree = u.origin === 'https://formspree.io' &&
-            (u.pathname === '/f/xqpbybze' || u.pathname === '/f/mvkrwaoo');
-        if (isFormspree) {
-            state.captured.push({ url, method: req.method(), body: req.postData() || '' });
+        const isFormTaxi = u.origin === 'https://form.taxi' &&
+            (u.pathname === '/s/zbe8e28q' || u.pathname === '/s/7qhj323y');
+        if (isFormTaxi) {
+            const requestHeaders = req.headers();
+            if (requestHeaders.accept !== 'application/json' || !requestHeaders['content-type']?.startsWith('multipart/form-data;')) {
+                state.violations.push('Invalid Form.taxi request headers: ' + url);
+                await route.abort();
+                return;
+            }
+            const data = await new Response(req.postDataBuffer(), {
+                headers: { 'Content-Type': requestHeaders['content-type'] }
+            }).formData();
+            state.captured.push({ url, method: req.method(), body: JSON.stringify(Object.fromEntries(data)) });
+            if (state.mock.hold) await state.mock.hold;
             if (state.mock.delayMs) await new Promise((r) => setTimeout(r, state.mock.delayMs));
             if (state.mock.abort) { await route.abort('failed'); return; }
             if (state.mock.status === 204) { await route.fulfill({ status: 204 }); return; }
-            await route.fulfill({ status: state.mock.status, contentType: 'application/json', body: '{}' });
+            await route.fulfill({ status: state.mock.status, contentType: 'application/json', body: state.mock.body ?? JSON.stringify({ success: state.mock.status === 200 }) });
             return;
         }
         if (u.origin === 'https://gc.zgo.at' && u.pathname === '/count.js') {
@@ -151,8 +161,8 @@ async function landingScenarios(browser, base, state, failures, shots) {
     const check = (cond, label) => { if (!cond) failures.push(label); };
 
     const configs = [
-        { path: '/vlip/', endpoint: '/f/xqpbybze', price: '$14.99', buyIntent: 'buy-intent', needsTool: true },
-        { path: '/stepshot/', endpoint: '/f/mvkrwaoo', price: '$29', buyIntent: 'buy-29', needsTool: false },
+        { path: '/vlip/', endpoint: '/s/zbe8e28q', price: '$14.99', buyIntent: 'buy-intent', needsTool: true },
+        { path: '/stepshot/', endpoint: '/s/7qhj323y', price: '$29', buyIntent: 'buy-29', needsTool: false },
     ];
 
     for (const cfg of configs) {
@@ -173,16 +183,30 @@ async function landingScenarios(browser, base, state, failures, shots) {
         const noteText = await page.evaluate(() => document.querySelectorAll('.form-note')[0].textContent);
         check(noteText.includes('not guaranteed'), `${cfg.path} 2xx: no transport-only wording`);
 
-        // 204 buy: non-binding interest only.
+        // 204 buy: missing provider acknowledgement is a retryable failure.
         resetMock(state);
         state.mock.status = 204;
         await page.goto(base + cfg.path, { waitUntil: 'domcontentloaded' });
         await page.locator('.buy-btn').nth(0).click();
-        await waitNote(page, 0, 'non-binding interest', `${cfg.path} 204 buy`, failures);
+        await waitNoteClass(page, 0, 'warn', `${cfg.path} 204 buy`, failures);
         check(state.captured.length === 1, `${cfg.path} 204: expected 1 request`);
         if (state.captured.length === 1) {
             const body = JSON.parse(state.captured[0].body);
             check(body.intent === cfg.buyIntent && !('email' in body), `${cfg.path} 204: buy payload changed`);
+        }
+
+        // 200 alone is insufficient. Verify refusal and malformed JSON for both CTAs.
+        for (const body of ['{"success":false}', 'not JSON', '{"success":"true"}']) {
+            resetMock(state);
+            state.mock.body = body;
+            await page.goto(base + cfg.path, { waitUntil: 'domcontentloaded' });
+            const f = await fillHero(page, cfg.needsTool);
+            await f.locator('button[type=submit]').click();
+            await waitNoteClass(page, 0, 'warn', `${cfg.path} 200 without acknowledgement`, failures);
+            check(await f.locator('input[type=email]').inputValue() === 'a@b.de', `${cfg.path}: input lost on failed acknowledgement`);
+            await page.locator('.buy-btn').nth(1).click();
+            await waitNoteClass(page, 1, 'warn', `${cfg.path} buy without acknowledgement`, failures);
+            check(state.captured.length === 2, `${cfg.path}: expected 2 failed mocked acknowledgement requests`);
         }
 
         // 4xx and 5xx: retryable warning, then distinct retry succeeds
@@ -217,7 +241,8 @@ async function landingScenarios(browser, base, state, failures, shots) {
 
         // Pending: shared lock across both CTAs, aria-busy, one POST.
         resetMock(state);
-        state.mock.delayMs = 900;
+        let releasePending;
+        state.mock.hold = new Promise((resolve) => { releasePending = resolve; });
         await page.goto(base + cfg.path, { waitUntil: 'domcontentloaded' });
         const pf = await fillHero(page, cfg.needsTool);
         await pf.locator('button[type=submit]').click();
@@ -233,12 +258,14 @@ async function landingScenarios(browser, base, state, failures, shots) {
         });
         await page.waitForTimeout(300);
         check(state.captured.length === 1, `${cfg.path} pending: duplicate POST sent`);
+        releasePending();
         await waitNote(page, 0, 'Received, thank you', `${cfg.path} pending resolve`, failures);
 
         // Locale: switch during pending keeps translated status;
         // valid/invalid ?lang= and return-link language.
         resetMock(state);
-        state.mock.delayMs = 900;
+        let releaseLocale;
+        state.mock.hold = new Promise((resolve) => { releaseLocale = resolve; });
         await page.goto(base + cfg.path + '?lang=en', { waitUntil: 'domcontentloaded' });
         check(await page.evaluate(() => document.documentElement.lang) === 'en', `${cfg.path} ?lang=en not applied`);
         const lf = await fillHero(page, cfg.needsTool);
@@ -248,6 +275,7 @@ async function landingScenarios(browser, base, state, failures, shots) {
         await waitNote(page, 0, 'Wird gesendet', `${cfg.path} locale switch`, failures);
         check(await page.evaluate(() => document.querySelector('a[data-i18n="backHome"]').getAttribute('href')) === '../index.html?lang=de',
             `${cfg.path}: return link language missing`);
+        releaseLocale();
         await waitNote(page, 0, 'Angekommen, danke', `${cfg.path} locale resolve`, failures);
         await page.locator('[data-setlang="en"]').click();
         await waitNote(page, 0, 'Received, thank you', `${cfg.path} locale back`, failures);

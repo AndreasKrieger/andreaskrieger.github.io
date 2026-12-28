@@ -388,18 +388,18 @@ test('vlip and homepage copy qualify unverified claims and soften Ditto wording'
 
 test('price cells, endpoints and payload semantics are preserved', () => {
     const vlip = readPage('vlip/index.html');
-    for (const phrase of ['https://formspree.io/f/xqpbybze', '"$14.99"', '"$9.99"', 'price_cell', 'current_tool', 'intent = "buy-intent"', '"launch-list"', '"utm_source"', '"utm_medium"', '"utm_campaign"']) {
+    for (const phrase of ['https://form.taxi/s/zbe8e28q', '"$14.99"', '"$9.99"', 'price_cell', 'current_tool', 'intent = "buy-intent"', '"launch-list"', '"utm_source"', '"utm_medium"', '"utm_campaign"']) {
         assert.ok(vlip.includes(phrase), `vlip: missing ${phrase}`);
     }
     const stepshot = readPage('stepshot/index.html');
-    for (const phrase of ['https://formspree.io/f/mvkrwaoo', '"buy-29"', '"launch-list"', '"$29"', 'withUtm', '"utm_source"', '"utm_medium"', '"utm_campaign"']) {
+    for (const phrase of ['https://form.taxi/s/7qhj323y', '"buy-29"', '"launch-list"', '"$29"', 'withUtm', '"utm_source"', '"utm_medium"', '"utm_campaign"']) {
         assert.ok(stepshot.includes(phrase), `stepshot: missing ${phrase}`);
     }
 });
 
 test('datenschutz.html documents the real embedded services without contradiction', () => {
     const html = readPage('datenschutz.html');
-    for (const phrase of ['GoatCounter', 'Formspree', 'Betreiberentscheidung ausstehend', 'unverbindliches Interesse', 'gc.zgo.at', 'formspree.io']) {
+    for (const phrase of ['GoatCounter', 'Form.taxi', 'Betreiberentscheidung ausstehend', 'unverbindliches Interesse', 'gc.zgo.at', 'form.taxi']) {
         assert.ok(html.includes(phrase), `datenschutz.html: missing ${phrase}`);
     }
     for (const phrase of ['keine Analyse- oder Tracking-Dienste', 'Es werden keine Schriftarten oder sonstigen Inhalte von Drittanbietern geladen']) {
@@ -410,7 +410,7 @@ test('datenschutz.html documents the real embedded services without contradictio
 function landingScript(rel) {
     const html = readPage(rel);
     const scripts = [...html.matchAll(/<script(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
-    const main = scripts.find((s) => s.includes('formspree.io/f/'));
+    const main = scripts.find((s) => s.includes('form.taxi/s/'));
     assert.ok(main, `${rel}: inline form script not found`);
     return main;
 }
@@ -507,7 +507,7 @@ function runLanding(rel, opts = {}) {
     const localData = {};
     if (opts.localLang) localData['aks-lang'] = opts.localLang;
     const calls = [];
-    const fetchImpl = opts.fetch || (async () => ({ ok: true, status: 200 }));
+    const fetchImpl = opts.fetch || (async () => acknowledged());
     const doc = {
         documentElement: { lang: '', classList: { add() {}, toggle() {} } },
         title: '',
@@ -547,6 +547,7 @@ function runLanding(rel, opts = {}) {
         navigator: { language: opts.navigatorLang || 'en' },
         fetch(url, init) { calls.push({ url, init }); return fetchImpl(url, init); },
         URLSearchParams,
+        FormData,
         console,
     };
     vm.createContext(sandbox);
@@ -569,9 +570,14 @@ async function flush() {
     await new Promise((r) => setImmediate(r));
 }
 
+function acknowledged() { return { ok: true, status: 200, json: async () => ({ success: true }) }; }
+
 function payloadOf(h) {
     assert.equal(h.calls.length, 1, 'expected exactly one mocked request');
-    return JSON.parse(h.calls[0].init.body);
+    assert.equal(h.calls[0].init.headers.Accept, "application/json");
+    assert.equal(h.calls[0].init.headers["Content-Type"], undefined);
+    assert.ok(h.calls[0].init.body instanceof FormData);
+    return Object.fromEntries(h.calls[0].init.body);
 }
 
 function deferredFetch() {
@@ -596,11 +602,11 @@ test('vlip mock: missing tool sends nothing and warns', async () => {
     assert.match(h.note.innerHTML, /what do you use today/i);
 });
 
-test('vlip mock: valid submit on 2xx posts preserved payload and confirms', async () => {
+test('vlip mock: valid submit on acknowledged 200 posts preserved payload and confirms', async () => {
     const h = runLanding('vlip/index.html', { email: 'a@b.de', search: '?utm_source=aks_home&utm_campaign=site_navigation' });
     h.submit();
     await flush();
-    assert.equal(h.calls[0].url, 'https://formspree.io/f/xqpbybze');
+    assert.equal(h.calls[0].url, 'https://form.taxi/s/zbe8e28q');
     assert.deepEqual(payloadOf(h), {
         price: '$14.99', price_cell: 'a-14.99', lang: 'en',
         utm_source: 'aks_home', utm_campaign: 'site_navigation',
@@ -643,7 +649,7 @@ test('vlip mock: double submit while in flight sends once', async () => {
     assert.equal(h.calls.length, 1);
 });
 
-test('vlip mock: buy click confirms only on 2xx as non-binding interest', async () => {
+test('vlip mock: buy click confirms only on acknowledged 200 as non-binding interest', async () => {
     const ok = runLanding('vlip/index.html', { email: '' });
     ok.clickBuy();
     await flush();
@@ -674,11 +680,11 @@ test('stepshot mock: invalid email sends nothing and warns', async () => {
     assert.match(h.note.className, /warn/);
 });
 
-test('stepshot mock: valid submit on 2xx posts preserved payload plus whitelisted UTM', async () => {
+test('stepshot mock: valid submit on acknowledged 200 posts preserved payload plus whitelisted UTM', async () => {
     const h = runLanding('stepshot/index.html', { email: 'a@b.de', search: '?utm_source=aks_home&utm_campaign=site_navigation&utm_medium=x' });
     h.submit();
     await flush();
-    assert.equal(h.calls[0].url, 'https://formspree.io/f/mvkrwaoo');
+    assert.equal(h.calls[0].url, 'https://form.taxi/s/7qhj323y');
     assert.deepEqual(payloadOf(h), {
         email: 'a@b.de', intent: 'launch-list', price: '$29', lang: 'en',
         utm_source: 'aks_home', utm_campaign: 'site_navigation', utm_medium: 'x',
@@ -707,7 +713,7 @@ test('stepshot mock: double submit while in flight sends once', async () => {
     assert.equal(h.calls.length, 1);
 });
 
-test('stepshot mock: buy click confirms only on 2xx as non-binding interest', async () => {
+test('stepshot mock: buy click confirms only on acknowledged 200 as non-binding interest', async () => {
     const ok = runLanding('stepshot/index.html', { email: '', search: '?utm_source=aks_home' });
     ok.clickBuy();
     await flush();
@@ -743,7 +749,7 @@ test('vlip mock: pending hero submit blocks final submit and both buy buttons', 
     h.clickBuy();
     h.clickBuyFinal();
     assert.equal(h.calls.length, 1, 'cross-CTA duplicate POST while pending');
-    d.resolve({ ok: true, status: 200 });
+    d.resolve(acknowledged());
     await flush();
     assert.equal(h.submitBtn.disabled, false);
     assert.equal(h.submitFinalBtn.disabled, false);
@@ -769,7 +775,7 @@ test('stepshot mock: pending buy blocks both submits and the other buy', async (
     h.submit();
     h.clickBuy();
     assert.equal(h.calls.length, 1, 'cross-CTA duplicate POST while pending');
-    d.resolve({ ok: true, status: 204 });
+    d.resolve(acknowledged());
     await flush();
     assert.equal(h.noteFinal.attrs['aria-busy'], 'false');
     assert.match(h.noteFinal.innerHTML, /non-binding interest/);
@@ -777,20 +783,19 @@ test('stepshot mock: pending buy blocks both submits and the other buy', async (
     assert.equal(h.buyFinal.disabled, false);
 });
 
-test('vlip mock: 204 without ok flag counts as 2xx transport success', async () => {
+test('vlip mock: 204 without acknowledgement is retryable failure', async () => {
     const h = runLanding('vlip/index.html', { email: 'a@b.de', fetch: async () => ({ status: 204 }) });
     h.submit();
     await flush();
-    assert.match(h.note.innerHTML, /Received, thank you/);
-    assert.match(h.note.className, /ok/);
-    assert.equal(h.input.value, '');
+    assert.match(h.note.className, /warn/);
+    assert.equal(h.input.value, 'a@b.de');
 });
 
-test('stepshot mock: 204 buy counts as 2xx transport success', async () => {
+test('stepshot mock: 204 buy without acknowledgement is retryable failure', async () => {
     const h = runLanding('stepshot/index.html', { email: '', fetch: async () => ({ ok: true, status: 204 }) });
     h.clickBuy();
     await flush();
-    assert.match(h.note.innerHTML, /non-binding interest/);
+    assert.match(h.note.className, /warn/);
     assert.equal(h.buyBtn.disabled, false);
 });
 
@@ -799,7 +804,7 @@ test('vlip mock: 500 then retry sends again with unchanged payload', async () =>
     const h = runLanding('vlip/index.html', {
         email: 'a@b.de',
         search: '?utm_source=aks_home&utm_campaign=site_navigation',
-        fetch: async () => (++attempt === 1 ? { ok: false, status: 500 } : { ok: true, status: 200 }),
+        fetch: async () => (++attempt === 1 ? { ok: false, status: 500 } : acknowledged()),
     });
     h.submit();
     await flush();
@@ -808,7 +813,7 @@ test('vlip mock: 500 then retry sends again with unchanged payload', async () =>
     h.submit();
     await flush();
     assert.equal(h.calls.length, 2);
-    assert.deepEqual(JSON.parse(h.calls[0].init.body), JSON.parse(h.calls[1].init.body));
+    assert.deepEqual(Object.fromEntries(h.calls[0].init.body), Object.fromEntries(h.calls[1].init.body));
     assert.match(h.note.innerHTML, /Received, thank you/);
 });
 
@@ -823,7 +828,7 @@ test('vlip mock: language switch during pending keeps translated sending state',
     assert.equal(h.note.attrs['aria-busy'], 'true');
     assert.equal(h.submitFinalBtn.disabled, true);
     assert.equal(h.calls.length, 1);
-    d.resolve({ ok: true, status: 200 });
+    d.resolve(acknowledged());
     await flush();
     assert.match(h.note.innerHTML, /Angekommen, danke/);
     h.setLang('en');
@@ -849,7 +854,7 @@ test('stepshot mock: language switch during pending keeps translated state', asy
     h.setLang('de');
     assert.match(h.note.innerHTML, /Wird gesendet/);
     assert.equal(h.note.attrs['aria-busy'], 'true');
-    d.resolve({ ok: true, status: 200 });
+    d.resolve(acknowledged());
     await flush();
     assert.match(h.note.innerHTML, /Angekommen, danke/);
     h.setLang('en');
@@ -860,7 +865,7 @@ test('stepshot mock: network error then retry sends again with unchanged payload
     let attempt = 0;
     const h = runLanding('stepshot/index.html', {
         email: 'a@b.de',
-        fetch: async () => { if (++attempt === 1) throw new Error('offline'); return { ok: true, status: 200 }; },
+        fetch: async () => { if (++attempt === 1) throw new Error('offline'); return acknowledged(); },
     });
     h.submit();
     await flush();
@@ -868,7 +873,7 @@ test('stepshot mock: network error then retry sends again with unchanged payload
     h.submit();
     await flush();
     assert.equal(h.calls.length, 2);
-    assert.deepEqual(JSON.parse(h.calls[0].init.body), JSON.parse(h.calls[1].init.body));
+    assert.deepEqual(Object.fromEntries(h.calls[0].init.body), Object.fromEntries(h.calls[1].init.body));
     assert.match(h.note.innerHTML, /Received, thank you/);
 });
 
@@ -903,8 +908,8 @@ test('stepshot mock: valid ?lang=en wins over stored de, invalid ?lang=fr falls 
     assert.equal(fr.backHomeLinks[1].attrs.href, '../index.html?lang=de');
 });
 
-test('landing mocks only ever call the exact Formspree endpoint (no live request)', async () => {
-    for (const [rel, endpoint] of [['vlip/index.html', 'https://formspree.io/f/xqpbybze'], ['stepshot/index.html', 'https://formspree.io/f/mvkrwaoo']]) {
+test('landing mocks only ever call the exact Form.taxi endpoint (no live request)', async () => {
+    for (const [rel, endpoint] of [['vlip/index.html', 'https://form.taxi/s/zbe8e28q'], ['stepshot/index.html', 'https://form.taxi/s/7qhj323y']]) {
         const h = runLanding(rel, { email: 'a@b.de' });
         h.submit();
         h.clickBuy();
@@ -991,4 +996,40 @@ test('homepage: invalid ?lang=fr falls back to stored, then navigator', () => {
     const navCase = runHome({ search: '?lang=fr', navigatorLang: 'de-DE' });
     assert.equal(navCase.docEl.lang, 'de');
     assert.ok(navCase.sceneLinks[1].attrs.href.endsWith('&lang=de'));
+});
+
+test('Form.taxi: both launch and buy requests reject unacknowledged responses', async () => {
+    for (const rel of ['vlip/index.html', 'stepshot/index.html']) {
+        for (const action of ['submit', 'clickBuy']) {
+            for (const makeResponse of [
+                () => ({ status: 204, ok: true }),
+                () => ({ status: 200, ok: true, json: async () => ({ success: false }) }),
+                () => ({ status: 200, ok: true, json: async () => ({ success: "true" }) }),
+                () => ({ status: 200, ok: true, json: async () => { throw new SyntaxError('invalid JSON'); } }),
+            ]) {
+                const h = runLanding(rel, { email: 'a@b.de', fetch: async () => makeResponse() });
+                h[action]();
+                await flush();
+                assert.match(h.note.className, /warn/, rel + ' ' + action);
+                assert.equal(h.input.value, 'a@b.de');
+                assert.equal(h.submitBtn.disabled, false);
+            }
+        }
+    }
+});
+
+test('Form.taxi: both CTAs retain their pending lock through JSON parsing', async () => {
+    for (const rel of ['vlip/index.html', 'stepshot/index.html']) {
+        const d = deferredFetch();
+        const h = runLanding(rel, { email: 'a@b.de', fetch: async () => ({ status: 200, ok: true, json: d.fetch }) });
+        h.submit();
+        await flush();
+        assert.equal(h.buyBtn.disabled, true);
+        h.clickBuy();
+        assert.equal(h.calls.length, 1);
+        d.resolve({ success: true });
+        await flush();
+        assert.match(h.note.className, /ok/);
+        assert.equal(h.buyBtn.disabled, false);
+    }
 });

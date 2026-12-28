@@ -313,7 +313,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         <button class="btn btn-primary" type="submit" data-i18n="joinBtn">Join the launch list</button>
       </form>
       <p class="form-note" aria-live="polite" data-i18n="noteHero">In development, testing whether it becomes a product. No launch date promised yet. One email at launch if it ships. No newsletter, no spam.</p>
-      <p class="form-legal"><a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
+      <p class="form-legal"><span data-i18n="formDataHint">Use only your email address; do not enter sensitive personal information. You can withdraw your launch email consent anytime.</span> <a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
       <div class="buy-row">
         <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I’d pay $29. Let me know <span class="arr">→</span></button>
       </div>
@@ -507,7 +507,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         <button class="btn btn-primary" type="submit" data-i18n="joinBtn">Join the launch list</button>
       </form>
       <p class="form-note" aria-live="polite" data-i18n="noteFinal">In development, no launch date promised yet. No newsletter, no spam.</p>
-      <p class="form-legal"><a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
+      <p class="form-legal"><span data-i18n="formDataHint">Use only your email address; do not enter sensitive personal information. You can withdraw your launch email consent anytime.</span> <a href="../datenschutz.html" data-i18n="footPrivacy">Privacy</a> · <a href="../impressum.html" data-i18n="footImprint">Imprint</a></p>
       <div class="buy-row">
         <button class="btn btn-ghost buy-btn" type="button" data-i18n="buyBtn">I’d pay $29. Let me know <span class="arr">→</span></button>
       </div>
@@ -545,6 +545,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       navPrice: "<b>$29</b> once · Windows",
       navJoin: "Join the list",
       backHome: "Andreas Krieger Software",
+      formDataHint: "Use only your email address; do not enter sensitive personal information. You can withdraw your launch email consent anytime.",
       footPrivacy: "Privacy",
       footImprint: "Imprint",
       statusNote: "Status: in development and evaluation. The features described on this page are planned and under evaluation; they may change, and no launch date is promised.",
@@ -630,6 +631,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       navPrice: "<b>29 $</b> einmalig · Windows",
       navJoin: "Auf die Liste",
       backHome: "Andreas Krieger Software",
+      formDataHint: "Gib nur deine E-Mail-Adresse an, keine sensiblen personenbezogenen Daten. Die Einwilligung in die Start-Mail kannst du jederzeit widerrufen.",
       footPrivacy: "Datenschutz",
       footImprint: "Impressum",
       statusNote: "Status: in Entwicklung und Prüfung. Die hier beschriebenen Funktionen sind geplant und werden geprüft; sie können sich ändern, und ein Starttermin ist nicht versprochen.",
@@ -801,7 +803,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   }
 
   /* ---------- Formulare + Kaufabsicht ---------- */
-  var endpoint = "https://formspree.io/f/mvkrwaoo";
+  var endpoint = "https://form.taxi/s/7qhj323y";
   var checkSvg = '<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>';
   var UTM = {};
   try {
@@ -831,9 +833,18 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     note._check = !!withCheck;
     renderNote(note);
   }
-  function is2xx(r){
-    if(r && typeof r.status === "number") return r.status >= 200 && r.status < 300;
-    return !!(r && r.ok);
+  function postForm(payload){
+    var body = new FormData();
+    Object.keys(payload).forEach(function(k){ body.append(k, payload[k]); });
+    return fetch(endpoint, {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: body
+    });
+  }
+  function accepted(r){
+    if (!r || r.status !== 200 || typeof r.json !== "function") return false;
+    return r.json().then(function(data){ return !!data && data.success === true; });
   }
   var pending = false;
   function setPending(on){
@@ -861,19 +872,15 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       setNote(note, "msgSending");
       var req;
       try {
-        req = fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(withUtm({ email: email, intent: "launch-list", price: "$29", lang: LANG }))
-        });
+        req = postForm(withUtm({ email: email, intent: "launch-list", price: "$29", lang: LANG }));
       } catch (e) {
         setPending(false);
         setNote(note, "msgError", "warn");
         return;
       }
-      req.then(function(r){
+      req.then(accepted).then(function(ok){
         setPending(false);
-        if(is2xx(r)){
+        if (ok) {
           input.value = "";
           setNote(note, "msgOk", "ok", true);
         } else {
@@ -894,19 +901,15 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       setNote(note, "msgSending");
       var req;
       try {
-        req = fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(withUtm({ intent: "buy-29", price: "$29", lang: LANG }))
-        });
+        req = postForm(withUtm({ intent: "buy-29", price: "$29", lang: LANG }));
       } catch (e) {
         setPending(false);
         setNote(note, "msgError", "warn");
         return;
       }
-      req.then(function(r){
+      req.then(accepted).then(function(ok){
         setPending(false);
-        if(is2xx(r)) {
+        if (ok) {
           setNote(note, "msgBuy", "ok", true);
         } else {
           setNote(note, "msgError", "warn");
