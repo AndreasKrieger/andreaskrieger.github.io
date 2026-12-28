@@ -7,8 +7,7 @@
 <meta name="description" content="Hochwertige Softwarelösungen aus Bayern. Intuitiv, schnell und bis ins letzte Detail durchdacht.">
 <link rel="icon" href="data:,">
 <title>Andreas Krieger Software</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <script>try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-motion")}}catch(e){}</script>
 <style>
 :root{
@@ -21,6 +20,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui
 a{color:inherit}
 button{font-family:inherit;cursor:pointer;min-height:36px}
 ::selection{background:rgba(165,200,255,.28)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
 /* ---------- Shared ---------- */
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -148,6 +148,7 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .k-stage{position:relative;max-width:1080px;margin:clamp(54px,7vw,86px) auto 0;perspective:1400px}
 .k-stage::before{content:"";position:absolute;left:-6%;right:-6%;top:-16%;height:76%;background:radial-gradient(closest-side,rgba(165,200,255,.17),transparent 70%);pointer-events:none;z-index:0}
+@media(max-width:1000px){.k-stage::before{left:0;right:0}}
 .k-floor{position:absolute;left:7%;right:7%;bottom:-38px;height:76px;background:radial-gradient(closest-side,rgba(0,0,0,.58),transparent 72%);filter:blur(10px);z-index:0;pointer-events:none}
 .hero-window{position:relative;z-index:1}
 .js-motion .hero-window{opacity:0;animation:stageIn .9s var(--ease) .35s forwards}
@@ -162,6 +163,8 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
 .k-scene h3{font-size:clamp(44px,8vw,96px);line-height:.96;letter-spacing:-.035em;margin:0;font-weight:800}
 .k-scene .status{margin-left:auto;margin-top:14px}
 .k-scene .ptext{font-size:clamp(17px,2.2vw,20px);line-height:1.7;color:var(--body);max-width:640px;margin:28px 0 0}
+.scene-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--text);text-decoration:none;font-weight:600;font-size:16px;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:12px 22px;min-height:48px;background:var(--surface2)}
+.scene-link:hover{border-color:var(--accent);color:var(--accent)}
 .k-visual{margin-top:clamp(36px,5vw,52px)}
 .brave-visual{max-width:1040px}
 .brave-window{border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid rgba(255,255,255,.1);box-shadow:0 1px 2px rgba(0,0,0,.5),0 18px 44px rgba(0,0,0,.48),0 48px 110px rgba(0,0,0,.52);aspect-ratio:1590/909;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
@@ -223,7 +226,7 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
         <p data-i="hero_sub"></p>
       </div>
       <div class="k-stage">
-        <div class="hero-window"><div class="hero-tilt"><div class="vlip-mount"></div></div></div>
+        <div class="hero-window"><div class="hero-tilt"><div class="vlip-mount" aria-hidden="true"></div></div></div>
         <div class="k-floor" aria-hidden="true"></div>
       </div>
     </section>
@@ -248,8 +251,9 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
       <article class="k-scene reveal vlip-scene" data-autoplay="vlip">
         <div class="k-scene-head"><span class="k-scene-num">02</span><h3>Vlip</h3><span class="status" data-i="status_dev"></span></div>
         <p class="ptext" data-i="vlip_text"></p>
+        <p><a class="scene-link" href="vlip/?utm_source=aks_home&amp;utm_campaign=site_navigation" data-i="vlip_link">Vlip entdecken →</a></p>
         <div class="k-visual">
-          <div class="vlip-mount"></div>
+          <div class="vlip-mount" aria-hidden="true"></div>
           <div class="k-feats two"><div class="k-feat on"><span class="k-feat-num">01</span><div><div class="k-feat-title" data-i="vlip_feat1_t"></div><p data-i="vlip_feat1_d"></p></div></div><div class="k-feat"><span class="k-feat-num">02</span><div><div class="k-feat-title" data-i="vlip_feat2_t"></div><p data-i="vlip_feat2_d"></p></div></div></div>
         </div>
       </article>
@@ -257,8 +261,9 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
       <article class="k-scene reveal stepshot-scene scene-offset" data-autoplay="stepshot">
         <div class="k-scene-head"><span class="k-scene-num">03</span><h3>StepShot</h3><span class="status" data-i="status_eval"></span></div>
         <p class="ptext" data-i="ss_text"></p>
+        <p><a class="scene-link" href="stepshot/?utm_source=aks_home&amp;utm_campaign=site_navigation" data-i="ss_link">StepShot entdecken →</a></p>
         <div class="k-visual">
-          <div class="ss-mount"></div>
+          <div class="ss-mount" aria-hidden="true"></div>
           <div class="k-feats"><div class="k-feat on"><span class="k-feat-num">01</span><div><div class="k-feat-title" data-i="ss_feat1_t"></div><p data-i="ss_feat1_d"></p></div></div><div class="k-feat"><span class="k-feat-num">02</span><div><div class="k-feat-title" data-i="ss_feat2_t"></div><p data-i="ss_feat2_d"></p></div></div><div class="k-feat"><span class="k-feat-num">03</span><div><div class="k-feat-title" data-i="ss_feat3_t"></div><p data-i="ss_feat3_d"></p></div></div></div>
           <p class="caption" data-i="ss_caption"></p>
         </div>
@@ -297,12 +302,13 @@ de:{
   brave_feat1_t:"Serato Crates", brave_feat1_d:"Die Bibliothek im Griff: Crates, Tracks und Energie auf einen Blick — der Startpunkt für jeden Abend.",
   brave_feat2_t:"Set-Timeline · Energie-Kurven-Designer", brave_feat2_d:"Den Abend als Kurve denken: Aufbau, Höhepunkte und Übergänge planen, statt sie dem Zufall zu überlassen.",
   brave_feat3_t:"Smart Recommendations", brave_feat3_d:"Vorschläge, die zum Moment passen: Empfehlungen, die Energie und Tonart deines Sets treffen.",
+  vlip_link:"Vlip entdecken →", ss_link:"StepShot entdecken →",
   vlip_feat1_t:"Alles auf einen Blick", vlip_feat1_d:"Vlip in der Spalten-Ansicht: Verlauf, Ordner und Clip auf einen Blick.",
-  vlip_feat2_t:"Bleibt erhalten — lokal", vlip_feat2_d:"Alles bleibt durchsuchbar erhalten — auch nach einem Neustart. Komplett lokal, ohne Cloud.",
+  vlip_feat2_t:"Geplant: bleibt erhalten — lokal", vlip_feat2_d:"Geplant ist, dass alles durchsuchbar erhalten bleibt — auch nach einem Neustart. Komplett lokal, ohne Cloud.",
   ss_feat1_t:"Aufnehmen", ss_feat1_d:"Bereich, Fenster oder ganzen Scrollweg festhalten — Schritt für Schritt.",
   ss_feat2_t:"Schwärzen", ss_feat2_d:"Sensible Stellen direkt auf dem Gerät unkenntlich machen, bevor irgendetwas das Gerät verlässt.",
   ss_feat3_t:"Exportieren", ss_feat3_d:"Aus den Schritten wird eine saubere Anleitung — bereit zum Weitergeben.",
-  vlip_text:"Schnell, verschlüsselt, und du findest Clips nach Bedeutung wieder, nicht nur nach Wortlaut. Alles, was du kopierst, bleibt durchsuchbar erhalten, auch nach einem Neustart. Komplett lokal, ohne Cloud.",
+  vlip_text:"Vlip ist in Entwicklung: geplant sind schnelle, verschlüsselte Ablage und das Wiederfinden nach Bedeutung statt nur nach Wortlaut. Geplant ist auch, dass Kopiertes durchsuchbar erhalten bleibt, auch nach einem Neustart — komplett lokal, ohne Cloud angestrebt.",
   vlip_caption:"Vlip in der Spalten-Ansicht: Verlauf, Ordner und Clip auf einen Blick.",
   ss_text:"Schritt für Schritt Anleitungen aus Bildschirmfotos: aufnehmen, sensible Stellen direkt auf dem Gerät schwärzen, sauber exportieren. Ob es ein Produkt wird, entscheidet aktuell ein Markttest.",
   ss_caption:"StepShot Prototyp: Aufnahme mit Schwärzung auf dem Gerät.",
@@ -324,12 +330,13 @@ en:{
   brave_feat1_t:"Serato Crates", brave_feat1_d:"Your library under control: crates, tracks and energy at a glance — the starting point for every night.",
   brave_feat2_t:"Set timeline · Energy curve designer", brave_feat2_d:"Think of the night as a curve: plan the build, the peaks and the transitions instead of leaving them to chance.",
   brave_feat3_t:"Smart recommendations", brave_feat3_d:"Suggestions that fit the moment: recommendations that match the energy and key of your set.",
+  vlip_link:"Discover Vlip →", ss_link:"Discover StepShot →",
   vlip_feat1_t:"Everything at a glance", vlip_feat1_d:"Vlip in its columns view: history, folders and the current clip at a glance.",
-  vlip_feat2_t:"Stays put — fully local", vlip_feat2_d:"Everything stays searchable, even after a restart. Fully local, no cloud.",
+  vlip_feat2_t:"Planned: stays put — fully local", vlip_feat2_d:"Planned: everything stays searchable, even after a restart. Fully local, no cloud.",
   ss_feat1_t:"Capture", ss_feat1_d:"Grab an area, a window or a full scroll — step by step.",
   ss_feat2_t:"Redact", ss_feat2_d:"Black out sensitive spots right on your device, before anything leaves it.",
   ss_feat3_t:"Export", ss_feat3_d:"The steps become a clean guide — ready to share.",
-  vlip_text:"Fast, encrypted, and you find clips by what they mean, not just by their exact words. Everything you copy stays searchable, even after a restart. Fully local, no cloud.",
+  vlip_text:"Vlip is in development: fast, encrypted storage and finding clips by meaning, not just by their exact words, are planned. Everything you copy is planned to stay searchable, even after a restart. Fully local, no cloud — planned.",
   vlip_caption:"Vlip in its columns view: history, folders and the current clip at a glance.",
   ss_text:"Step by step guides from screenshots: capture, redact sensitive spots right on your device, export cleanly. A market test is currently deciding whether it becomes a product.",
   ss_caption:"StepShot prototype: capture with on-device redaction.",
@@ -341,8 +348,8 @@ en:{
 }};
 
 var W = {
-de:{sub:"Zwischenablage Verlauf",cols:"Spalten",stage:"Bühne",light:"Hell",dark:"Dunkel",history:"VERLAUF",folders:"ORDNER",all:"Alle Clips",pinned:"Angeheftet",travel:"Reise",code:"Code",recipes:"Rezepte",finance:"Finanzen",settings:"Einstellungen",enc:"Verschlüsselt · 24 Clips",search:"Suchen, z. B. Hotel Adresse",allclips:"Alle Clips / 24 Clips",today:"Heute",copy:"Wieder kopieren",meta:"Browser · Heute, 10:08 · 158 Zeichen",booking:"Buchungscode",source:"Quelle: Browser",capture:"Aufnehmen:",drag:"Bereich ziehen",win:"Fenster",scroll:"Scrollen",record:"Schritte aufnehmen",ready:"Bereit",tools:"WERKZEUGE",arrow:"Pfeil",frame:"Rahmen",stepnr:"Schritt-Nr.",text:"Text",redact:"Schwärzen",ticketSub:"Kunde kann sich nicht anmelden, API Zugang prüfen und neu speichern.",open:"Offen",status:"In Bearbeitung",s1:"1 Ticket öffnen",s2:"2 Zugang prüfen",s3:"3 Neu speichern"},
-en:{sub:"Clipboard history",cols:"Columns",stage:"Stage",light:"Light",dark:"Dark",history:"HISTORY",folders:"FOLDERS",all:"All clips",pinned:"Pinned",travel:"Travel",code:"Code",recipes:"Recipes",finance:"Finance",settings:"Settings",enc:"Encrypted · 24 clips",search:"Search, e.g. hotel address",allclips:"All clips / 24 clips",today:"Today",copy:"Copy again",meta:"Browser · Today, 10:08 · 158 characters",booking:"Booking code",source:"Source: Browser",capture:"Capture:",drag:"Drag area",win:"Window",scroll:"Scroll",record:"Record steps",ready:"Ready",tools:"TOOLS",arrow:"Arrow",frame:"Frame",stepnr:"Step no.",text:"Text",redact:"Redact",ticketSub:"Customer cannot sign in, check API access and save again.",open:"Open",status:"In progress",s1:"1 Open ticket",s2:"2 Check access",s3:"3 Save again"}
+de:{sub:"Zwischenablage Verlauf",cols:"Spalten",stage:"Bühne",light:"Hell",dark:"Dunkel",history:"VERLAUF",folders:"ORDNER",all:"Alle Clips",pinned:"Angeheftet",travel:"Reise",code:"Code",recipes:"Rezepte",finance:"Finanzen",settings:"Einstellungen",enc:"Verschlüsselt (geplant) · 24 Clips",search:"Suchen, z. B. Hotel Adresse",allclips:"Alle Clips / 24 Clips",today:"Heute",copy:"Wieder kopieren",meta:"Browser · Heute, 10:08 · 158 Zeichen",booking:"Buchungscode",source:"Quelle: Browser",capture:"Aufnehmen:",drag:"Bereich ziehen",win:"Fenster",scroll:"Scrollen",record:"Schritte aufnehmen",ready:"Bereit",tools:"WERKZEUGE",arrow:"Pfeil",frame:"Rahmen",stepnr:"Schritt-Nr.",text:"Text",redact:"Schwärzen",ticketSub:"Kunde kann sich nicht anmelden, API Zugang prüfen und neu speichern.",open:"Offen",status:"In Bearbeitung",s1:"1 Ticket öffnen",s2:"2 Zugang prüfen",s3:"3 Neu speichern"},
+en:{sub:"Clipboard history",cols:"Columns",stage:"Stage",light:"Light",dark:"Dark",history:"HISTORY",folders:"FOLDERS",all:"All clips",pinned:"Pinned",travel:"Travel",code:"Code",recipes:"Recipes",finance:"Finance",settings:"Settings",enc:"Encrypted (planned) · 24 clips",search:"Search, e.g. hotel address",allclips:"All clips / 24 clips",today:"Today",copy:"Copy again",meta:"Browser · Today, 10:08 · 158 characters",booking:"Booking code",source:"Source: Browser",capture:"Capture:",drag:"Drag area",win:"Window",scroll:"Scroll",record:"Record steps",ready:"Ready",tools:"TOOLS",arrow:"Arrow",frame:"Frame",stepnr:"Step no.",text:"Text",redact:"Redact",ticketSub:"Customer cannot sign in, check API access and save again.",open:"Open",status:"In progress",s1:"1 Open ticket",s2:"2 Check access",s3:"3 Save again"}
 };
 
 var ICONS = {
@@ -389,13 +396,13 @@ function vlipHTML(l){
   +'<div class="vlip-detail"><div class="dtags"><span class="dtag acc">'+w.travel+'</span><span class="dtag">'+w.pinned+'</span></div>'
   +'<h4>Hotel Isarhof, Buchung bestätigt</h4><div class="dmeta">'+w.meta+'</div>'
   +'<div class="dcard"><b>Hotel Isarhof</b><br>Rumfordstraße 12, 80469 München<br>'+w.booking+': QW-77341<br>Check-in: 14:00 · Check-out: 11:00<br>'+w.source+'</div>'
-  +'<div class="dbtns"><button class="dbtn fill">'+w.copy+'</button><button class="dbtn">'+w.pinned+'</button></div></div>'
+  +'<div class="dbtns" aria-hidden="true"><span class="dbtn fill">'+w.copy+'</span><span class="dbtn">'+w.pinned+'</span></div></div>'
   +'</div></div>';
 }
 
 function ssHTML(l){
   var w = W[l];
-  function tool(icon,label,on){ return '<button class="tool'+(on?' on':'')+'">'+icon+'<span>'+label+'</span></button>'; }
+  function tool(icon,label,on){ return '<span class="tool'+(on?' on':'')+'">'+icon+'<span>'+label+'</span></span>'; }
   return '<div class="win ss">'
   +'<div class="ss-bar"><div class="ss-tile">S</div><div class="ss-name">StepShot</div>'
   +'<div class="ss-controls"><span>'+ICONS.min+'</span><span>'+ICONS.max+'</span><span>'+ICONS.close+'</span></div></div>'
@@ -420,7 +427,17 @@ function ssHTML(l){
 
 
 var lang = 'de';
-try { lang = localStorage.getItem('aks-lang') || ((navigator.language || 'de').toLowerCase().indexOf('en') === 0 ? 'en' : 'de'); } catch (e) {}
+try {
+  var qLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+  if (qLang === 'de' || qLang === 'en') {
+    lang = qLang;
+    try { localStorage.setItem('aks-lang', lang); } catch (e) {}
+  } else {
+    var storedLang = localStorage.getItem('aks-lang');
+    if (storedLang === 'de' || storedLang === 'en') lang = storedLang;
+    else lang = ((navigator.language || 'de').toLowerCase().indexOf('en') === 0 ? 'en' : 'de');
+  }
+} catch (e) {}
 
 function render(){
   document.querySelectorAll('[data-i]').forEach(function(el){
@@ -434,6 +451,11 @@ function render(){
     var braveSrc = lang === 'en' ? 'assets/brave-hero-en.webp' : 'assets/brave-hero-de.webp';
     if(braveImg.getAttribute('src') !== braveSrc) braveImg.src = braveSrc;
   }
+  document.querySelectorAll('a.scene-link').forEach(function(a){
+    var k = a.getAttribute('data-i');
+    var base = k === 'ss_link' ? 'stepshot/' : (k === 'vlip_link' ? 'vlip/' : null);
+    if(base) a.setAttribute('href', base + '?utm_source=aks_home&utm_campaign=site_navigation&lang=' + lang);
+  });
   document.querySelectorAll('[data-autoplay="stepshot"]').forEach(function(scene){
     setStepShotState(scene, parseInt(scene.getAttribute('data-step-state') || '0', 10));
   });
