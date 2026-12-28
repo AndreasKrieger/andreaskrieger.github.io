@@ -279,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
   <header class="hero">
     <p class="eyebrow rise" data-i18n="heroEyebrow">Still trusting Win+V?</p>
     <h1 class="rise rise-1" data-i18n="heroH1">You copied it this morning.<br><span class="dim">It's still here.</span></h1>
-    <p class="sub rise rise-2" data-i18n="heroSub">Win+V, the history built into Windows, keeps up to 25 items, removes older items past the limit, and a restart can clear its history — items you pin stay pinned, even after a restart. Ditto, the free classic, stores its history in a database file on your PC (see Sources). Vlip is in development: it is planned to keep everything, find it by meaning, and mask secrets before they can hurt you. <b>$14.99, once.</b></p>
+    <p class="sub rise rise-2" data-i18n="heroSub">Win+V, the history built into Windows, keeps up to 25 items, removes older items past the limit, and a restart can clear its history — items you pin stay pinned, even after a restart. Ditto, the free classic, stores its history in a database file on your PC (see Sources). Vlip is in development: planned features include persistent local history, search by meaning and pattern-based secret handling. <b>$14.99, once.</b></p>
 
     <div class="cta-block rise rise-3" id="join">
       <form class="signup-form" novalidate>
@@ -289,6 +289,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
           <option value="Ditto">Ditto</option>
           <option value="CopyQ">CopyQ</option>
           <option value="Tuckaway">Tuckaway</option>
+          <option value="Clypy">Clypy</option>
           <option value="Raycast">Raycast</option>
           <option value="Something else" data-i18n="optOther">Something else</option>
           <option value="Nothing yet" data-i18n="optNone">Nothing yet</option>
@@ -389,9 +390,9 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     <div class="feature-grid">
       <div class="f-text" data-reveal>
         <p class="f-label" data-i18n="f1Label">Clipboard history</p>
-        <h2 data-i18n="f1H2">Win+V forgets. <span class="dim">Vlip does not.</span></h2>
-        <p class="f-body" data-i18n="f1Body">Twenty-five items, then the oldest copy is gone, and a restart can clear the history. What you pin stays — pinned items survive restarts and the item limit. Vlip is being built to keep your full history on your PC, with pins for the keepers and folders for the rest. Keeping it there after the next restart, and the one after that, is the plan — planned and under evaluation, not yet verified.</p>
-        <div class="kbd-row"><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd></span><span data-i18n="f1Kbd">One shortcut. Everything you ever copied, back in front of you.</span></div>
+        <h2 data-i18n="f1H2">Win+V forgets. <span class="dim">Vlip aims to remember.</span></h2>
+        <p class="f-body" data-i18n="f1Body">Twenty-five items, then the oldest copy is gone, and a restart can clear the history. What you pin stays — pinned items survive restarts and the item limit. Vlip is being built to retain eligible clips locally, with pins and folders, beyond restarts (planned, not yet verified in the Windows product build).</p>
+        <div class="kbd-row"><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd></span><span data-i18n="f1Kbd">One shortcut. Your saved clips, back in front of you.</span></div>
       </div>
       <div class="detail" data-reveal>
         <div class="history-row"><span class="when" data-i18n="whenToday">Today</span><span><b>Hotel Isarhof, Buchung bestätigt</b><span data-i18n="hist1s">Copied 09:41, found again at 16:20</span></span></div>
@@ -409,7 +410,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         <p class="f-label" data-i18n="f2Label">Search by meaning</p>
         <h2 data-i18n="f2H2">Find it the way <span class="dim">you remember it.</span></h2>
         <p class="f-body" data-i18n="f2Body">You rarely remember the exact words you copied. You remember what it was: the hotel address, the booking code, the error message from Tuesday. Vlip is being built to search by meaning, with a small model planned to ship inside the app (about 23 MB, planned) and run on your PC. Planned: no download the size of a game, no cloud, no waiting.</p>
-        <p class="proof" data-i18n="f2Proof">The comparable tool in this category downloads a model of about 330 MB instead (maker's figure). Vlip's model is planned to be bundled and to work offline from the first second; that is planned and under evaluation, not yet verified.</p>
+        <p class="proof" data-i18n="f2Proof">Clypy already offers local meaning search with a roughly 23 MB model for Windows, downloaded once. Vlip's offline model is planned to be bundled with the installer; no speed or quality advantage has been established.</p>
       </div>
       <div class="detail search-demo" data-reveal>
         <div class="win-search">
@@ -428,19 +429,19 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     <div class="feature-grid">
       <div class="f-text" data-reveal>
         <p class="f-label" data-i18n="f3Label">Secret Guard</p>
-        <h2 data-i18n="f3H2">The password you copied <span class="dim">should not stay readable.</span></h2>
-        <p class="f-body" data-i18n="f3Body">Ditto stores its history in a database file on your PC (see Sources; this page makes no categorical claim about individual copied entries). Vlip is being built to detect IBANs, card numbers and API keys as you copy them and mask them on the spot (planned). Clips that password managers mark as secret are planned never to be stored at all.</p>
-        <p class="proof" data-i18n="f3Proof">Planned detection is deterministic, not a cloud guess: IBANs would pass a mod-97 check and card numbers a Luhn check, on your PC.</p>
+        <h2 data-i18n="f3H2">Sensitive copies <span class="dim">need careful handling.</span></h2>
+        <p class="f-body" data-i18n="f3Body">Vlip is designed to mask supported patterns that may represent IBANs, payment card numbers or API keys. Copies marked sensitive by compatible password managers are intended to be excluded from history. Detection can miss secrets or misclassify ordinary text; do not rely on it as your only protection. These features are planned and not yet verified in the Windows product build.</p>
+        <p class="proof" data-i18n="f3Proof">Planned local checks include mod-97 for IBAN candidates and Luhn for payment-card candidates. A valid checksum does not prove that a value is a real account or card.</p>
       </div>
       <div class="detail" data-reveal>
         <div class="secret-rows">
           <div class="secret-row"><b>IBAN</b><span class="val">DE•• <span class="redacted">0000 0000 0000 00</span> ••42</span></div>
           <div class="secret-row"><b data-i18n="secCard">Card</b><span class="val">•••• <span class="redacted">0000 0000</span> 4242</span></div>
           <div class="secret-row"><b>API-Key</b><span class="val"><span class="redacted">sk-live-0000000000</span></span></div>
-          <div class="secret-row"><b data-i18n="secPw">Password manager</b><span class="val" data-i18n="secPwVal">Never stored (planned)</span></div>
+          <div class="secret-row"><b data-i18n="secPw">Password manager</b><span class="val" data-i18n="secPwVal">Exclusion planned for marked copies</span></div>
         </div>
         <div class="found-list">
-          <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="found3">3 secrets covered on this device</span></div>
+          <div class="found-item"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="found3">Illustration of planned protection</span></div>
         </div>
       </div>
     </div>
@@ -458,12 +459,16 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     <p class="sub" data-reveal data-i18n="priceSub">$14.99, once. Two PCs, updates for this major version, planned to be fully usable offline. There is nothing to cancel, because there is no subscription.</p>
     <div class="compare" data-reveal>
       <div class="compare-row mine">
-        <div><h3>Vlip</h3><p data-i18n="cmpVlip">Planned: full history kept after restarts, search by meaning with a bundled 23 MB model (planned), secrets masked automatically (planned), encrypted history (planned), in German and English.</p></div>
+        <div><h3>Vlip</h3><p data-i18n="cmpVlip">Planned Windows-only local history across restarts, meaning search with a bundled 23 MB model, masking of supported secret patterns, encrypted history and a German/English interface.</p></div>
         <div class="amount" data-i18n="cmpVlipAmt">$14.99<small>one-time</small></div>
       </div>
       <div class="compare-row">
-        <div><h3>Tuckaway</h3><p data-i18n="cmpTuck">The closest rival, and cheaper: encryption and a secret guard are even in its free tier. Its meaning search downloads a model of about 330 MB (maker's figure), and it does not speak German.</p></div>
+        <div><h3>Tuckaway</h3><p data-i18n="cmpTuck">A lower-priced alternative: the maker describes encryption and secret protection in its free tier, with meaning search available.</p></div>
         <div class="amount">$7.99<small data-i18n="oneTime">one-time</small></div>
+      </div>
+      <div class="compare-row">
+        <div><h3>Clypy</h3><p data-i18n="cmpClypy">Free local clipboard history, meaning search and at-rest encryption are described by the maker. Paid Pro adds cross-device sync and the desktop Paste Strip.</p></div>
+        <div class="amount">$0<small data-i18n="clypyAmt">local features</small></div>
       </div>
       <div class="compare-row">
         <div><h3>Ditto</h3><p data-i18n="cmpDitto">Free, fast, and the default for a decade. Its history sits in a database file kept on your PC (see Sources), and the interface shows its age.</p></div>
@@ -482,7 +487,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
         <div class="amount">$0<small data-i18n="builtIn">built in</small></div>
       </div>
     </div>
-    <p class="price-note" data-reveal data-i18n="priceNote">Tuckaway is cheaper and covers part of this list. The planned difference here is the bundled model, the encrypted history and the German version. If that is not worth $14.99 to you, the launch list is exactly how I find out.</p>
+    <p class="price-note" data-reveal data-i18n="priceNote">Free and cheaper alternatives already cover several planned features. Vlip is testing whether its Windows-focused workflow and German/English interface are worth $14.99 to you. The launch list measures interest, not a purchase.</p>
   </section>
 
   <!-- Final CTA -->
@@ -497,6 +502,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
           <option value="Ditto">Ditto</option>
           <option value="CopyQ">CopyQ</option>
           <option value="Tuckaway">Tuckaway</option>
+          <option value="Clypy">Clypy</option>
           <option value="Raycast">Raycast</option>
           <option value="Something else" data-i18n="optOther">Something else</option>
           <option value="Nothing yet" data-i18n="optNone">Nothing yet</option>
@@ -521,8 +527,9 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
     <ul class="src">
       <li data-i18n="src1">Win+V keeps up to 25 items, removes older items past the limit, a restart can clear its history, and pinned items stay pinned, even after a restart or past the limit: Microsoft, <a href="https://support.microsoft.com/de-de/windows/apps/using-the-clipboard">Using the clipboard</a> (support.microsoft.com), checked December 20, 2026.</li>
       <li data-i18n="src2">Our evaluation of the Ditto project documentation (checked December 20, 2026) covers where the history is stored. This page makes no categorical claim about encryption of the file or about individual copied entries.</li>
-      <li data-i18n="src3">Tuckaway Pro at $7.99 one-time, free tier with encryption and secret guard, and a semantic model download of about 330 MB: the maker's Microsoft Store listing and FAQ. These are the maker's own figures.</li>
+      <li data-i18n="src3">Tuckaway Pro at $7.99 one-time, free tier with encryption and secret protection: maker's Microsoft Store listing and FAQ (maker's figures).</li>
       <li data-i18n="src4">ClipboardFusion Pro at $19 one-time: Binary Fortress pricing, checked December 20, 2026.</li>
+      <li data-i18n="srcClypy">Clypy's <a href="https://clypy.app/pricing">pricing</a>, <a href="https://clypy.app/security/architecture">security architecture</a> and <a href="https://clypy.app/blog/search-by-meaning-on-your-device">model description</a>, checked December 28, 2026: free local features, about 23 MB on Windows, Pro regularly $29.99 (offer $19.99 through December 31, plus applicable tax). Vendor claims, not independently tested.</li>
     </ul>
     <nav class="legal-links" aria-label="Legal">
       <a href="../index.html" data-i18n="backHome">Andreas Krieger Software</a>
@@ -568,7 +575,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       statusNote: "Status: in development, in private testing. The features described on this page are planned and under evaluation; they may change before launch and are not a shipping product yet.",
       heroEyebrow: "Still trusting Win+V?",
       heroH1: "You copied it this morning.<br><span class=\"dim\">It's still here.</span>",
-      heroSub: "Win+V, the history built into Windows, keeps up to 25 items, removes older items past the limit, and a restart can clear its history — items you pin stay pinned, even after a restart. Ditto, the free classic, stores its history in a database file on your PC (see Sources). Vlip is in development: it is planned to keep everything, find it by meaning, and mask secrets before they can hurt you. <b>{p}, once.</b>",
+      heroSub: "Win+V, the history built into Windows, keeps up to 25 items, removes older items past the limit, and a restart can clear its history — items you pin stay pinned, even after a restart. Ditto, the free classic, stores its history in a database file on your PC (see Sources). Vlip is in development: planned features include persistent local history, search by meaning and pattern-based secret handling. <b>{p}, once.</b>",
       toolPh: "What do you use today?",
       toolAria: "What do you use today?",
       optOther: "Something else",
@@ -598,9 +605,9 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       statusClips: "24 clips",
       statusEnc: "Encrypted (planned) · Secret Guard (planned)",
       f1Label: "Clipboard history",
-      f1H2: "Win+V forgets. <span class=\"dim\">Vlip does not.</span>",
-      f1Body: "Twenty-five items, then the oldest copy is gone, and a restart can clear the history. What you pin stays — pinned items survive restarts and the item limit. Vlip is being built to keep your full history on your PC, with pins for the keepers and folders for the rest. Keeping it there after the next restart, and the one after that, is the plan — planned and under evaluation, not yet verified.",
-      f1Kbd: "One shortcut. Everything you ever copied, back in front of you.",
+      f1H2: "Win+V forgets. <span class=\"dim\">Vlip aims to remember.</span>",
+      f1Body: "Twenty-five items, then the oldest copy is gone, and a restart can clear the history. What you pin stays — pinned items survive restarts and the item limit. Vlip is being built to retain eligible clips locally, with pins and folders, beyond restarts (planned, not yet verified in the Windows product build).",
+      f1Kbd: "One shortcut. Your saved clips, back in front of you.",
       whenToday: "Today",
       whenWeek: "Last week",
       whenMarch: "March",
@@ -612,25 +619,27 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       f2Label: "Search by meaning",
       f2H2: "Find it the way <span class=\"dim\">you remember it.</span>",
       f2Body: "You rarely remember the exact words you copied. You remember what it was: the hotel address, the booking code, the error message from Tuesday. Vlip is being built to search by meaning, with a small model planned to ship inside the app (about 23 MB, planned) and run on your PC. Planned: no download the size of a game, no cloud, no waiting.",
-      f2Proof: "The comparable tool in this category downloads a model of about 330 MB instead (maker's figure). Vlip's model is planned to be bundled and to work offline from the first second; that is planned and under evaluation, not yet verified.",
+      f2Proof: "Clypy already offers local meaning search with a roughly 23 MB model for Windows, downloaded once. Vlip's offline model is planned to be bundled with the installer; no speed or quality advantage has been established.",
       hit2s: "Travel, but not the hotel: ranked second",
       f2Caption: "Typed: hotel address. Found: the booking from this morning, although the word hotel appears nowhere in the clip's first line.",
       f3Label: "Secret Guard",
-      f3H2: "The password you copied <span class=\"dim\">should not stay readable.</span>",
-      f3Body: "Ditto stores its history in a database file on your PC (see Sources; this page makes no categorical claim about individual copied entries). Vlip is being built to detect IBANs, card numbers and API keys as you copy them and mask them on the spot (planned). Clips that password managers mark as secret are planned never to be stored at all.",
-      f3Proof: "Planned detection is deterministic, not a cloud guess: IBANs would pass a mod-97 check and card numbers a Luhn check, on your PC.",
+      f3H2: "Sensitive copies <span class=\"dim\">need careful handling.</span>",
+      f3Body: "Vlip is designed to mask supported patterns that may represent IBANs, payment card numbers or API keys. Copies marked sensitive by compatible password managers are intended to be excluded from history. Detection can miss secrets or misclassify ordinary text; do not rely on it as your only protection. These features are planned and not yet verified in the Windows product build.",
+      f3Proof: "Planned local checks include mod-97 for IBAN candidates and Luhn for payment-card candidates. A valid checksum does not prove that a value is a real account or card.",
       secCard: "Card",
       secPw: "Password manager",
-      secPwVal: "Never stored (planned)",
-      found3: "3 secrets covered on this device",
+      secPwVal: "Exclusion planned for marked copies",
+      found3: "Illustration of planned protection",
       bandH2: "Built to have nothing to send.",
       bandBody: "Vlip is designed with no telemetry, no sync and no account system (planned), so there would be no code in the app that could send your clips anywhere. Encrypted history with a key protected by Windows (DPAPI) is planned, as is working without a network. Pulling the network cable and everything still working is the intended privacy feature — planned and under evaluation, not yet verified.",
       priceH2: "One payment.<br><span class=\"dim\">No subscription.</span>",
       priceSub: "{p}, once. Two PCs, updates for this major version, planned to be fully usable offline. There is nothing to cancel, because there is no subscription.",
-      cmpVlip: "Planned: full history kept after restarts, search by meaning with a bundled 23 MB model (planned), secrets masked automatically (planned), encrypted history (planned), in German and English.",
+      cmpVlip: "Planned Windows-only local history across restarts, meaning search with a bundled 23 MB model, masking of supported secret patterns, encrypted history and a German/English interface.",
       cmpVlipAmt: "{p}<small>one-time</small>",
-      cmpTuck: "The closest rival, and cheaper: encryption and a secret guard are even in its free tier. Its meaning search downloads a model of about 330 MB (maker's figure), and it does not speak German.",
+      cmpTuck: "A lower-priced alternative: the maker describes encryption and secret protection in its free tier, with meaning search available.",
       oneTime: "one-time",
+      cmpClypy: "Free local clipboard history, meaning search and at-rest encryption are described by the maker. Paid Pro adds cross-device sync and the desktop Paste Strip.",
+      clypyAmt: "local features",
       cmpDitto: "Free, fast, and the default for a decade. Its history sits in a database file kept on your PC (see Sources), and the interface shows its age.",
       forever: "forever",
       cmpCopyq: "Free and open source, scriptable, cross-platform. Built for people who enjoy configuring their tools.",
@@ -639,7 +648,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       proOneTime: "Pro · one-time",
       cmpWinv: "Already on your PC. Up to 25 items, older ones removed past the limit, a restart can clear the history, no search — pinned items stay. Fine, until the copy you need was number 26.",
       builtIn: "built in",
-      priceNote: "Tuckaway is cheaper and covers part of this list. The planned difference here is the bundled model, the encrypted history and the German version. If that is not worth {p} to you, the launch list is exactly how I find out.",
+      priceNote: "Free and cheaper alternatives already cover several planned features. Vlip is testing whether its Windows-focused workflow and German/English interface are worth {p} to you. The launch list measures interest, not a purchase.",
       finalH2: "Copied today.<br><span class=\"dim\">Still there in March.</span>",
       finalSub: "Vlip is in private testing on Windows. Join the list and one email brings the download and the price you saw on this page when it launches. Nothing else.",
       noteFinal: "One email at launch. No newsletter, no spam.",
@@ -647,7 +656,8 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       srcLabel: "Sources",
       src1: "Win+V keeps up to 25 items, removes older items past the limit, a restart can clear its history, and pinned items stay pinned, even after a restart or past the limit: Microsoft, <a href=\"https://support.microsoft.com/de-de/windows/apps/using-the-clipboard\">Using the clipboard</a> (support.microsoft.com), checked December 20, 2026.",
       src2: "Our evaluation of the Ditto project documentation (checked December 20, 2026) covers where the history is stored. This page makes no categorical claim about encryption of the file or about individual copied entries.",
-      src3: "Tuckaway Pro at $7.99 one-time, free tier with encryption and secret guard, and a semantic model download of about 330 MB: the maker's Microsoft Store listing and FAQ. These are the maker's own figures.",
+      src3: "Tuckaway Pro at $7.99 one-time, free tier with encryption and secret protection: maker's Microsoft Store listing and FAQ (maker's figures).",
+      srcClypy: "Clypy's <a href=\"https://clypy.app/pricing\">pricing</a>, <a href=\"https://clypy.app/security/architecture\">security architecture</a> and <a href=\"https://clypy.app/blog/search-by-meaning-on-your-device\">model description</a>, checked December 28, 2026: free local features, about 23 MB on Windows, Pro regularly $29.99 (offer $19.99 through December 31, plus applicable tax). Vendor claims, not independently tested.",
       src4: "ClipboardFusion Pro at $19 one-time: Binary Fortress pricing, checked December 20, 2026.",
       msgInvalid: "That email address does not look right.",
       msgSending: "Sending...",
@@ -668,7 +678,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       statusNote: "Status: in Entwicklung, im privaten Test. Die hier beschriebenen Funktionen sind geplant und werden geprüft; sie können sich bis zum Start ändern und sind noch kein fertiges Produkt.",
       heroEyebrow: "Vertraust du noch auf Win+V?",
       heroH1: "Heute Morgen kopiert.<br><span class=\"dim\">Immer noch da.</span>",
-      heroSub: "Win+V, der in Windows eingebaute Verlauf, behält bis zu 25 Einträge, entfernt ältere über dem Limit, und ein Neustart kann den Verlauf leeren — angeheftete Einträge bleiben auch nach einem Neustart erhalten. Ditto, der kostenlose Klassiker, speichert seinen Verlauf in einer Datenbankdatei auf deinem PC (siehe Quellen). Vlip ist in Entwicklung: geplant ist, alles zu behalten, es nach Bedeutung zu finden und Geheimnisse zu maskieren, bevor sie dir schaden können. <b>{p}, einmalig.</b>",
+      heroSub: "Win+V, der in Windows eingebaute Verlauf, behält bis zu 25 Einträge, entfernt ältere über dem Limit, und ein Neustart kann den Verlauf leeren — angeheftete Einträge bleiben auch nach einem Neustart erhalten. Ditto, der kostenlose Klassiker, speichert seinen Verlauf in einer Datenbankdatei auf deinem PC (siehe Quellen). Vlip ist in Entwicklung: geplant sind ein dauerhafter lokaler Verlauf, Bedeutungssuche und musterbasierter Umgang mit sensiblen Inhalten. <b>{p}, einmalig.</b>",
       toolPh: "Was nutzt du heute?",
       toolAria: "Was nutzt du heute?",
       optOther: "Etwas anderes",
@@ -698,9 +708,9 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       statusClips: "24 Clips",
       statusEnc: "Verschlüsselt (geplant) · Secret Guard (geplant)",
       f1Label: "Verlauf",
-      f1H2: "Win+V vergisst. <span class=\"dim\">Vlip nicht.</span>",
-      f1Body: "Fünfundzwanzig Einträge, dann ist die älteste Kopie weg, und ein Neustart kann den Verlauf leeren. Was du anheftest, bleibt — angeheftete Einträge überstehen Neustarts und das Eintrags-Limit. Vlip wird dafür gebaut, deinen kompletten Verlauf auf deinem PC zu behalten, mit Pins für die wichtigen und Ordnern für den Rest. Dass er nach dem nächsten Neustart und danach noch da ist, ist geplant — geplant und in Prüfung, noch nicht verifiziert.",
-      f1Kbd: "Eine Tastenkombination. Alles, was du je kopiert hast, wieder vor dir.",
+      f1H2: "Win+V vergisst. <span class=\"dim\">Vlip soll sich erinnern.</span>",
+      f1Body: "Fünfundzwanzig Einträge, dann ist die älteste Kopie weg, und ein Neustart kann den Verlauf leeren. Was du anheftest, bleibt — angeheftete Einträge überstehen Neustarts und das Eintrags-Limit. Vlip soll geeignete Clips mit Pins und Ordnern lokal über Neustarts hinweg behalten (geplant, im Windows-Produktbuild noch nicht verifiziert).",
+      f1Kbd: "Eine Tastenkombination. Deine gespeicherten Clips wieder vor dir.",
       whenToday: "Heute",
       whenWeek: "Letzte Woche",
       whenMarch: "März",
@@ -712,25 +722,27 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       f2Label: "Suche nach Bedeutung",
       f2H2: "Finde es so, <span class=\"dim\">wie du dich erinnerst.</span>",
       f2Body: "Du erinnerst dich selten an die genauen Worte, die du kopiert hast. Du erinnerst dich, was es war: die Hotel-Adresse, der Buchungscode, die Fehlermeldung vom Dienstag. Vlip wird dafür gebaut, nach Bedeutung zu suchen; geplant ist ein kleines Modell in der App (etwa 23 MB, geplant), das auf deinem PC laufen soll. Geplant: kein Download in Spielegröße, keine Cloud, kein Warten.",
-      f2Proof: "Das vergleichbare Werkzeug in dieser Kategorie lädt stattdessen ein Modell von etwa 330 MB herunter (Anbieterangabe). Vlips Modell soll gebündelt sein und ab der ersten Sekunde offline arbeiten; das ist geplant und in Prüfung, noch nicht verifiziert.",
+      f2Proof: "Clypy bietet bereits lokale Bedeutungssuche mit einem etwa 23 MB großen Windows-Modell, das einmalig heruntergeladen wird. Bei Vlip ist geplant, das Offline-Modell im Installer mitzuliefern; ein Geschwindigkeits- oder Qualitätsvorteil ist nicht belegt.",
       hit2s: "Reise, aber nicht das Hotel: auf Platz zwei",
       f2Caption: "Getippt: Hotel-Adresse. Gefunden: die Buchung von heute Morgen, obwohl das Wort Hotel in der ersten Zeile des Clips gar nicht vorkommt.",
       f3Label: "Secret Guard",
-      f3H2: "Das Passwort, das du kopiert hast, <span class=\"dim\">sollte nicht lesbar bleiben.</span>",
-      f3Body: "Ditto speichert seinen Verlauf in einer Datenbankdatei auf deinem PC (siehe Quellen; diese Seite erhebt keine kategorische Aussage zu einzelnen kopierten Einträgen). Vlip soll IBANs, Kartennummern und API-Keys beim Kopieren erkennen und auf der Stelle maskieren (geplant). Clips, die Passwort-Manager als geheim markieren, sollen gar nicht erst gespeichert werden (geplant).",
-      f3Proof: "Die geplante Erkennung ist deterministisch, kein Cloud-Raten: IBANs sollen eine Mod-97-Prüfung und Kartennummern eine Luhn-Prüfung durchlaufen, auf deinem PC.",
+      f3H2: "Sensible Kopien <span class=\"dim\">brauchen besonderen Schutz.</span>",
+      f3Body: "Vlip soll unterstützte Muster maskieren, die beispielsweise auf IBANs, Zahlungskartennummern oder API-Schlüssel hindeuten. Als sensibel markierte Kopien kompatibler Passwort-Manager sollen vom Verlauf ausgeschlossen werden. Die Erkennung kann Geheimnisse übersehen oder normalen Text falsch einordnen; verlasse dich nicht allein darauf. Diese Funktionen sind geplant und im Windows-Produktbuild noch nicht verifiziert.",
+      f3Proof: "Geplant sind lokale Mod-97-Prüfungen für mögliche IBANs und Luhn-Prüfungen für mögliche Zahlungskartennummern. Eine gültige Prüfsumme beweist nicht, dass es sich um ein echtes Konto oder eine echte Karte handelt.",
       secCard: "Karte",
       secPw: "Passwort-Manager",
-      secPwVal: "Wird nie gespeichert (geplant)",
-      found3: "3 Geheimnisse auf diesem Gerät abgedeckt",
+      secPwVal: "Ausschluss markierter Kopien geplant",
+      found3: "Illustration des geplanten Schutzes",
       bandH2: "Gebaut, um nichts zu senden zu haben.",
       bandBody: "Vlip ist ohne Telemetrie, ohne Synchronisierung und ohne Konto-System konzipiert (geplant), sodass es in der App keinen Code geben soll, der deine Clips irgendwohin senden könnte. Verschlüsselter Verlauf mit einem von Windows geschützten Schlüssel (DPAPI) ist geplant, ebenso die Arbeit ohne Netzwerk. Netzwerkkabel ziehen und alles funktioniert weiter — das ist die vorgesehene Privacy-Funktion: geplant und in Prüfung, noch nicht verifiziert.",
       priceH2: "Einmal zahlen.<br><span class=\"dim\">Kein Abo.</span>",
       priceSub: "{p}, einmalig. Zwei PCs, Updates für diese Hauptversion, voll offline nutzbar ist geplant. Es gibt nichts zu kündigen, weil es kein Abo gibt.",
-      cmpVlip: "Geplant: vollständiger Verlauf über Neustarts hinweg, Bedeutungssuche mit gebündeltem 23-MB-Modell (geplant), Geheimnisse automatisch maskiert (geplant), Verlauf verschlüsselt (geplant), auf Deutsch und Englisch.",
+      cmpVlip: "Geplant: lokaler Windows-Verlauf über Neustarts hinweg, Bedeutungssuche mit gebündeltem 23-MB-Modell, Maskierung unterstützter Geheimnis-Muster, verschlüsselter Verlauf und deutsche/englische Oberfläche.",
       cmpVlipAmt: "{p}<small>einmalig</small>",
-      cmpTuck: "Der nächste Rivale, und günstiger: Verschlüsselung und ein Secret Guard stecken sogar in seiner Gratis-Stufe. Seine Bedeutungssuche lädt ein Modell von etwa 330 MB herunter (Anbieterangabe), und Deutsch spricht er nicht.",
+      cmpTuck: "Eine günstigere Alternative: Der Anbieter beschreibt Verschlüsselung und Schutz sensibler Inhalte in seiner Gratis-Stufe sowie Bedeutungssuche.",
       oneTime: "einmalig",
+      cmpClypy: "Der Anbieter beschreibt kostenlosen lokalen Zwischenablage-Verlauf, Bedeutungssuche und Verschlüsselung gespeicherter Inhalte. Pro ergänzt geräteübergreifende Synchronisierung und die Desktop-Paste-Strip.",
+      clypyAmt: "lokale Funktionen",
       cmpDitto: "Kostenlos, schnell und seit einem Jahrzehnt der Standard. Sein Verlauf liegt in einer Datenbankdatei auf deinem PC (siehe Quellen), und die Oberfläche zeigt ihr Alter.",
       forever: "für immer",
       cmpCopyq: "Kostenlos und Open Source, skriptbar, plattformübergreifend. Gebaut für Menschen, die ihre Werkzeuge gern selbst konfigurieren.",
@@ -739,7 +751,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       proOneTime: "Pro · einmalig",
       cmpWinv: "Schon auf deinem PC. Bis zu 25 Einträge, ältere werden über dem Limit entfernt, ein Neustart kann den Verlauf leeren, keine Suche — angeheftete Einträge bleiben. Reicht, bis die Kopie, die du brauchst, Nummer 26 war.",
       builtIn: "eingebaut",
-      priceNote: "Tuckaway ist günstiger und deckt einen Teil dieser Liste ab. Der geplante Unterschied hier ist das gebündelte Modell, der verschlüsselte Verlauf und die deutsche Version. Wenn dir das keine {p} wert ist, ist die Launch-Liste genau der Weg, auf dem ich es erfahre.",
+      priceNote: "Kostenlose und günstigere Alternativen decken bereits mehrere geplante Funktionen ab. Vlip testet, ob dir der Windows-fokussierte Arbeitsablauf und die deutsche/englische Oberfläche {p} wert sind. Die Launch-Liste misst Interesse, keinen Kauf.",
       finalH2: "Heute kopiert.<br><span class=\"dim\">Im März noch da.</span>",
       finalSub: "Vlip ist im privaten Windows-Test. Trag dich ein, und eine E-Mail bringt den Download und den Preis, den du auf dieser Seite gesehen hast, sobald es startet. Sonst nichts.",
       noteFinal: "Eine E-Mail zum Start. Kein Newsletter, kein Spam.",
@@ -747,7 +759,8 @@ footer{border-top:1px solid var(--line);padding:64px 0 70px}
       srcLabel: "Quellen",
       src1: "Win+V behält bis zu 25 Einträge, entfernt ältere über dem Limit, ein Neustart kann den Verlauf leeren, und angeheftete Einträge bleiben angeheftet, auch nach einem Neustart oder über dem Limit: Microsoft, <a href=\"https://support.microsoft.com/de-de/windows/apps/using-the-clipboard\">Nutzung der Zwischenablage</a> (support.microsoft.com), geprüft am 20. Dezember 2026.",
       src2: "Unsere Prüfung der Ditto-Projektdokumentation (geprüft am 20. Dezember 2026) betrifft, wo der Verlauf gespeichert wird. Diese Seite erhebt keine kategorische Aussage zur Verschlüsselung der Datei oder zu einzelnen kopierten Einträgen.",
-      src3: "Tuckaway Pro für $7.99 einmalig, Gratis-Stufe mit Verschlüsselung und Secret Guard, und ein Semantik-Modell-Download von etwa 330 MB: Microsoft-Store-Eintrag und FAQ des Anbieters. Das sind die Angaben des Anbieters.",
+      src3: "Tuckaway Pro für $7.99 einmalig, Gratis-Stufe mit Verschlüsselung und Schutz sensibler Inhalte: Microsoft-Store-Eintrag und FAQ des Anbieters (Anbieterangaben).",
+      srcClypy: "Clypys <a href=\"https://clypy.app/pricing\">Preise</a>, <a href=\"https://clypy.app/security/architecture\">Sicherheitsarchitektur</a> und <a href=\"https://clypy.app/blog/search-by-meaning-on-your-device\">Modellbeschreibung</a>, geprüft am 28. Dezember 2026: kostenlose lokale Funktionen, rund 23 MB unter Windows, Pro regulär $29.99 (Angebot $19.99 bis 31. Dezember, ggf. zzgl. Steuern). Anbieterangaben, nicht unabhängig getestet.",
       src4: "ClipboardFusion Pro für $19 einmalig: Binary Fortress, Preise, geprüft am 20. Dezember 2026.",
       msgInvalid: "Diese E-Mail-Adresse sieht nicht richtig aus.",
       msgSending: "Wird gesendet...",
