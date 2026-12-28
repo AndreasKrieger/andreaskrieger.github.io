@@ -399,10 +399,10 @@ test('price cells, endpoints and payload semantics are preserved', () => {
 
 test('datenschutz.html documents the real embedded services without contradiction', () => {
     const html = readPage('datenschutz.html');
-    for (const phrase of ['GoatCounter', 'Form.taxi', 'Betreiberentscheidung ausstehend', 'unverbindliches Interesse', 'gc.zgo.at', 'form.taxi']) {
+    for (const phrase of ['GoatCounter', 'Form.taxi', 'ausschließlich der Launch-Liste dienen', 'sobald die einmalige Benachrichtigung erfolgt ist', 'bei Widerruf der Einwilligung unverzüglich', 'spätestens 12 Monate nach Eingang der Anmeldung', 'Andere Geschäfts- oder Vertragskorrespondenz', 'unverbindliches Interesse', 'gc.zgo.at', 'form.taxi']) {
         assert.ok(html.includes(phrase), `datenschutz.html: missing ${phrase}`);
     }
-    for (const phrase of ['keine Analyse- oder Tracking-Dienste', 'Es werden keine Schriftarten oder sonstigen Inhalte von Drittanbietern geladen']) {
+    for (const phrase of ['Betreiberentscheidung ausstehend', 'keine Analyse- oder Tracking-Dienste', 'Es werden keine Schriftarten oder sonstigen Inhalte von Drittanbietern geladen']) {
         assert.ok(!html.includes(phrase), `datenschutz.html: false blanket claim still present: ${phrase}`);
     }
 });
